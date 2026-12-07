@@ -52,7 +52,7 @@ textarea{min-height:76px;resize:vertical}
 .list li{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .list li:first-child{border-top:0}
 .meta{font-size:13px;color:var(--mut)}
-.hook{font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--shaky)}
+.list li>div{min-width:0;overflow-wrap:anywhere}.hook{overflow-wrap:anywhere;font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--shaky)}
 .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
 .acts{display:flex;gap:6px;flex:none}
 .bar{height:8px;border-radius:9px;background:#18213a;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px}
@@ -378,10 +378,10 @@ $('#impb').onclick=e=>{let o;try{o=JSON.parse($('#imp').value)}catch(x){$('#impm
 const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);hydrate(S)}applySeed();renderQB();render()});
 function settle(){if(settled)return;settled=true;applySeed()}
 function topicId(name){let t=S.topics.find(x=>x.name.toLowerCase()===String(name).toLowerCase());if(!t){t={id:uid(),name:String(name),created:Date.now()};S.topics.push(t)}return t.id}
-function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false;const mark=id=>{seen.add(id);ch=true};
+function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false,nS=0;const spread=()=>addDays(today(),Math.floor(nS++/32));const mark=id=>{seen.add(id);ch=true};
  (SEED.topics||[]).forEach(n=>{if(!seen.has('t:'+n)){if(!S.topics.some(x=>x.name.toLowerCase()===n.toLowerCase()))topicId(n);mark('t:'+n)}});
- (SEED.misses||[]).forEach(m=>{if(seen.has(m.id))return;S.misses.push({id:uid(),sid:m.id,topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:today(),created:Date.now(),resolved:false,source:m.source||''});mark(m.id)});
- (SEED.hooks||[]).forEach(h=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),sid:h.id,topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:today(),created:Date.now(),source:h.source||''});mark(h.id)});
+ (SEED.misses||[]).forEach(m=>{if(seen.has(m.id))return;S.misses.push({id:uid(),sid:m.id,topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:today(),created:Date.now(),resolved:false,source:m.source||'',due:spread()});mark(m.id)});
+ (SEED.hooks||[]).forEach(h=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),sid:h.id,topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:today(),created:Date.now(),source:h.source||'',due:spread()});mark(h.id)});
  (SEED.scores||[]).forEach(c=>{if(seen.has(c.id))return;const d=+c.done,k=+c.correct;if(d>0&&k>=0&&k<=d)S.logs.push({id:uid(),ts:Date.now(),topicId:topicId(c.topic),date:c.date||today(),done:d,correct:k,conf:3,note:'From '+(c.source||'an earlier quiz')});mark(c.id)});
  if(ch){S.seedSeen=[...seen];save()}}
 function renderQB(){const el=$('#qb-topic');if(!el)return;const cnt={};BANK.forEach(q=>cnt[q.topic]=(cnt[q.topic]||0)+1);const v=el.value;
