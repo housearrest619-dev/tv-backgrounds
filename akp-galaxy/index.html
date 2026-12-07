@@ -186,6 +186,9 @@ const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).to
 const pct=(c,d)=>d?Math.round(c/d*100):null;
 const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],xp:0,best:0,bonusDay:''});
 const clean=o=>{const b=blank();if(o&&typeof o==='object'){for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay}return b};
+const SMAP={};
+function hydrate(o){for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&!x.q){x.q=z.q;x.a=z.a;x.source=z.source||''}}return o}
+function ser(){const o=JSON.parse(JSON.stringify(S));for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&x.q===z.q&&x.a===z.a){delete x.q;delete x.a;delete x.source}}return o}
 let S=blank();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 let SEED=null,settled=false,BANK=[],qb=null;
 let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=null;
@@ -193,9 +196,9 @@ let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=nul
 // ---- storage ----
 let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
 const setSave=t=>{$('#save').textContent=t;$('#where').textContent=t};
-function save(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
+function save(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{await ref.set({state:JSON.parse(JSON.stringify(S)),v:1});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device')}
+ try{await ref.set({state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device')}
  writing=false;if(again){again=false;flush()}else dirty=false}
 (async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
@@ -203,7 +206,7 @@ async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return
  db=d;ref=db.doc('data/users/'+id+'/galaxy');
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
  ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(dirty||writing)return;
-  if(s.exists){const st=s.data().state;S=clean(JSON.parse(JSON.stringify(st)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
+  if(s.exists){const st=s.data().state;S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
@@ -235,22 +238,29 @@ function drawGalaxy(){const W=gal.clientWidth,H=gal.clientHeight;if(!W||!H)retur
  g+=`<rect width="${W}" height="${H}" fill="#060a17" opacity=".28"/><rect width="${W}" height="${H}" fill="url(#vig)"/>`;
  for(let i=0;i<40;i++){const x=r()*W,y=r()*H,z=r()*1.1+.4;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z.toFixed(2)}" fill="#fff" class="spin" style="animation-delay:${(r()*4).toFixed(1)}s"/>`}
  g+='</g>';
- const n=S.topics.length,arms=n>12?3:2,per=Math.ceil(n/arms);
- S.topics.forEach((t,i)=>{const st=tStats(t.id),k=lvl(st.acc),arm=i%arms,step=Math.floor(i/arms),tt=(step+.7)/(per+.4);
-  const a=arm*Math.PI*2/arms+tt*Math.PI*1.9+(hash(t.id)-.5)*.3,f=.2+tt*.78;
-  const x=cx+Math.cos(a)*f*RX,y=cy+Math.sin(a)*f*RY,active=st.done||st.open||st.hooks,sz=active?Math.min(narrow?13:18,5+Math.sqrt(st.done)*1.1):(narrow?3.5:4.5);
+ const n=S.topics.length,P=[];
+ const order=S.topics.map((t,i)=>({t,i,h:hash(t.id)})).sort((a,b)=>a.h-b.h);
+ order.forEach(({t},j)=>{const st=tStats(t.id),k=lvl(st.acc),f=.16+.8*Math.sqrt((j+.5)/n),a=j*2.39996+f*1.4;
+  const x=cx+Math.cos(a)*f*RX,y=cy+Math.sin(a)*f*RY,active=st.done||st.open||st.hooks,sz=active?Math.min(narrow?10:17,4+Math.sqrt(st.done)*(narrow?.7:1.05)):(narrow?3.5:4.5);
+  P.push({t,st,k,x,y,sz,active})});
+ P.forEach(({t,st,k,x,y,sz,active})=>{
   g+=`<g data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}: ${word[k]}${st.acc!=null?', '+st.acc+'%':''}" style="cursor:pointer">`;
   g+=`<circle cx="${x}" cy="${y}" r="${sz*3}" fill="url(#g-${k})" opacity="${active?.6:.35}" pointer-events="none"/><circle cx="${x}" cy="${y}" r="${Math.max(sz+8,20)}" fill="transparent"/>`;
-  g+=`<circle cx="${x}" cy="${y}" r="${sz*.55}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${sz*.9}" fill="${hex[k]}" opacity=".85"/>`;
   if(S.logs.some(l=>l.topicId===t.id&&l.date===today()))g+=`<g class="pulsar" style="transform-origin:${x}px ${y}px" pointer-events="none"><path d="M${x} ${y-sz*4.2}L${x-2.2} ${y}L${x} ${y+sz*4.2}L${x+2.2} ${y}Z" fill="${hex[k]}" opacity=".55"/><circle cx="${x}" cy="${y}" r="${sz*1.4}" fill="none" stroke="${hex[k]}" stroke-opacity=".5"/></g>`;
+  g+=`<circle cx="${x}" cy="${y}" r="${sz*.55}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${sz*.9}" fill="${hex[k]}" opacity=".85"/>`;
   if(sel===t.id)g+=`<circle cx="${x}" cy="${y}" r="${sz+9}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/>`;
-  const orb=sz+6,nh=Math.min(st.hooks,12),nm=Math.min(st.open,12);if(nh)g+=`<circle cx="${x}" cy="${y}" r="${orb}" fill="none" stroke="#fff" stroke-opacity=".15" pointer-events="none"/>`;
-  for(let h=0;h<nh;h++){const b=h/nh*Math.PI*2+hash(t.id)*6;g+=`<circle cx="${(x+Math.cos(b)*orb).toFixed(1)}" cy="${(y+Math.sin(b)*orb).toFixed(1)}" r="1.8" fill="#fff"/>`}
-  for(let m=0;m<nm;m++){const b=m/nm*Math.PI*2+1;g+=`<circle cx="${(x+Math.cos(b)*(orb+6)).toFixed(1)}" cy="${(y+Math.sin(b)*(orb+6)).toFixed(1)}" r="2.1" fill="#ff6b5b"/>`}
-  if(active||sel===t.id||!narrow){const lab=t.name.length>18?t.name.slice(0,17)+'…':t.name,ly=y+sz+(nm?20:13)+4;
-   g+=`<text x="${x}" y="${ly}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${narrow?11:12.5}" font-weight="600" fill="${active?'#e8ecf7':'#93a0bd'}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(lab)}</text>`;
-   if(st.acc!=null)g+=`<text x="${x}" y="${ly+13}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="${hex[k]}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${st.acc}%</text>`}
+  const orb=sz+5,nh=Math.min(st.hooks,12),nm=Math.min(st.open,12);
+  for(let h=0;h<nh;h++){const b=h/nh*Math.PI*2+hash(t.id)*6;g+=`<circle cx="${(x+Math.cos(b)*orb).toFixed(1)}" cy="${(y+Math.sin(b)*orb).toFixed(1)}" r="1.6" fill="#fff"/>`}
+  for(let m=0;m<nm;m++){const b=m/nm*Math.PI*2+1;g+=`<circle cx="${(x+Math.cos(b)*(orb+5)).toFixed(1)}" cy="${(y+Math.sin(b)*(orb+5)).toFixed(1)}" r="1.9" fill="#ff6b5b"/>`}
   g+='</g>'});
+ // labels: greedy placement, skip any that would collide (selected one always shown)
+ const boxes=P.map(p=>[p.x-p.sz-2,p.y-p.sz-2,p.x+p.sz+2,p.y+p.sz+2]),hit=(b)=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-30||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+ const fs=narrow?11:12.5,cw=fs*.56;
+ [...P].sort((a,b)=>(b.t.id===sel)-(a.t.id===sel)||(b.active-a.active)||(b.st.done-a.st.done)).forEach(p=>{
+  const nm=p.t.name.length>18?p.t.name.slice(0,17)+'…':p.t.name,pc=p.st.acc!=null?p.st.acc+'%':'',w=Math.max(nm.length,pc.length)*cw,hgt=pc?fs*2.3:fs*1.2,off=p.sz+(p.st.open?12:7);
+  for(const dy of [off,-off-hgt]){const b=[p.x-w/2,p.y+dy,p.x+w/2,p.y+dy+hgt];if(p.t.id!==sel&&hit(b))continue;boxes.push(b);
+   const ty=p.y+dy+fs;g+=`<text x="${p.x}" y="${ty}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${fs}" font-weight="600" fill="${p.active?'#e8ecf7':'#93a0bd'}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(nm)}</text>`;
+   if(pc)g+=`<text x="${p.x}" y="${ty+fs*1.1}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="${hex[p.k]}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${pc}</text>`;break}});
  gal.innerHTML=g;
  $('#empty').textContent=n?'Tap a star to see that topic.':'Your galaxy is empty. Add your first topic below to light a star.'}
 const ro=new ResizeObserver(drawGalaxy);ro.observe(gal);
@@ -365,13 +375,13 @@ $('#impb').onclick=e=>{let o;try{o=JSON.parse($('#imp').value)}catch(x){$('#impm
  confirm2(e.target,'imp',()=>{S=clean(o);sel=null;$('#imp').value='';$('#impmsg').textContent='Backup restored.';save()})};
 
 // ---- seed from existing AKP artifacts + quiz bank ----
-const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];applySeed();renderQB()});
+const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);hydrate(S)}applySeed();renderQB();render()});
 function settle(){if(settled)return;settled=true;applySeed()}
 function topicId(name){let t=S.topics.find(x=>x.name.toLowerCase()===String(name).toLowerCase());if(!t){t={id:uid(),name:String(name),created:Date.now()};S.topics.push(t)}return t.id}
 function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false;const mark=id=>{seen.add(id);ch=true};
  (SEED.topics||[]).forEach(n=>{if(!seen.has('t:'+n)){if(!S.topics.some(x=>x.name.toLowerCase()===n.toLowerCase()))topicId(n);mark('t:'+n)}});
- (SEED.misses||[]).forEach(m=>{if(seen.has(m.id))return;S.misses.push({id:uid(),topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:today(),created:Date.now(),resolved:false,source:m.source||''});mark(m.id)});
- (SEED.hooks||[]).forEach(h=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:today(),created:Date.now(),source:h.source||''});mark(h.id)});
+ (SEED.misses||[]).forEach(m=>{if(seen.has(m.id))return;S.misses.push({id:uid(),sid:m.id,topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:today(),created:Date.now(),resolved:false,source:m.source||''});mark(m.id)});
+ (SEED.hooks||[]).forEach(h=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),sid:h.id,topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:today(),created:Date.now(),source:h.source||''});mark(h.id)});
  (SEED.scores||[]).forEach(c=>{if(seen.has(c.id))return;const d=+c.done,k=+c.correct;if(d>0&&k>=0&&k<=d)S.logs.push({id:uid(),ts:Date.now(),topicId:topicId(c.topic),date:c.date||today(),done:d,correct:k,conf:3,note:'From '+(c.source||'an earlier quiz')});mark(c.id)});
  if(ch){S.seedSeen=[...seen];save()}}
 function renderQB(){const el=$('#qb-topic');if(!el)return;const cnt={};BANK.forEach(q=>cnt[q.topic]=(cnt[q.topic]||0)+1);const v=el.value;
