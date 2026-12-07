@@ -1,6 +1,6 @@
 ---
 name: humanize
-description: Rewrite or review text so it reads like a careful human wrote it, not a chatbot. Use when the user asks to "humanise", "humanize", "de-AI", "make this sound less like AI/ChatGPT", "make it sound natural/human", or asks you to check a draft for AI tells. Also use on your own drafts of articles, bios, reports, emails and posts that others will read. Based on Wikipedia's "Signs of AI writing" field guide.
+description: Rewrite or review text so it reads like a careful human wrote it, not a chatbot. ALWAYS use this when drafting, replying to or editing any email, message, text, DM, letter or note that will be sent to another person, even when the user does not mention style. Also use when the user asks to "humanise", "humanize", "de-AI", "make this sound less like AI/ChatGPT", "make it sound natural/human", or to check a draft for AI tells, and on your own drafts of articles, bios, reports and posts that others will read. Based on Wikipedia's "Signs of AI writing" field guide.
 ---
 
 # Humanize
@@ -18,6 +18,14 @@ So humanizing is **not** swapping banned words for synonyms. The guide warns tha
 3. **Say it plainly.** Use "is", "has" and "was". Use short, common words.
 
 If the user supplied the text, keep their facts and meaning. Never invent specifics to replace vague claims. Where a vague claim has no fact behind it, delete it, or ask the user what the real detail is.
+
+## Emails and messages
+
+Every email or message you write for the user goes through this skill before you show it or save it as a draft. Beyond the checklist:
+- Open the way a person would ("Hi Charlotte,") and get to the point in the first line. Don't open with "I hope this email finds you well" or "I wanted to reach out".
+- Keep it as short as the purpose allows. No headings or bold in a normal email, and bullets only when listing several separate items.
+- Close simply ("Thanks," or "Best,") and add the user's name if you know it. Don't end with "Please don't hesitate to reach out" or "Let me know if you have any questions" unless the user really wants a reply about something specific.
+- Match the user's own tone and the relationship. Write casually to a friend and formally to a client. If the user has written to this person before, follow that thread's register.
 
 ## Workflow
 
