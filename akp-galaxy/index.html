@@ -172,7 +172,7 @@ footer{padding:20px 0 40px}
  <div class="card"><h2>Backup</h2><p class="note" id="where"></p><div class="row"><button id="copyb">Copy backup</button></div><label for="imp">Restore from a backup (paste it here)</label><textarea id="imp"></textarea><div class="row" style="margin-top:10px"><button class="danger" id="impb">Replace all data with this backup</button></div><p class="note" id="impmsg"></p></div>
 </section>
 <div id="fx" aria-hidden="true"></div><div id="sr" class="vh" aria-live="polite"></div>
-<footer class="note">Your data saves to your Claude account, privately, and syncs across devices. If the account can't be reached, it's kept on this device until it can.</footer>
+<footer class="note" id="savenote">Your data saves to your Claude account, privately, and syncs across devices. If the account can't be reached, it's kept on this device until it can.</footer>
 </div>
 
 <script>
@@ -203,7 +203,7 @@ let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=nul
 
 // ---- storage ----
 let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
-const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t))};
+const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
 let lsFail=false;function save(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
  try{await ref.set({state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device')}
@@ -225,7 +225,7 @@ function tStats(id){const L=S.logs.filter(l=>l.topicId===id).sort((a,b)=>a.date<
  const sum=a=>a.reduce((s,l)=>({d:s.d+ +l.done,c:s.c+ +l.correct}),{d:0,c:0});
  const win=A=>{const o=[];let d=0;for(const l of A){o.push(l);d+= +l.done;if(o.length>=3&&d>=10)break}return o},lw=win([...L].reverse()),fw=win(L);
  const all=sum(L),f0=sum(fw),la0=sum(lw),f=f0.d>=5?f0:{d:0,c:0},la=la0.d>=5?la0:{d:0,c:0},wk=sum(L.filter(l=>l.date>addDays(today(),-7)));
- const cf=L.length?L.slice(-3).reduce((s,l)=>s+ +l.conf,0)/Math.min(3,L.length):null;
+ const LC=L.filter(l=>l.note!=='Quiz bank'&&!/^From /.test(l.note||'')),cf=LC.length?LC.slice(-3).reduce((s,l)=>s+ +l.conf,0)/Math.min(3,LC.length):null;
  return{n:L.length,done:all.d,acc:pct(all.c,all.d),recent:pct(la.c,la.d),first:pct(f.c,f.d),week:pct(wk.c,wk.d),conf:cf,
   hooks:S.hooks.filter(h=>h.topicId===id).length,open:S.misses.filter(m=>m.topicId===id&&!m.resolved).length,fixed:S.misses.filter(m=>m.topicId===id&&m.resolved).length,last:L.length?L[L.length-1].date:null}}
 const lvl=a=>a==null?'none':a<60?'weak':a<75?'shaky':'strong';
@@ -462,7 +462,7 @@ function qbAnswer(ok,pick){const it=qb.items[qb.i],h={i:qb.i,xp:S.xp,best:S.best
  if(!L){L={id:uid(),ts:Date.now(),topicId:topicId(it.topic),date:td,done:0,correct:0,conf:3,note:'Quiz bank'};S.logs.push(L);qb.logs[key]=L.id}
  L.done++;if(ok)L.correct++;h.log=L.id;h.key=key;
  if(!h.seen){S.qSeen=[...(S.qSeen||[]),it.id]}
- if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:'Quiz bank'};S.misses.push(m);h.miss=m.id}
+ if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:it.source?'Quiz · '+it.source:'Quiz bank'};S.misses.push(m);h.miss=m.id}
  qb.hist.push(h);save()}
 function qbNext(){qb.i++;qb.shown=false;qb.ans=null;qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 function qbUndo(){const h=qb&&qb.hist.pop();if(!h)return;const r=qb.res.pop();qb.i=h.i;qb.ans=null;qb.shown=!parseMCQ(qb.items[qb.i]);S.xp=h.xp;S.best=h.best;S.bonusDay=h.bonusDay;run=h.run;clearBanners();
