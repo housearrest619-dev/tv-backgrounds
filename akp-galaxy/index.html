@@ -32,13 +32,13 @@ header{padding:18px 0 6px;display:flex;gap:12px;align-items:end;justify-content:
 .stat b{display:block;font:600 clamp(22px,4vw,30px)/1.1 Sora,sans-serif;white-space:nowrap}
 .stat span{font-size:13px;color:var(--mut)}
 .up{color:#7be3a6}.down{color:var(--weak)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:10px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 6px 10px -6px var(--bg)}#qbrun,#detail,.fc{scroll-margin-top:72px}.err{color:var(--weak);margin:8px 0 0;min-height:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ring{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--weak);vertical-align:-2px;margin-right:6px}
 nav button{flex:none}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 button.on,button.pri{background:var(--hi);color:#1a1405;border-color:var(--hi);font-weight:600}
-button.ghost{background:none}button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button.ghost{background:none}button.sm{min-height:40px;padding:0 12px;font-size:14px}
 button.danger{border-color:#5a2630;color:#ffb3ad}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -104,16 +104,15 @@ footer{padding:20px 0 40px}
 <div class="wrap">
 <header><div><h1>AKP Galaxy</h1><div class="meta">Every topic is a star. Practise it and it grows; get it right and it burns hotter.</div></div><div class="save" id="save">Loading your galaxy…</div></header>
 
-<div class="sky" id="sky"><svg id="gal" role="img" aria-label="Galaxy map of your topics"></svg><div class="empty" id="empty"></div></div>
-<div class="legend"><span><i class="dot" style="background:var(--weak)"></i>Weak, under 60%</span><span><i class="dot" style="background:var(--shaky)"></i>Shaky, 60–74%</span><span><i class="dot" style="background:var(--strong)"></i>Strong, 75%+</span><span><i class="dot" style="background:var(--none)"></i>No questions yet</span><span>Small white moons = memory hooks · red specks = open misses</span></div>
-<p class="note" style="margin:6px 2px 0">Background: the Whirlpool Galaxy (M51), photographed by Hubble. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA).</p>
-
-<div class="stats" id="stats"></div>
 
 <nav id="tabs"><button data-t="galaxy">Topics</button><button data-t="log">Log practice</button><button data-t="quiz">Quiz bank</button><button data-t="misses">Quiz misses</button><button data-t="hooks">Memory hooks</button><button data-t="data">History & backup</button></nav>
 
 <section id="v-galaxy">
- <div class="card" id="detail"></div>
+<div class="sky" id="sky"><svg id="gal" role="img" aria-label="Galaxy map of your topics"></svg><div class="empty" id="empty"></div></div>
+<div class="legend"><span>Colour = your last 3 sessions:</span><span><i class="ring"></i>Weak, under 60%</span><span><i class="dot" style="background:var(--shaky)"></i>Shaky, 60–74%</span><span><i class="dot" style="background:var(--strong)"></i>Strong, 75%+</span><span><i class="dot" style="background:var(--none)"></i>No questions yet</span><span>Star size = questions done · white moons = memory hooks · red specks = open misses</span></div>
+ <div class="card" id="detail" style="margin-top:12px"></div>
+<div class="stats" id="stats"></div>
+<p class="note" style="margin:0 2px 14px">Background: the Whirlpool Galaxy (M51), photographed by Hubble. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA).</p>
  <div class="card"><h2>Add a topic</h2><div class="row"><div><label for="nt">Topic name</label><input id="nt" placeholder="e.g. Cardiology"></div><button class="pri" id="ntb" style="flex:0 0 auto">Add star</button></div></div>
  <div class="card"><h2>Weakest first</h2><div class="scroll"><table class="stack" id="ttable"></table></div></div>
 </section>
@@ -126,7 +125,7 @@ footer{padding:20px 0 40px}
    <label>How confident do you feel? (1 = lost, 5 = solid)</label><div class="conf" id="l-conf"></div>
    <label for="l-date">Date</label><input id="l-date" type="date">
    <label for="l-note">Notes (optional)</label><textarea id="l-note" placeholder="What tripped you up?"></textarea>
-   <div class="row" style="margin-top:14px"><button class="pri">Save session</button><button type="button" class="ghost hide" id="lcancel">Cancel edit</button></div>
+   <p class="err" id="l-err" role="alert"></p><div class="row" style="margin-top:14px"><button class="pri">Save session</button><button type="button" class="ghost hide" id="lcancel">Cancel edit</button></div>
   </form>
   <div class="card"><h2>Daily accuracy, last 30 days</h2><div class="fig" id="chart"><svg id="chs"></svg></div><p class="note">Bars show questions done each day; the line shows accuracy.</p><h3 style="margin-top:16px">Today</h3><ul class="list" id="todayList"></ul></div>
  </div>
@@ -163,14 +162,14 @@ footer{padding:20px 0 40px}
   </form>
   <div class="card"><h2>Review hooks</h2><p class="note">Each hook comes back after 1, 2, 4, 7, 15, 30, then 60 days while you keep remembering it.</p><div id="rv-hooks"></div></div>
  </div>
- <div class="card"><h2>All hooks</h2><div id="hookList"></div></div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">All hooks</h2><select id="hfilter" style="flex:0 1 220px" aria-label="Filter hooks by topic"></select></div><div id="hookList"></div></div>
 </section>
 
 <section id="v-data" class="hide">
  <div class="card"><h2>Practice history</h2><div class="scroll"><table class="stack" id="htable"></table></div></div>
  <div class="card"><h2>Backup</h2><p class="note" id="where"></p><div class="row"><button id="copyb">Copy backup</button></div><label for="imp">Restore from a backup (paste it here)</label><textarea id="imp"></textarea><div class="row" style="margin-top:10px"><button class="danger" id="impb">Replace all data with this backup</button></div><p class="note" id="impmsg"></p></div>
 </section>
-<div id="fx" aria-hidden="true"></div><div id="sr" class="hide" aria-live="polite"></div>
+<div id="fx" aria-hidden="true"></div><div id="sr" class="vh" aria-live="polite"></div>
 <footer class="note">Your data saves to your Claude account, privately, and syncs across devices. If the account can't be reached, it's kept on this device until it can.</footer>
 </div>
 
@@ -187,6 +186,7 @@ const pct=(c,d)=>d?Math.round(c/d*100):null;
 const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],xp:0,best:0,bonusDay:''});
 const clean=o=>{const b=blank();if(o&&typeof o==='object'){for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay}return b};
 const SMAP={};
+const fmtQ=s=>esc(s).replace(/\n/g,'<br>').replace(/\s([A-H][).])\s/g,'<br>$1 ');
 function hydrate(o){for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&!x.q){x.q=z.q;x.a=z.a;x.source=z.source||''}}return o}
 function ser(){const o=JSON.parse(JSON.stringify(S));for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&x.q===z.q&&x.a===z.a){delete x.q;delete x.a;delete x.source}}return o}
 let S=blank();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -240,14 +240,14 @@ function drawGalaxy(){const W=gal.clientWidth,H=gal.clientHeight;if(!W||!H)retur
  g+='</g>';
  const n=S.topics.length,P=[];
  const order=S.topics.map((t,i)=>({t,i,h:hash(t.id)})).sort((a,b)=>a.h-b.h);
- order.forEach(({t},j)=>{const st=tStats(t.id),k=lvl(st.acc),f=.16+.8*Math.sqrt((j+.5)/n),a=j*2.39996+f*1.4;
+ order.forEach(({t},j)=>{const st=tStats(t.id),k=lvl(st.recent),f=.16+.8*Math.sqrt((j+.5)/n),a=j*2.39996+f*1.4;
   const x=cx+Math.cos(a)*f*RX,y=cy+Math.sin(a)*f*RY,active=st.done||st.open||st.hooks,sz=active?Math.min(narrow?10:17,4+Math.sqrt(st.done)*(narrow?.7:1.05)):(narrow?3.5:4.5);
   P.push({t,st,k,x,y,sz,active})});
  P.forEach(({t,st,k,x,y,sz,active})=>{
-  g+=`<g data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}: ${word[k]}${st.acc!=null?', '+st.acc+'%':''}" style="cursor:pointer">`;
+  g+=`<g data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}: ${word[k]}${st.recent!=null?', '+st.recent+'% last 3 sessions':''}" style="cursor:pointer">`;
   g+=`<circle cx="${x}" cy="${y}" r="${sz*3}" fill="url(#g-${k})" opacity="${active?.6:.35}" pointer-events="none"/><circle cx="${x}" cy="${y}" r="${Math.max(sz+8,20)}" fill="transparent"/>`;
   if(S.logs.some(l=>l.topicId===t.id&&l.date===today()))g+=`<g class="pulsar" style="transform-origin:${x}px ${y}px" pointer-events="none"><path d="M${x} ${y-sz*4.2}L${x-2.2} ${y}L${x} ${y+sz*4.2}L${x+2.2} ${y}Z" fill="${hex[k]}" opacity=".55"/><circle cx="${x}" cy="${y}" r="${sz*1.4}" fill="none" stroke="${hex[k]}" stroke-opacity=".5"/></g>`;
-  g+=`<circle cx="${x}" cy="${y}" r="${sz*.55}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${sz*.9}" fill="${hex[k]}" opacity=".85"/>`;
+  g+=`<circle cx="${x}" cy="${y}" r="${sz*.55}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${sz*.9}" fill="${hex[k]}" opacity=".85"/>`+(k==='weak'?`<circle cx="${x}" cy="${y}" r="${sz*1.25+3}" fill="none" stroke="${hex.weak}" stroke-width="2" pointer-events="none"/>`:'');
   if(sel===t.id)g+=`<circle cx="${x}" cy="${y}" r="${sz+9}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/>`;
   const orb=sz+5,nh=Math.min(st.hooks,12),nm=Math.min(st.open,12);
   for(let h=0;h<nh;h++){const b=h/nh*Math.PI*2+hash(t.id)*6;g+=`<circle cx="${(x+Math.cos(b)*orb).toFixed(1)}" cy="${(y+Math.sin(b)*orb).toFixed(1)}" r="1.6" fill="#fff"/>`}
@@ -255,12 +255,14 @@ function drawGalaxy(){const W=gal.clientWidth,H=gal.clientHeight;if(!W||!H)retur
   g+='</g>'});
  // labels: greedy placement, skip any that would collide (selected one always shown)
  const boxes=P.map(p=>[p.x-p.sz-2,p.y-p.sz-2,p.x+p.sz+2,p.y+p.sz+2]),hit=(b)=>b[0]<4||b[2]>W-4||b[1]<4||b[3]>H-30||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
- const fs=narrow?11:12.5,cw=fs*.56;
+ const fs=narrow?10.5:12.5,cw=fs*.56,cap=narrow?15:18;
  [...P].sort((a,b)=>(b.t.id===sel)-(a.t.id===sel)||(b.active-a.active)||(b.st.done-a.st.done)).forEach(p=>{
-  const nm=p.t.name.length>18?p.t.name.slice(0,17)+'…':p.t.name,pc=p.st.acc!=null?p.st.acc+'%':'',w=Math.max(nm.length,pc.length)*cw,hgt=pc?fs*2.3:fs*1.2,off=p.sz+(p.st.open?12:7);
-  for(const dy of [off,-off-hgt]){const b=[p.x-w/2,p.y+dy,p.x+w/2,p.y+dy+hgt];if(p.t.id!==sel&&hit(b))continue;boxes.push(b);
-   const ty=p.y+dy+fs;g+=`<text x="${p.x}" y="${ty}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${fs}" font-weight="600" fill="${p.active?'#e8ecf7':'#93a0bd'}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(nm)}</text>`;
-   if(pc)g+=`<text x="${p.x}" y="${ty+fs*1.1}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="${hex[p.k]}" stroke="#060a17" stroke-width="4" paint-order="stroke" pointer-events="none">${pc}</text>`;break}});
+  const nm=p.t.name.length>cap?p.t.name.slice(0,cap-1).trim()+'…':p.t.name,pc=p.st.recent!=null?p.st.recent+'%':'',w=Math.max(nm.length,pc.length)*cw,hgt=pc?fs*2.3:fs*1.2,off=p.sz+(p.st.open?12:7),sd=p.sz+(p.st.open?11:6);
+  const C=[[p.x,p.y+off,'middle'],[p.x,p.y-off-hgt,'middle'],[p.x+sd,p.y-hgt/2,'start'],[p.x-sd,p.y-hgt/2,'end']];
+  for(const [ax,ay,an] of C){const x0=an==='middle'?ax-w/2:an==='start'?ax:ax-w,b=[x0,ay,x0+w,ay+hgt];if(p.t.id!==sel&&hit(b))continue;boxes.push(b);
+   const ty=ay+fs,at=`x="${ax}" text-anchor="${an}" font-family="Inter,sans-serif" stroke="#060a17" stroke-width="4" paint-order="stroke" data-id="${esc(p.t.id)}" style="cursor:pointer"`;
+   g+=`<text ${at} y="${ty}" font-size="${fs}" font-weight="600" fill="${p.active?'#e8ecf7':'#93a0bd'}">${esc(nm)}</text>`;
+   if(pc)g+=`<text ${at} y="${ty+fs*1.1}" font-size="11" fill="${hex[p.k]}">${pc}</text>`;break}});
  gal.innerHTML=g;
  $('#empty').textContent=n?'Tap a star to see that topic.':'Your galaxy is empty. Add your first topic below to light a star.'}
 const ro=new ResizeObserver(drawGalaxy);ro.observe(gal);
@@ -270,11 +272,12 @@ gal.addEventListener('click',pick);gal.addEventListener('keydown',e=>{if(e.key==
 // ---- render ----
 function opts(){const o=S.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')+'<option value="__new">+ New topic…</option>';
  $$('.tsel').forEach(s=>{const v=s.value;s.innerHTML=o;s.value=S.topics.some(t=>t.id===v)?v:(sel&&S.topics.some(t=>t.id===sel)?sel:(S.topics[0]?S.topics[0].id:'__new'));s.nextElementSibling.classList.toggle('hide',s.value!=='__new')});
- const f=$('#mfilter'),fv=f.value;f.innerHTML='<option value="">All topics</option>'+S.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');f.value=S.topics.some(t=>t.id===fv)?fv:''}
+ const f=$('#mfilter'),fv=f.value;f.innerHTML='<option value="">All topics</option>'+S.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');f.value=S.topics.some(t=>t.id===fv)?fv:'';
+ const hf=$('#hfilter'),hv=hf.value;hf.innerHTML=f.innerHTML;hf.value=S.topics.some(t=>t.id===hv)?hv:''}
 function render(){opts();drawGalaxy();
  const td=today(),w=range(addDays(td,-7),td),pw=range(addDays(td,-14),addDays(td,-7)),a=pct(w.c,w.d),pa=pct(pw.c,pw.d),tdy=range(addDays(td,-1),td);
  const due=S.hooks.filter(h=>h.due<=td).length,open=S.misses.filter(m=>!m.resolved).length,ch=a!=null&&pa!=null?a-pa:null;
- $('#stats').innerHTML=[[streak()+(streak()===1?' day':' days'),'Study streak'],[tdy.d+' Qs','Today'+(tdy.d?' · '+pct(tdy.c,tdy.d)+'%':'')],[(a??'–')+(a!=null?'%':''),'Last 7 days'+(ch!=null?` <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch)}</span>`:'')],[due,'Hooks due today'],[open,'Open quiz misses'],[S.xp.toLocaleString(),rank()+' · best run '+S.best]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#stats').innerHTML=[[streak()+(streak()===1?' day':' days'),'Study streak'],[tdy.d+' Qs','Today'+(tdy.d?' · '+pct(tdy.c,tdy.d)+'%':'')],[(a??'–')+(a!=null?'%':''),'Last 7 days'+(ch!=null?` <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch)}</span>`:'')],[due,'Hooks due today'],[open,'Open quiz misses'],[S.xp.toLocaleString()+' pts',rank()+' · best run '+S.best]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
  const rows=S.topics.map(t=>({t,s:tStats(t.id)})).sort((x,y)=>(x.s.recent??101)-(y.s.recent??101));
  $('#ttable').innerHTML='<thead><tr><th>Topic</th><th>Status</th><th class="n">Now</th><th class="n">Started</th><th class="n">Change</th><th class="n">Qs</th><th class="n">Misses</th></tr></thead><tbody>'+(rows.length?rows.map(({t,s})=>{const d=s.recent!=null&&s.first!=null&&s.n>3?s.recent-s.first:null;
   return`<tr><td><button class="sm ghost" data-sel="${esc(t.id)}" style="padding:0 8px">${esc(t.name)}</button></td><td><span class="chip" style="color:${col(s.recent)}">${word[lvl(s.recent)]}</span></td><td class="n">${s.recent??'–'}${s.recent!=null?'%':''}</td><td class="n">${s.first??'–'}${s.first!=null?'%':''}</td><td class="n ${d>0?'up':d<0?'down':''}">${d==null?'–':(d>0?'+':'')+d}</td><td class="n">${s.done}</td><td class="n">${s.open} open</td></tr>`}).join(''):'<tr><td colspan="7" class="note">No topics yet.</td></tr>')+'</tbody>';
@@ -286,13 +289,13 @@ function renderDetail(){const el=$('#detail'),t=S.topics.find(x=>x.id===sel);
  const ms=S.misses.filter(m=>m.topicId===t.id&&!m.resolved).slice(-4).reverse(),hs=S.hooks.filter(h=>h.topicId===t.id).slice(-4).reverse();
  el.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">${esc(t.name)} <span class="chip" style="color:${col(s.recent)};vertical-align:middle">${word[k]}</span></h2><div class="acts"><button class="sm" data-act="logt">Log practice</button><button class="sm ghost" data-act="close">Close</button></div></div>
  <div class="stats" style="margin:14px 0"><div class="stat"><b>${s.recent??'–'}${s.recent!=null?'%':''}</b><span>Last 3 sessions</span></div><div class="stat"><b>${s.first??'–'}${s.first!=null?'%':''}</b><span>First 3 sessions</span></div><div class="stat"><b class="${d>0?'up':d<0?'down':''}">${d==null?'–':(d>0?'+':'')+d}</b><span>Improvement</span></div><div class="stat"><b>${s.done}</b><span>Questions done</span></div><div class="stat"><b>${s.conf==null?'–':s.conf.toFixed(1)+'/5'}</b><span>Recent confidence</span></div></div>
- <div class="grid2"><div><h3>Open misses (${s.open})</h3><ul class="list">${ms.map(m=>`<li><div><div>${esc(m.q)}</div><div class="meta">${esc(m.a)}</div></div></li>`).join('')||'<li class="note">None open.</li>'}</ul></div><div><h3>Memory hooks (${s.hooks})</h3><ul class="list">${hs.map(h=>`<li><div><div class="meta">${esc(h.q)}</div><div class="hook">${esc(h.a)}</div></div></li>`).join('')||'<li class="note">No hooks yet.</li>'}</ul></div></div>
+ <div class="grid2"><div><h3>Open misses (${s.open})</h3><ul class="list">${ms.map(m=>`<li><div><div>${fmtQ(m.q)}</div><div class="meta">${esc(m.a)}</div></div></li>`).join('')||'<li class="note">None open.</li>'}</ul></div><div><h3>Memory hooks (${s.hooks})</h3><ul class="list">${hs.map(h=>`<li><div><div class="meta">${esc(h.q)}</div><div class="hook">${esc(h.a)}</div></div></li>`).join('')||'<li class="note">No hooks yet.</li>'}</ul></div></div>
  <div class="row" style="margin-top:14px"><input id="rn" value="${esc(t.name)}" aria-label="Rename topic"><button class="sm" data-act="rename" style="flex:0 0 auto">Rename</button><button class="sm danger" data-act="del" style="flex:0 0 auto">Delete topic</button></div><p class="note">${s.last?'Last practised '+fmt(s.last)+'. ':''}${s.fixed} misses fixed so far.</p>`}
 function renderLog(){const L=S.logs.filter(l=>l.date===today()).sort((a,b)=>b.ts-a.ts);
  $('#todayList').innerHTML=L.map(l=>`<li><div><b>${esc(tName(l.topicId))}</b><div class="meta">${+l.correct}/${+l.done} correct · ${pct(l.correct,l.done)}% · confidence ${+l.conf}/5${l.note?' · '+esc(l.note):''}</div></div><div class="acts"><button class="sm" data-el="${esc(l.id)}">Edit</button><button class="sm danger" data-dl="${esc(l.id)}">Delete</button></div></li>`).join('')||'<li class="note">Nothing logged today yet.</li>';drawChart()}
 const chs=$('#chs');
 function drawChart(){const W=chs.clientWidth,H=chs.clientHeight;if(!W||!H)return;const td=today(),days=[];for(let i=29;i>=0;i--){const d=addDays(td,-i),r=range(addDays(d,-1),d);days.push({d,n:r.d,a:pct(r.c,r.d)})}
- const pl=30,pb=20,w=(W-pl)/30,mx=Math.max(10,...days.map(x=>x.n));let g='';
+ const pl=40,pb=20,w=(W-pl)/30,mx=Math.max(10,...days.map(x=>x.n));let g='';
  [0,50,100].forEach(v=>{const y=(H-pb)-(v/100)*(H-pb-8);g+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#1f2a44"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#93a0bd">${v}%</text>`});
  days.forEach((x,i)=>{const h=x.n/mx*(H-pb-8)*.6;if(x.n)g+=`<rect x="${pl+i*w+w*.2}" y="${H-pb-h}" width="${w*.6}" height="${h}" rx="2" fill="#2a3a66"/>`});
  const pts=days.map((x,i)=>x.a==null?null:[pl+i*w+w/2,(H-pb)-(x.a/100)*(H-pb-8)]).filter(Boolean);
@@ -301,11 +304,14 @@ function drawChart(){const W=chs.clientWidth,H=chs.clientHeight;if(!W||!H)return
  g+=`<text x="${pl}" y="${H-4}" font-size="11" fill="#93a0bd">${fmt(days[0].d)}</text><text x="${W}" y="${H-4}" text-anchor="end" font-size="11" fill="#93a0bd">Today</text>`;
  if(!pts.length)g+=`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#93a0bd">Log a session to start your line</text>`;chs.innerHTML=g}
 const ro2=new ResizeObserver(drawChart);ro2.observe(chs);
+let mLim=25,hLim=25;const more=(k,left)=>left>0?`<li style="justify-content:center"><button data-more="${k}">Show ${Math.min(25,left)} more (${left} left)</button></li>`:'';
 function renderMisses(){const f=$('#mfilter').value,M=S.misses.filter(m=>!f||m.topicId===f).sort((a,b)=>(a.resolved-b.resolved)||(b.created-a.created));
- $('#missList').innerHTML=M.map(m=>`<li><div><div class="meta">${esc(tName(m.topicId))} · ${m.resolved?'<span class="up">Fixed</span>':'Open · review '+(m.due<=today()?'due now':fmt(m.due))}</div><div>${esc(m.q)}</div><div class="meta">Answer: ${esc(m.a)}${m.source?' · from '+esc(m.source):''}</div></div><div class="acts"><button class="sm" data-em="${esc(m.id)}">Edit</button><button class="sm danger" data-dm="${esc(m.id)}">Delete</button></div></li>`).join('')||'<li class="note">No misses logged. When you get a quiz question wrong, add it here.</li>';
+ $('#missList').innerHTML=M.slice(0,mLim).map(m=>`<li><div><div class="meta">${esc(tName(m.topicId))} · ${m.resolved?'<span class="up">Fixed</span>':'Open · review '+(m.due<=today()?'due now':fmt(m.due))}</div><div>${fmtQ(m.q)}</div><div class="meta">Answer: ${esc(m.a)}${m.source?' · from '+esc(m.source):''}</div></div><div class="acts"><button class="sm" data-em="${esc(m.id)}">Edit</button><button class="sm danger" data-dm="${esc(m.id)}">Delete</button></div></li>`).join('')||'<li class="note">No misses logged. When you get a quiz question wrong, add it here.</li>';
+ $('#missList').insertAdjacentHTML('beforeend',more('m',M.length-mLim));
  if(!rv||rv.kind!=='misses')reviewHome('misses')}
-function renderHooks(){const by=S.topics.map(t=>({t,h:S.hooks.filter(h=>h.topicId===t.id)})).filter(x=>x.h.length);
+function renderHooks(){const hf=$('#hfilter').value;let left=hLim,tot=0;const by=S.topics.filter(t=>!hf||t.id===hf).map(t=>{const all=S.hooks.filter(h=>h.topicId===t.id);tot+=all.length;const h=all.slice(0,Math.max(0,left));left-=h.length;return{t,h}}).filter(x=>x.h.length);
  $('#hookList').innerHTML=by.map(({t,h})=>`<h3 style="margin:14px 0 4px">${esc(t.name)}</h3><ul class="list">${h.map(x=>`<li><div><div class="meta">${esc(x.q)}</div><div class="hook">${esc(x.a)}</div><div class="meta">Next review ${x.due<=today()?'today':fmt(x.due)}</div></div><div class="acts"><button class="sm" data-eh="${esc(x.id)}">Edit</button><button class="sm danger" data-dh="${esc(x.id)}">Delete</button></div></li>`).join('')}</ul>`).join('')||'<p class="note">No hooks yet. Write a rhyme, picture or acronym for anything that won\'t stick.</p>';
+ $('#hookList').insertAdjacentHTML('beforeend','<ul class="list">'+more('h',tot-hLim)+'</ul>');
  if(!rv||rv.kind!=='hooks')reviewHome('hooks')}
 function renderData(){const L=[...S.logs].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
  $('#htable').innerHTML='<thead><tr><th>Date</th><th>Topic</th><th class="n">Score</th><th class="n">Accuracy</th><th class="n">Confidence</th><th></th></tr></thead><tbody>'+(L.map(l=>`<tr><td>${fmt(l.date)}</td><td>${esc(tName(l.topicId))}</td><td class="n">${+l.correct}/${+l.done}</td><td class="n">${pct(l.correct,l.done)}%</td><td class="n">${+l.conf}/5</td><td><button class="sm" data-el="${esc(l.id)}">Edit</button> <button class="sm danger" data-dl="${esc(l.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">No sessions yet.</td></tr>')+'</tbody>'}
@@ -317,7 +323,7 @@ function reviewHome(k){const P=pool(k).filter(x=>!x.resolved),due=P.filter(x=>x.
 function reviewCard(){const k=rv.kind,it=pool(k).find(x=>x.id===rv.ids[rv.i]);
  if(!it){$('#rv-'+k).innerHTML=`<div class="fc"><div class="q">Done. ${rv.ok} of ${rv.ids.length} right.</div><button data-rx="${k}">Finish</button></div>`;return}
  const ans=k==='hooks'?`<div class="hook a">${esc(it.a)}</div>`:`<div class="a">${esc(it.a)}</div>`;
- $('#rv-'+k).innerHTML=`<div class="fc"><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}</div><div class="q">${esc(it.q)}</div>${rv.shown?ans+'<div class="row"><button class="danger" data-rg="0">Missed it</button><button class="pri" data-rg="1">Got it</button></div>':'<button class="pri" data-rr>Show answer</button>'}</div>`}
+ $('#rv-'+k).innerHTML=`<div class="fc"><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}</div><div class="q">${fmtQ(it.q)}</div>${rv.shown?ans+'<div class="row"><button class="danger" data-rg="0">Missed it</button><button class="pri" data-rg="1">Got it</button></div>':'<button class="pri" data-rr>Show answer</button>'}</div>`}
 function grade(ok){reward(ok);const k=rv.kind,it=pool(k).find(x=>x.id===rv.ids[rv.i]);if(it){if(ok){it.box=Math.min((it.box||0)+1,INT.length-1);it.due=addDays(today(),INT[it.box]);rv.ok++;if(k==='misses'&&it.box>=3)it.resolved=true}else{it.box=0;it.due=addDays(today(),1)}}
  rv.i++;rv.shown=false;reviewCard();save()}
 
@@ -331,7 +337,7 @@ $('#l-conf').addEventListener('click',e=>{const b=e.target.closest('[data-c]');i
 $('#l-date').value=today();
 function resetLog(){editLog=null;$('#flog').reset();$('#l-date').value=today();conf=3;paintConf();$('#flogt').textContent='Log a practice session';$('#lcancel').classList.add('hide');opts()}
 $('#flog').addEventListener('submit',e=>{e.preventDefault();const tid=topicFrom($('#l-topic'));const d=Math.round(+$('#l-done').value),c=Math.round(+$('#l-cor').value);
- if(!tid){$('#l-topic').nextElementSibling.focus();return}if(!(d>0)||c<0||c>d){$('#l-cor').setCustomValidity('Correct must be between 0 and questions done');$('#l-cor').reportValidity();$('#l-cor').setCustomValidity('');return}
+ if(!tid){$('#l-topic').nextElementSibling.focus();return}if(!(d>0)||c<0||c>d){$('#l-err').textContent=`Correct can't be more than questions done (${d>0?d:'?'}).`;$('#l-cor').focus();return}$('#l-err').textContent='';
  const rec={topicId:tid,done:d,correct:c,conf,date:$('#l-date').value||today(),note:$('#l-note').value.trim()};
  if(editLog){Object.assign(S.logs.find(l=>l.id===editLog)||{},rec)}else{dayBonus();S.xp+=Math.round(c*2);pts('+'+(Math.round(c*2)));S.logs.push({id:uid(),ts:Date.now(),...rec})}sel=tid;resetLog();save()});
 $('#lcancel').onclick=resetLog;
@@ -340,7 +346,7 @@ $('#fmiss').addEventListener('submit',e=>{e.preventDefault();const tid=topicFrom
  const q=$('#m-q').value.trim(),a=$('#m-a').value.trim(),h=$('#m-h').value.trim();if(!q||!a)return;
  if(editMiss)Object.assign(S.misses.find(m=>m.id===editMiss)||{},{topicId:tid,q,a});else S.misses.push({id:uid(),topicId:tid,q,a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false});
  if(h)S.hooks.push({id:uid(),topicId:tid,q:a,a:h,box:0,due:addDays(today(),1),created:Date.now()});resetMiss();save()});
-$('#mcancel').onclick=resetMiss;$('#mfilter').onchange=renderMisses;
+$('#mcancel').onclick=resetMiss;$('#mfilter').onchange=()=>{mLim=25;renderMisses()};$('#hfilter').onchange=()=>{hLim=25;renderHooks()};
 function resetHook(){editHook=null;$('#fhook').reset();$('#fhookt').textContent='Add a memory hook';$('#hcancel').classList.add('hide');opts()}
 $('#fhook').addEventListener('submit',e=>{e.preventDefault();const tid=topicFrom($('#h-topic'));if(!tid){$('#h-topic').nextElementSibling.focus();return}
  const q=$('#h-q').value.trim(),a=$('#h-a').value.trim();if(!q||!a)return;
@@ -354,6 +360,8 @@ let armed=null;
 const confirm2=(b,key,fn)=>{if(armed===key){armed=null;fn()}else{armed=key;b.textContent='Tap again to confirm';setTimeout(()=>{if(armed===key){armed=null;render()}},4000)}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.t){go(D.t);return}
+ if(D.more){if(D.more==='m'){mLim+=25;renderMisses()}else{hLim+=25;renderHooks()}return}
+ if(D.qbu){qbUndo();return}
  if(D.sel){sel=D.sel;go('galaxy');render();$('#sky').scrollIntoView({behavior:'smooth'});return}
  if(D.act==='close'){sel=null;render()}
  if(D.act==='logt'){go('log');$('#l-topic').value=sel;$('#l-topic').nextElementSibling.classList.add('hide');$('#l-done').focus()}
@@ -375,13 +383,13 @@ $('#impb').onclick=e=>{let o;try{o=JSON.parse($('#imp').value)}catch(x){$('#impm
  confirm2(e.target,'imp',()=>{S=clean(o);sel=null;$('#imp').value='';$('#impmsg').textContent='Backup restored.';save()})};
 
 // ---- seed from existing AKP artifacts + quiz bank ----
-const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);hydrate(S)}applySeed();renderQB();render()});
+const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);for(const k of ['misses','hooks'])S[k]=S[k].filter(x=>x.q||!x.sid||SMAP[x.sid]);hydrate(S)}applySeed();renderQB();render()});
 function settle(){if(settled)return;settled=true;applySeed()}
 function topicId(name){let t=S.topics.find(x=>x.name.toLowerCase()===String(name).toLowerCase());if(!t){t={id:uid(),name:String(name),created:Date.now()};S.topics.push(t)}return t.id}
-function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false,nS=0;const spread=()=>addDays(today(),Math.floor(nS++/32));const mark=id=>{seen.add(id);ch=true};
+function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false;const spread=(i,n)=>addDays(today(),Math.floor(i*14/Math.max(1,n)));const mark=id=>{seen.add(id);ch=true};
  (SEED.topics||[]).forEach(n=>{if(!seen.has('t:'+n)){if(!S.topics.some(x=>x.name.toLowerCase()===n.toLowerCase()))topicId(n);mark('t:'+n)}});
- (SEED.misses||[]).forEach(m=>{if(seen.has(m.id))return;S.misses.push({id:uid(),sid:m.id,topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:today(),created:Date.now(),resolved:false,source:m.source||'',due:spread()});mark(m.id)});
- (SEED.hooks||[]).forEach(h=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),sid:h.id,topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:today(),created:Date.now(),source:h.source||'',due:spread()});mark(h.id)});
+ (SEED.misses||[]).forEach((m,i,A)=>{if(seen.has(m.id))return;S.misses.push({id:uid(),sid:m.id,topicId:topicId(m.topic),q:m.q,a:m.a,box:0,due:spread(i,A.length),created:Date.now(),resolved:false,source:m.source||''});mark(m.id)});
+ (SEED.hooks||[]).forEach((h,i,A)=>{if(seen.has(h.id))return;S.hooks.push({id:uid(),sid:h.id,topicId:topicId(h.topic),q:h.q,a:h.a,box:0,due:spread(i,A.length),created:Date.now(),source:h.source||''});mark(h.id)});
  (SEED.scores||[]).forEach(c=>{if(seen.has(c.id))return;const d=+c.done,k=+c.correct;if(d>0&&k>=0&&k<=d)S.logs.push({id:uid(),ts:Date.now(),topicId:topicId(c.topic),date:c.date||today(),done:d,correct:k,conf:3,note:'From '+(c.source||'an earlier quiz')});mark(c.id)});
  if(ch){S.seedSeen=[...seen];save()}}
 function renderQB(){const el=$('#qb-topic');if(!el)return;const cnt={};BANK.forEach(q=>cnt[q.topic]=(cnt[q.topic]||0)+1);const v=el.value;
@@ -391,18 +399,23 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;let P=BANK;
  if(t==='__weak'){const w=S.topics.map(x=>({n:x.name,s:tStats(x.id).recent})).filter(x=>x.s!=null).sort((a,b)=>a.s-b.s).slice(0,4).map(x=>x.n);P=BANK.filter(q=>w.includes(q.topic));if(!P.length)P=BANK}
  else if(t)P=BANK.filter(q=>q.topic===t);
- qb={items:shuffle([...P]).slice(0,n),i:0,shown:false,res:[]};qbCard()}
-const fmtQ=s=>esc(s).replace(/\s([A-E][).])\s/g,'<br>$1 ');
+ qb={items:shuffle([...P]).slice(0,n),i:0,shown:false,res:[],logs:{},hist:[]};qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
+
 function qbCard(){const el=$('#qbrun');if(!qb){el.innerHTML='';return}const it=qb.items[qb.i];
- if(!it){const ok=qb.res.filter(x=>x.ok).length;el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>${qb.res.length-ok} wrong answer${qb.res.length-ok===1?'':'s'} added to your quiz misses. The session is saved to your progress.</p><div class="row" style="justify-content:center"><button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;$('#qbagain').onclick=qbStart;return}
- el.innerHTML=`<div class="card fc"><div class="meta">${esc(it.topic)} · ${qb.i+1} of ${qb.items.length}${it.source?' · from '+esc(it.source):''}</div><div class="q" style="text-align:left">${fmtQ(it.q)}</div>${qb.shown?`<div class="a" style="text-align:left"><b>Answer:</b> ${esc(it.a)}</div><div class="row"><button class="danger" id="qbno">I got it wrong</button><button class="pri" id="qbyes">I got it right</button></div>`:'<button class="pri" id="qbshow">Show answer</button>'}</div>`;
- const sh=$('#qbshow');if(sh)sh.onclick=()=>{qb.shown=true;qbCard()};
+ if(!it){const ok=qb.res.filter(x=>x.ok).length;el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Wrong answers went into your quiz misses as you went, and your progress was saved after every question.</p><div class="row" style="justify-content:center"><button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;$('#qbagain').onclick=qbStart;return}
+ el.innerHTML=`<div class="card fc"><div class="meta">${esc(it.topic)} · ${qb.i+1} of ${qb.items.length}${it.source?' · from '+esc(it.source):''}</div><div class="q" style="text-align:left">${fmtQ(it.q)}</div>${qb.shown?`<div class="a" style="text-align:left"><b>Answer:</b> ${esc(it.a)}</div><div class="row"><button class="danger" id="qbno">I got it wrong</button><button class="pri" id="qbyes">I got it right</button></div>`:'<button class="pri" id="qbshow">Show answer</button>'}${qb.hist.length?'<div style="margin-top:12px"><button class="sm ghost" data-qbu="1">Undo last answer</button></div>':''}<p class="note" style="margin:10px 0 0">Every answer is saved as you go, so you can stop at any time.</p></div>`;
+ const sh=$('#qbshow');if(sh)sh.onclick=()=>{qb.shown=true;qbCard();const y=$('#qbyes');if(y)y.scrollIntoView({behavior:'smooth',block:'nearest'})};
  const y=$('#qbyes'),no=$('#qbno');if(y){y.onclick=()=>qbMark(true);no.onclick=()=>qbMark(false)}}
-function qbMark(ok){reward(ok);const it=qb.items[qb.i];qb.res.push({it,ok});qb.i++;qb.shown=false;
- if(qb.i<qb.items.length)save();if(qb.i>=qb.items.length){const by={};qb.res.forEach(({it,ok})=>{const b=by[it.topic]||(by[it.topic]={d:0,c:0});b.d++;if(ok)b.c++;
-   if(!ok&&!S.misses.some(m=>m.q===it.q))S.misses.push({id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:'Quiz bank'})});
-  for(const k in by)S.logs.push({id:uid(),ts:Date.now(),topicId:topicId(k),date:today(),done:by[k].d,correct:by[k].c,conf:3,note:'Quiz bank'});save()}
- qbCard()}
+function qbMark(ok){const it=qb.items[qb.i],h={xp:S.xp,best:S.best,bonusDay:S.bonusDay,run,miss:null,log:null,newLog:false};
+ reward(ok);qb.res.push({it,ok});
+ let L=S.logs.find(l=>l.id===qb.logs[it.topic]);if(!L){L={id:uid(),ts:Date.now(),topicId:topicId(it.topic),date:today(),done:0,correct:0,conf:3,note:'Quiz bank'};S.logs.push(L);qb.logs[it.topic]=L.id;h.newLog=true}
+ L.done++;if(ok)L.correct++;h.log=L.id;
+ if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:'Quiz bank'};S.misses.push(m);h.miss=m.id}
+ qb.hist.push(h);qb.i++;qb.shown=false;save();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
+function qbUndo(){const h=qb&&qb.hist.pop();if(!h)return;qb.res.pop();qb.i--;qb.shown=true;S.xp=h.xp;S.best=h.best;S.bonusDay=h.bonusDay;run=h.run;clearBanners();
+ const L=S.logs.find(l=>l.id===h.log);
+ if(L){L.done=0;L.correct=0;qb.res.filter(x=>x.it.topic===qb.items[qb.i].topic).forEach(x=>{L.done++;if(x.ok)L.correct++});if(!L.done){S.logs=S.logs.filter(l=>l.id!==L.id);delete qb.logs[qb.items[qb.i].topic]}}
+ if(h.miss)S.misses=S.misses.filter(m=>m.id!==h.miss);save();qbCard()}
 $('#qbgo').onclick=qbStart;
 
 // ---- rewards: rockets, starbursts, quasars, points ----
@@ -415,9 +428,10 @@ function rocket(){fxAdd('<div class="trail"></div>',1400);fxAdd(`<svg class="rk"
 function starburst(){let r='';for(let i=0;i<28;i++)r+=`<i style="--a:${(i*360/28).toFixed(0)}deg;--d:${(90+Math.random()*120).toFixed(0)}px"></i>`;fxAdd(`<div class="burst"><b></b>${r}</div>`,1300)}
 function quasar(){fxAdd('<div class="qsr"><div class="jet u"></div><div class="jet d"></div><div class="disk"></div><div class="core"></div></div>',2700)}
 function pts(t){fxAdd(`<div class="pts">${esc(t)}</div>`,1500)}
-let bAt=0;function banner(t){const now=Date.now(),at=Math.max(now,bAt);bAt=at+1700;setTimeout(()=>fxAdd(`<div class="banner">${esc(t)}</div>`,2300),at-now)}
+let bAt=0,bT=[];function banner(t){const now=Date.now(),at=Math.max(now,bAt);bAt=at+1300;bT.push(setTimeout(()=>fxAdd(`<div class="banner">${esc(t)}</div>`,1900),at-now))}
+function clearBanners(){bT.forEach(clearTimeout);bT=[];bAt=0;fx.querySelectorAll('.banner').forEach(n=>n.remove())}
 function dayBonus(){const td=today();if(S.bonusDay===td)return 0;const had=S.logs.some(l=>l.date===td);S.bonusDay=td;const st=Math.max(1,streak()+(had?0:1)),b=20*Math.min(st,7);S.xp+=b;banner(`Day ${st} streak · +${b}`);say(`Study streak day ${st}, ${b} bonus points`);return b}
-function reward(ok){const before=rank();if(!ok){run=0;return}
+function reward(ok){const before=rank();if(!ok){run=0;clearBanners();return}
  run++;let p=10+Math.min(25,5*(run-1));if(run===3)p+=15;if(run===5)p+=30;S.xp+=p;if(run>S.best)S.best=run;dayBonus();
  if(!RM)rocket();pts('+'+p);say(`Correct, ${p} points, ${run} in a row`);
  if(run===3||(run>5&&run%3===0)){setTimeout(starburst,RM?0:350);banner(run+' in a row!')}
