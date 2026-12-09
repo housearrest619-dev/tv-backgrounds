@@ -194,7 +194,7 @@ const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const pct=(c,d)=>d?Math.round(c/d*100):null;
-const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],exam:'',xp:0,best:0,bonusDay:''});
+const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],exam:'',xp:0,best:0,bonusDay:''});
 const clean=o=>{const b=blank();if(o&&typeof o==='object'){for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay}
  const str=v=>typeof v==='string'&&v.length>0,day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
  b.topics=b.topics.filter(t=>t&&str(t.id)&&str(t.name));const tids=new Set(b.topics.map(t=>t.id));
@@ -230,7 +230,7 @@ async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return
  db=d;ref=db.doc('data/users/'+id+'/galaxy');
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
  ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(dirty||writing)return;
-  if(s.exists){const st=s.data().state;S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
+  if(s.exists){const st=s.data().state;S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
@@ -416,7 +416,7 @@ $('#impb').onclick=e=>{let o;try{o=JSON.parse($('#imp').value)}catch(x){$('#impm
  confirm2(e.target,'imp',()=>{S=hydrate(c0);sel=null;$('#imp').value='';$('#impmsg').textContent=`Backup restored: ${S.topics.length} topics, ${S.logs.length} sessions, ${S.misses.length} misses, ${S.hooks.length} hooks.`;save()})};
 
 // ---- seed from existing AKP artifacts + quiz bank ----
-const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];BANK.forEach(q=>{if(q.ecg||q.ecgA)ECGQ[normQ(q.q)]={ecg:q.ecg,ecgA:q.ecgA}});if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);for(const k of ['misses','hooks'])S[k]=S[k].filter(x=>x.q||!x.sid||SMAP[x.sid]);hydrate(S)}applySeed();renderQB();if(!qb)qbCard();render()});
+const seedP=fetch('seed.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SEED=j;BANK=(j&&Array.isArray(j.questions))?j.questions:[];BANK.forEach(q=>{if(q.ecg||q.ecgA)ECGQ[normQ(q.q)]={ecg:q.ecg,ecgA:q.ecgA}});if(j){(j.misses||[]).concat(j.hooks||[]).forEach(x=>SMAP[x.id]=x);for(const k of ['misses','hooks'])S[k]=S[k].filter(x=>x.q||!x.sid||SMAP[x.sid]);hydrate(S)}applySeed();renderQB();if(!qb)qbCard();render();qbAuto()});
 function settle(){if(settled)return;settled=true;applySeed()}
 function topicId(name){const nl=String(name).toLowerCase();let t=S.topics.find(x=>x.name.toLowerCase()===nl)||S.topics.find(x=>(x.aka||[]).some(a=>String(a).toLowerCase()===nl));if(!t){t={id:uid(),name:String(name),created:Date.now()};S.topics.push(t)}return t.id}
 function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]);let ch=false;const spread=(i,n)=>addDays(today(),Math.floor(i*42/Math.max(1,n)));const mark=id=>{seen.add(id);ch=true};
@@ -445,8 +445,10 @@ function parseMCQ(it){const q=String(it.q||''),m0=[...q.matchAll(optRx(q))],m=[]
  const ks=[...A.split(/\.\s/)[0].matchAll(/(?:^\s*|\band\s+|,\s*|&\s*|\+\s*)\(?([A-H])\)/g)].map(x=>x[1]).filter((L,i,a)=>a.indexOf(L)===i&&opts.some(o=>o[0]===L));
  return{stem,opts,key:k[1],keys:ks.length>1?ks:[k[1]]}}
 const normQ=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90);
-function qbPersist(){try{if(!qb||qb.i>=qb.items.length){localStorage.removeItem(QKEY);return}localStorage.setItem(QKEY,JSON.stringify({ids:qb.items.map(x=>x.id),i:qb.i,res:qb.res.map(r=>({id:r.it.id,ok:r.ok,pick:r.pick||''})),logs:qb.logs,day:qb.day,ts:Date.now()}))}catch(e){}}
-function qbSaved(){try{const o=JSON.parse(localStorage.getItem(QKEY));if(o&&Array.isArray(o.ids)&&o.i<o.ids.length&&Date.now()-o.ts<3*864e5)return o}catch(e){}return null}
+function qbClear(){try{localStorage.removeItem(QKEY)}catch(e){}if(S.cq&&S.cq.length){S.cq=[];save()}}
+function qbPersist(){if(!qb||qb.i>=qb.items.length){qbClear();return}const o={ids:qb.items.map(x=>x.id),i:qb.i,res:qb.res.map(r=>({id:r.it.id,ok:r.ok,pick:r.pick||''})),logs:qb.logs,day:qb.day,ts:Date.now()};try{localStorage.setItem(QKEY,JSON.stringify(o))}catch(e){}S.cq=[o];save()}
+function qbSaved(){const ok=o=>o&&Array.isArray(o.ids)&&o.i<o.ids.length&&Date.now()-o.ts<7*864e5;let a=null;try{a=JSON.parse(localStorage.getItem(QKEY))}catch(e){}const b=(S.cq||[])[0];if(!ok(a))a=null;if(!ok(b))return a;return a&&a.ts>=b.ts?a:b}
+let autoRes=false;function qbAuto(){if(autoRes||qb||!BANK.length)return;const o=qbSaved();if(!o)return;autoRes=true;if(Date.now()-o.ts<2*3600e3){go('quiz');qbResume()}else qbCard()}
 function qbResume(){const o=qbSaved();if(!o)return;const by=Object.fromEntries(BANK.map(x=>[x.id,x]));const items=o.ids.map(id=>by[id]).filter(Boolean);if(!items.length)return;
  qb={items,i:Math.min(o.i,items.length),shown:false,ans:null,res:o.res.filter(r=>by[r.id]).map(r=>({it:by[r.id],ok:r.ok,pick:r.pick})),logs:o.logs||{},day:o.day||today(),hist:[]};qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 function paperKey(q){return String(q.paper||'').split(' part')[0]}
@@ -462,9 +464,9 @@ function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const pp=$('
  qb={items:shuffle(items),i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 function qbEnd(el){const ok=qb.res.filter(x=>x.ok).length,W=qb.res.filter(x=>!x.ok);
  el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Every answer was saved as you went. Wrong answers are in your quiz misses for review.</p>${W.length?`<div style="text-align:left"><h3 style="margin:12px 0 6px">Review these</h3><ul class="list">${W.map(({it})=>{const p=parseMCQ(it);return`<li><div><div class="meta">${esc(it.topic)}</div><div>${esc((p?p.stem:it.q).slice(0,160))}${(p?p.stem:it.q).length>160?' …':''}</div><div class="meta">Answer: ${esc(String(it.a).slice(0,200))}</div></div></li>`}).join('')}</ul></div>`:''}<div class="row" style="justify-content:center"><button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;
- $('#qbagain').onclick=qbStart;localStorage.removeItem(QKEY)}
+ $('#qbagain').onclick=qbStart;qbClear()}
 function qbCard(){const el=$('#qbrun');if(!qb){const o=qbSaved();el.innerHTML=o?`<div class="card fc"><div class="q">You have a quiz in progress: question ${o.i+1} of ${o.ids.length}.</div><div class="row" style="justify-content:center"><button class="pri" id="qbres">Resume quiz</button><button id="qbdrop">Discard it</button></div></div>`:'';
-  if(o){$('#qbres').onclick=qbResume;$('#qbdrop').onclick=()=>{localStorage.removeItem(QKEY);qbCard()}}return}
+  if(o){$('#qbres').onclick=qbResume;$('#qbdrop').onclick=()=>{qbClear();qbCard()}}return}
  const it=qb.items[qb.i];if(!it){qbEnd(el);return}
  const p=parseMCQ(it),head=`<div class="meta">${esc(it.topic)} · ${qb.i+1} of ${qb.items.length}${isClaudeQ(it)?' · <b>Claude question</b> (not a real exam recall)':it.source?' · from '+esc(it.source):''}${p?'':' · recall card: mark yourself'}</div>`;
  const undo=qb.hist.length?'<div style="margin-top:12px"><button class="sm ghost" data-qbu="1">Undo last answer</button></div>':'';
