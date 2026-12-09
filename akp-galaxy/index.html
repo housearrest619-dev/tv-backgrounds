@@ -143,7 +143,7 @@ footer{padding:20px 0 40px}
 
 <section id="v-quiz" class="hide">
  <div class="card"><h2>Quiz bank</h2><p class="note" id="qbinfo">Loading questions from your AKP quizzes…</p>
-  <div class="row"><div><label for="qb-topic">Topic</label><select id="qb-topic"></select></div><div style="flex:0 1 140px"><label for="qb-n">Questions</label><select id="qb-n"><option>10</option><option selected>20</option><option>40</option></select></div><button class="pri" id="qbgo" style="flex:0 0 auto">Start quiz</button></div><label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="realonly" style="width:20px;height:20px"> Real recalls only: leave out Claude questions (written to fill syllabus gaps, not from past papers)</label><label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="quiet" style="width:20px;height:20px"> Quiet mode: no rockets, banners or floating points</label>
+  <div class="row"><div><label for="qb-topic">Topic</label><select id="qb-topic"></select></div><div><label for="qb-paper">Past paper (whole paper, in order)</label><select id="qb-paper"></select></div><div style="flex:0 1 140px"><label for="qb-n">Questions</label><select id="qb-n"><option>10</option><option selected>20</option><option>40</option></select></div><button class="pri" id="qbgo" style="flex:0 0 auto">Start quiz</button></div><label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="realonly" style="width:20px;height:20px"> Real recalls only: leave out Claude questions (written to fill syllabus gaps, not from past papers)</label><label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="quiet" style="width:20px;height:20px"> Quiet mode: no rockets, banners or floating points</label>
   <p class="note">Mark yourself honestly. Each quiz is saved as a practice session, and anything you get wrong goes straight into your quiz misses.</p></div>
  <div id="qbrun"></div>
 </section>
@@ -427,6 +427,7 @@ function applySeed(){if(!settled||!SEED)return;const seen=new Set(S.seedSeen||[]
  if(ch){S.seedSeen=[...seen];save()}}
 function renderQB(){const el=$('#qb-topic');if(!el)return;const cnt={};BANK.forEach(q=>cnt[q.topic]=(cnt[q.topic]||0)+1);const v=el.value;
  el.innerHTML=`<option value="">All topics (${BANK.length})</option><option value="__weak">My weakest topics</option>`+Object.keys(cnt).sort().map(t=>`<option value="${esc(t)}">${esc(t)} (${cnt[t]})</option>`).join('');if(v)el.value=v;
+ const pe=$('#qb-paper');if(pe){const pv=pe.value,pc={};BANK.forEach(q=>{if(q.paper){const k=paperKey(q);pc[k]=(pc[k]||0)+1}});const M={JAN:1,MAY:5,SEPT:9,SEP:9},ord=k=>{const m=/^([A-Z]+)'(\d\d)/.exec(k);return m?(+m[2])*12+(M[m[1]]||0):0};pe.innerHTML=`<option value="">None: use the topic above</option>`+Object.keys(pc).sort((a,b)=>ord(b)-ord(a)).map(k=>`<option value="${esc(k)}">${esc(k)} (${pc[k]} questions)</option>`).join('');if(pv)pe.value=pv}
  const nb=BANK.filter(isClaudeQ).length;$('#qbinfo').textContent=BANK.length?`${BANK.length} questions: ${BANK.length-nb} from past-paper recalls and your AKP quizzes and pages, and ${nb} Claude questions (marked as such; written to fill syllabus gaps, not real exam recalls, checked by both review boards).`:'No question bank found yet.'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // ---- answers: your private notes shown separately, plus a glossary of UK bodies and abbreviations ----
@@ -448,8 +449,9 @@ function qbPersist(){try{if(!qb||qb.i>=qb.items.length){localStorage.removeItem(
 function qbSaved(){try{const o=JSON.parse(localStorage.getItem(QKEY));if(o&&Array.isArray(o.ids)&&o.i<o.ids.length&&Date.now()-o.ts<3*864e5)return o}catch(e){}return null}
 function qbResume(){const o=qbSaved();if(!o)return;const by=Object.fromEntries(BANK.map(x=>[x.id,x]));const items=o.ids.map(id=>by[id]).filter(Boolean);if(!items.length)return;
  qb={items,i:Math.min(o.i,items.length),shown:false,ans:null,res:o.res.filter(r=>by[r.id]).map(r=>({it:by[r.id],ok:r.ok,pick:r.pick})),logs:o.logs||{},day:o.day||today(),hist:[]};qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
+function paperKey(q){return String(q.paper||'').split(' part')[0]}
 function isClaudeQ(q){return /^Claude question|^Board-checked new question/.test(q.source||'')}
-function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const BK=$('#realonly').checked?BANK.filter(q=>!isClaudeQ(q)):BANK;let P=BK,groups=null;
+function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const pp=$('#qb-paper')&&$('#qb-paper').value;if(pp){const L=BANK.filter(q=>paperKey(q)===pp).sort((a,b)=>String(a.paper).localeCompare(String(b.paper))||(a.n||0)-(b.n||0));if(L.length){qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'});return}}const BK=$('#realonly').checked?BANK.filter(q=>!isClaudeQ(q)):BANK;let P=BK,groups=null;
  if(t==='__weak'){const st=S.topics.map(x=>({n:x.name,s:tStats(x.id)})).filter(x=>BK.some(q=>q.topic===x.n));
   // weakest = lowest recent score, and topics with too little practice count as weak too
   const w=st.sort((a,b)=>((a.s.recent??-1)-(b.s.recent??-1))||(a.s.done-b.s.done)).slice(0,4).map(x=>x.n);groups=w.map(n=>BK.filter(q=>q.topic===n));if(!groups.some(g=>g.length))groups=null}
