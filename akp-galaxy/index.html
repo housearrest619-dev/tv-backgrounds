@@ -693,7 +693,13 @@ $('#yrgo').onclick=yrStart;
 // ---- mock papers (e.g. Dr Fatima's): answers recorded only; no key or marking shown ----
 function mkList(){return(SEED&&Array.isArray(SEED.mocks))?SEED.mocks:[]}
 function mkSt(m){S.mk=S.mk&&typeof S.mk==='object'?S.mk:{};return S.mk[m.name]=S.mk[m.name]||{ans:{},i:0}}
-function mkCards(){const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),d=Object.keys(st.ans).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span><span>No answers shown</span></button>`}).join('')}
+
+function mkImport(){if(!settled||!BANK.length)return;let ch=false;mkList().forEach(m=>{const st=mkSt(m);if(st.imported||!m.items.every(x=>x.ck))return;const A=Object.assign({},m.yours||{},st.ans);if(Object.keys(A).length<m.items.length)return;
+ const by=Object.fromEntries(BANK.map(q=>[q.id,q])),res=[];S.rans=S.rans||{};const seen=new Set(S.qSeen||[]);
+ m.items.forEach(x=>{const q=by[x.id];if(!q)return;const ok=A[x.n]===x.ck;res.push({it:q,ok});S.rans[q.id]=ok?1:0;seen.add(q.id);
+  if(!ok&&!S.misses.some(z=>z.q===q.q))S.misses.push({id:uid(),topicId:topicId(q.topic),q:q.q,a:q.a+' Your answer: '+A[x.n]+'.',box:0,due:today(),created:Date.now(),resolved:false,source:'Quiz · '+m.name})});
+ if(!res.length)return;const rp=akpReport(res);rp.of=m.items.length;S.reports=(S.reports||[]).concat([rp]).slice(-60);S.qSeen=[...seen];st.imported=Date.now();st.score=rp.ok;ch=true});if(ch)save()}
+function mkCards(){mkImport();const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),d=Object.keys(st.ans).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span><span>${st.imported?'Marked: '+st.score+' of '+n+' (provisional key)':'No answers shown'}</span></button>`}).join('')}
 let mkI=-1,mkEnd=false;
 function mkBox(){let b=$('#mkrun');if(!b){const y=$('#yrlist');b=document.createElement('div');b.id='mkrun';(y.closest('.card')||y).insertAdjacentElement('afterend',b)}return b}
 function mkLine(m,st){return m.name+' – my answers\n'+m.items.map(x=>x.n+' '+(st.ans[x.n]||'-')).join('\n')}

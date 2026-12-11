@@ -1,4 +1,5 @@
 {
+"mock": {
 "name": "Major system mock",
 "by": "Dr Fatima's AKP Major Systems Mock (2026)",
 "items": [
@@ -23,7 +24,9 @@
 "Clindamycin"
 ]
 ],
-"id": "fm:c17a5163d4"
+"id": "fm:c17a5163d4",
+"ck": "D",
+"topic": "Infection & immunology"
 },
 {
 "n": 2,
@@ -46,7 +49,9 @@
 "Chest X-ray"
 ]
 ],
-"id": "fm:47863cde24"
+"id": "fm:47863cde24",
+"ck": "B",
+"topic": "Metabolic & electrolytes"
 },
 {
 "n": 3,
@@ -69,7 +74,9 @@
 "Cerebral abscess"
 ]
 ],
-"id": "fm:0982548ebe"
+"id": "fm:0982548ebe",
+"ck": "D",
+"topic": "Cardiology"
 },
 {
 "n": 4,
@@ -92,7 +99,9 @@
 "Assessment of urine output"
 ]
 ],
-"id": "fm:0b887d6e04"
+"id": "fm:0b887d6e04",
+"ck": "B",
+"topic": "Gastroenterology & hepatology"
 },
 {
 "n": 5,
@@ -115,7 +124,9 @@
 "Renal vein Doppler"
 ]
 ],
-"id": "fm:36f1772589"
+"id": "fm:36f1772589",
+"ck": "D",
+"topic": "Neonatology"
 },
 {
 "n": 6,
@@ -138,7 +149,9 @@
 "Renal dialysis"
 ]
 ],
-"id": "fm:5fd93a613c"
+"id": "fm:5fd93a613c",
+"ck": "C",
+"topic": "Nephrology & urology"
 },
 {
 "n": 7,
@@ -161,7 +174,9 @@
 "Transcatheter occlusion"
 ]
 ],
-"id": "fm:42b4e09acc"
+"id": "fm:42b4e09acc",
+"ck": "D",
+"topic": "Cardiology"
 },
 {
 "n": 8,
@@ -184,7 +199,9 @@
 "Second-generation oral antihistamine"
 ]
 ],
-"id": "fm:4f523fed56"
+"id": "fm:4f523fed56",
+"ck": "B",
+"topic": "ENT & audiology"
 },
 {
 "n": 9,
@@ -207,7 +224,9 @@
 "Post-streptococcal glomerulonephritis (PSGN)"
 ]
 ],
-"id": "fm:6f4e1ddecd"
+"id": "fm:6f4e1ddecd",
+"ck": "C",
+"topic": "Nephrology & urology"
 },
 {
 "n": 10,
@@ -230,7 +249,9 @@
 "Chest pain"
 ]
 ],
-"id": "fm:c81886ac1a"
+"id": "fm:c81886ac1a",
+"ck": "B",
+"topic": "Haematology & oncology"
 },
 {
 "n": 11,
@@ -253,7 +274,9 @@
 "Insulin at the time of hypoglycaemia"
 ]
 ],
-"id": "fm:42c03fb222"
+"id": "fm:42c03fb222",
+"ck": "D",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 12,
@@ -276,7 +299,9 @@
 "Vitamin E deficiency"
 ]
 ],
-"id": "fm:6387c81470"
+"id": "fm:6387c81470",
+"ck": "C",
+"topic": "Haematology & oncology"
 },
 {
 "n": 13,
@@ -295,7 +320,9 @@
 "Pyloric stenosis"
 ]
 ],
-"id": "fm:93a8c8a045"
+"id": "fm:93a8c8a045",
+"ck": "C",
+"topic": "Gastroenterology & hepatology"
 },
 {
 "n": 14,
@@ -318,7 +345,9 @@
 "Premature adrenarche"
 ]
 ],
-"id": "fm:bdd78486e8"
+"id": "fm:bdd78486e8",
+"ck": "D",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 15,
@@ -337,7 +366,9 @@
 "Hyper-IgE syndrome"
 ]
 ],
-"id": "fm:11fc2b96fc"
+"id": "fm:11fc2b96fc",
+"ck": "C",
+"topic": "Infection & immunology"
 },
 {
 "n": 16,
@@ -360,7 +391,9 @@
 "Hereditary motor sensory neuropathy"
 ]
 ],
-"id": "fm:e1b2c7a366"
+"id": "fm:e1b2c7a366",
+"ck": "C",
+"topic": "Musculoskeletal"
 },
 {
 "n": 17,
@@ -383,7 +416,9 @@
 "No treatment"
 ]
 ],
-"id": "fm:af73df12f4"
+"id": "fm:af73df12f4",
+"ck": "A",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 18,
@@ -406,7 +441,9 @@
 "Narcolepsy"
 ]
 ],
-"id": "fm:45433cd244"
+"id": "fm:45433cd244",
+"ck": "D",
+"topic": "Neurology"
 },
 {
 "n": 19,
@@ -429,7 +466,9 @@
 "Galactose-1-phosphate uridylyltransferase"
 ]
 ],
-"id": "fm:fb85296d31"
+"id": "fm:fb85296d31",
+"ck": "D",
+"topic": "Metabolic & electrolytes"
 },
 {
 "n": 20,
@@ -452,7 +491,9 @@
 "Post-infectious abnormal movement (Sydenham chorea)"
 ]
 ],
-"id": "fm:f0d3188e7d"
+"id": "fm:f0d3188e7d",
+"ck": "D",
+"topic": "Neurology"
 },
 {
 "n": 21,
@@ -475,7 +516,9 @@
 "Renal ultrasound"
 ]
 ],
-"id": "fm:57133dc363"
+"id": "fm:57133dc363",
+"ck": "B",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 22,
@@ -498,7 +541,9 @@
 "Hypothalamic tumour"
 ]
 ],
-"id": "fm:a27b0945be"
+"id": "fm:a27b0945be",
+"ck": "A",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 23,
@@ -521,7 +566,9 @@
 "Wrist X-ray"
 ]
 ],
-"id": "fm:e75fac2467"
+"id": "fm:e75fac2467",
+"ck": "D",
+"topic": "Musculoskeletal"
 },
 {
 "n": 24,
@@ -544,7 +591,9 @@
 "Upper GI endoscopy"
 ]
 ],
-"id": "fm:761d705703"
+"id": "fm:761d705703",
+"ck": "B",
+"topic": "Gastroenterology & hepatology"
 },
 {
 "n": 25,
@@ -567,7 +616,9 @@
 "Congenital hepatic fibrosis"
 ]
 ],
-"id": "fm:d57d6525d0"
+"id": "fm:d57d6525d0",
+"ck": "C",
+"topic": "Gastroenterology & hepatology"
 },
 {
 "n": 26,
@@ -586,7 +637,9 @@
 "Coagulation profile"
 ]
 ],
-"id": "fm:6af68b5ee5"
+"id": "fm:6af68b5ee5",
+"ck": "B",
+"topic": "Haematology & oncology"
 },
 {
 "n": 27,
@@ -605,7 +658,9 @@
 "Stridor"
 ]
 ],
-"id": "fm:1cbd540267"
+"id": "fm:1cbd540267",
+"ck": "A",
+"topic": "Pharmacology"
 },
 {
 "n": 28,
@@ -628,7 +683,9 @@
 "IV labetalol"
 ]
 ],
-"id": "fm:cc1db57e72"
+"id": "fm:cc1db57e72",
+"ck": "C",
+"topic": "Emergency & critical care"
 },
 {
 "n": 29,
@@ -651,7 +708,9 @@
 "Prescribe another adrenaline auto-injector"
 ]
 ],
-"id": "fm:271834d063"
+"id": "fm:271834d063",
+"ck": "D",
+"topic": "Allergy"
 },
 {
 "n": 30,
@@ -674,7 +733,9 @@
 "Leukaemia"
 ]
 ],
-"id": "fm:c2562ca3fb"
+"id": "fm:c2562ca3fb",
+"ck": "A",
+"topic": "Haematology & oncology"
 },
 {
 "n": 31,
@@ -697,7 +758,9 @@
 "Fragile X syndrome AKP Major Systems Mock By Dr. Fatima Pictorial Diagnosis Section Questions 32–36"
 ]
 ],
-"id": "fm:34ebcbd54f"
+"id": "fm:34ebcbd54f",
+"ck": "D",
+"topic": "Genetics & syndromes"
 },
 {
 "n": 32,
@@ -717,7 +780,9 @@
 ]
 ],
 "img": "mock/fm32.jpg",
-"id": "fm:235492dd6d"
+"id": "fm:235492dd6d",
+"ck": "C",
+"topic": "Radiology"
 },
 {
 "n": 33,
@@ -741,7 +806,9 @@
 ]
 ],
 "img": "mock/fm33.jpg",
-"id": "fm:dd5ca7b62d"
+"id": "fm:dd5ca7b62d",
+"ck": "B",
+"topic": "Endocrinology & diabetes"
 },
 {
 "n": 34,
@@ -761,7 +828,9 @@
 ]
 ],
 "img": "mock/fm34.jpg",
-"id": "fm:4e768bb7ee"
+"id": "fm:4e768bb7ee",
+"ck": "A",
+"topic": "Dermatology"
 },
 {
 "n": 35,
@@ -785,7 +854,9 @@
 ]
 ],
 "img": "mock/fm35.jpg",
-"id": "fm:aa375eb5b6"
+"id": "fm:aa375eb5b6",
+"ck": "D",
+"topic": "Neurology"
 },
 {
 "n": 36,
@@ -809,7 +880,385 @@
 ]
 ],
 "img": "mock/fm36.jpg",
-"id": "fm:e405e26332"
+"id": "fm:e405e26332",
+"ck": "A",
+"topic": "Radiology"
+}
+],
+"yours": {
+"1": "C",
+"2": "B",
+"3": "D",
+"4": "B",
+"5": "D",
+"6": "C",
+"7": "B",
+"8": "B",
+"9": "C",
+"10": "B",
+"11": "D",
+"12": "B",
+"13": "C",
+"14": "D",
+"15": "B",
+"16": "C",
+"17": "A",
+"18": "C",
+"19": "B",
+"20": "D",
+"21": "A",
+"22": "A",
+"23": "D",
+"24": "C",
+"25": "B",
+"26": "B",
+"27": "C",
+"28": "C",
+"29": "D",
+"30": "D",
+"31": "B",
+"32": "C",
+"33": "B",
+"34": "A",
+"35": "D",
+"36": "A"
+}
+},
+"questions": [
+{
+"topic": "Infection & immunology",
+"q": "A 3-year-old child with chickenpox presents with disseminated erythema and fever. On examination, heart rate is 180 beats/min, blood pressure is 70/40 mmHg, urine output is decreased and CRT is less than 1 second. The child is already receiving ceftriaxone. What will you add? A) Rifampicin B) Gentamicin C) Vancomycin D) Clindamycin",
+"a": "D) Clindamycin. Chickenpox followed by erythroderma and shock is streptococcal toxic shock; clindamycin is added to switch off toxin production. Source: UKHSA invasive group A streptococcal guidance (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 1,
+"id": "fm:c17a5163d4"
+},
+{
+"topic": "Metabolic & electrolytes",
+"q": "A 1-day-old baby presents with hypothermia (35.8°C), poor feeding and floppiness. Blood gas shows pH 7.49, pCO2 3.5 and bicarbonate 22. Random blood glucose is 6.8 mmol/L. Which investigation will help establish the diagnosis? A) Blood culture B) Ammonia C) Lactate D) Chest X-ray",
+"a": "B) Ammonia. A floppy, hypothermic day-1 baby with respiratory alkalosis and normal glucose suggests a urea cycle disorder: check plasma ammonia urgently. Source: BIMDG emergency guidelines (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 2,
+"id": "fm:47863cde24"
+},
+{
+"topic": "Cardiology",
+"q": "A 12-year-old child with Down syndrome, who is following his growth charts, is an immigrant and had an upper respiratory tract infection 5 days ago. He develops convulsions with a normal temperature and increasing drowsiness. Blood pressure is 180/110 mmHg, heart rate is 100 beats/min and SpO2 is 87% in room air. Cyanosis and clubbing are present. There are no audible heart murmurs, but S2 is loud. What is the cause of his condition? A) Intracranial tumour B) Tuberculous meningitis C) Bacterial meningitis D) Cerebral abscess",
+"a": "D) Cerebral abscess. Down syndrome with cyanosis, clubbing and a loud P2 is Eisenmenger physiology; a right-to-left shunt lets bacteria bypass the lungs, so afebrile seizures and drowsiness suggest a cerebral abscess. Source: RCPCH AKP curriculum (cardiology) (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 3,
+"id": "fm:0982548ebe"
+},
+{
+"topic": "Gastroenterology & hepatology",
+"q": "A 6-week-old baby presents with projectile vomiting. Weight has remained on the 2nd centile over the last 2 weeks. What is the most appropriate next step? A) Ultrasound of the abdomen B) Arterial blood gas (ABG) C) Abdominal X-ray D) Assessment of urine output",
+"a": "B) Arterial blood gas (ABG). Suspected pyloric stenosis: a blood gas with electrolytes looks for hypochloraemic hypokalaemic alkalosis, which must be corrected before surgery; ultrasound confirms the diagnosis. Uncertain: ultrasound (A) is also defensible. The matching SEPT'24 recall keyed a capillary blood gas. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 4,
+"id": "fm:0b887d6e04",
+"unsure": 1
+},
+{
+"topic": "Neonatology",
+"q": "A neonate who was admitted to NICU and had an umbilical venous catheter inserted presents again after 1 week with haematuria. Which investigation should be performed to confirm the diagnosis? A) Ultrasound of the abdomen B) Renal function tests C) Serum electrolytes D) Renal vein Doppler",
+"a": "D) Renal vein Doppler. Haematuria after an umbilical venous catheter suggests renal vein thrombosis; renal ultrasound with Doppler confirms it. Source: matching MAY'22 recall (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 5,
+"id": "fm:36f1772589"
+},
+{
+"topic": "Nephrology & urology",
+"q": "A child had a sore throat 10 days ago and now presents with oedema, haematuria and proteinuria. Blood pressure is 180/110 mmHg. Creatinine is elevated and potassium is 7.6 mmol/L. ECG shows peaked T waves and ST depression. What is the immediate action? A) Salbutamol nebulisation B) Calcium Resonium resin C) Calcium gluconate D) Renal dialysis",
+"a": "C) Calcium gluconate. Hyperkalaemia with ECG changes: give IV calcium gluconate first to stabilise the heart, then salbutamol and insulin-dextrose. Source: APLS (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 6,
+"id": "fm:5fd93a613c"
+},
+{
+"topic": "Cardiology",
+"q": "A 3-year-old child with recurrent glue ear is due to undergo surgery. During the preoperative assessment, she is incidentally found to have a small patent ductus arteriosus (PDA). What is the management? A) No treatment; observation only B) Surgical ligation C) Medical closure with ibuprofen D) Transcatheter occlusion",
+"a": "D) Transcatheter occlusion. A PDA persisting beyond infancy is closed electively by transcatheter device. A tiny silent duct can be observed. Uncertain until Fatima's key: the matching JAN'23 recall keyed elective transcatheter closure. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 7,
+"id": "fm:42b4e09acc",
+"unsure": 1
+},
+{
+"topic": "ENT & audiology",
+"q": "A patient presents with nasal blockage and snoring, with a personal history of eczema and a family history of atopy. Oral cetirizine has not improved the symptoms. What should be added? A) Oral steroid B) Intranasal steroid C) Intranasal antihistamine D) Second-generation oral antihistamine",
+"a": "B) Intranasal steroid. Allergic rhinitis not controlled by an oral antihistamine: add an intranasal corticosteroid. Source: NICE CKS allergic rhinitis (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 8,
+"id": "fm:4f523fed56"
+},
+{
+"topic": "Nephrology & urology",
+"q": "A patient presents with recurrent haematuria and hearing difficulty. His mother has hearing loss and uses a hearing aid. Urinalysis shows proteinuria 3+ and haematuria 2+. C3 and C4 are normal, and urea and creatinine are elevated. What is the diagnosis? A) IgA nephropathy B) Nephrotic syndrome C) Alport syndrome D) Post-streptococcal glomerulonephritis (PSGN)",
+"a": "C) Alport syndrome. Haematuria, proteinuria and sensorineural deafness with an affected mother and normal complement is Alport syndrome. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 9,
+"id": "fm:6f4e1ddecd"
+},
+{
+"topic": "Haematology & oncology",
+"q": "A boy with acute lymphoblastic leukaemia (ALL) underwent a bone marrow transplant 3 weeks ago. During the morning review, the team reads a note left by the overnight shift. What is the first indication of graft-versus-host disease? A) Cough B) Diarrhoea or gastrointestinal symptoms C) Joint pain D) Chest pain",
+"a": "B) Diarrhoea or gastrointestinal symptoms. Of the options, gut symptoms (diarrhoea) are an early sign of acute graft-versus-host disease; skin rash is the classic first sign but is not offered. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 10,
+"id": "fm:c81886ac1a"
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "A full-term baby is 36 hours old. Breastfeeding was initiated immediately after birth and feeds have been regular. At 30 hours of age, the baby developed seizures and random blood glucose was undetectable. Despite continued feeding, a repeat glucose measurement was also undetectable. The baby was admitted and started on a glucose infusion rate of 10 mg/kg/min. Despite this, blood glucose remains around 1–2 mmol/L. What is the most important investigation? A) C-peptide B) Growth hormone C) Cortisol D) Insulin at the time of hypoglycaemia",
+"a": "D) Insulin at the time of hypoglycaemia. Persistent hypoglycaemia despite a glucose infusion rate of 10 mg/kg/min or more suggests hyperinsulinism: take insulin (with C-peptide, cortisol and ketones) during hypoglycaemia. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 11,
+"id": "fm:42c03fb222"
+},
+{
+"topic": "Haematology & oncology",
+"q": "A patient from a vegan Asian family presents with pallor, ataxia, paraesthesia, hyporeflexia, lethargy, anorexia and an unsteady gait. Laboratory findings show low haemoglobin, thrombocytopenia, neutropenia, raised MCV, LDH, ALP and ferritin, and hypersegmented neutrophils. What is the diagnosis? A) Immune thrombocytopenia (ITP) B) Acute lymphoblastic leukaemia (ALL) C) Vitamin B12 deficiency D) Vitamin E deficiency",
+"a": "C) Vitamin B12 deficiency. A vegan diet with neuropathy, ataxia, macrocytosis, pancytopenia and hypersegmented neutrophils is vitamin B12 deficiency. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 12,
+"id": "fm:6387c81470"
+},
+{
+"topic": "Gastroenterology & hepatology",
+"q": "A 6-week-old baby presents with projectile non-bilious vomiting, weight loss and dehydration. The baby remains hungry after vomiting. What is the cause of vomiting? A) Gastro-oesophageal reflux disease B) Cow’s milk protein allergy C) Pyloric stenosis",
+"a": "C) Pyloric stenosis. Projectile non-bilious vomiting at 6 weeks with a hungry baby is pyloric stenosis. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 13,
+"id": "fm:93a8c8a045"
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "A 6-year-old girl presents with scanty pubic hair over her vulva and increasing body odour. Bone age is 7.5 years. Other examination findings are normal. What is the best explanation for her condition? A) Pituitary tumour B) Premature thelarche C) Adrenal tumour D) Premature adrenarche",
+"a": "D) Premature adrenarche. Pubic hair and body odour only, with bone age barely advanced and no breast development, is premature adrenarche. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 14,
+"id": "fm:bdd78486e8"
+},
+{
+"topic": "Infection & immunology",
+"q": "A child presents with recurrent infections, severe eczema unresponsive to treatment, nail candidiasis, a history of multiple fractures and dysmorphic facial features including a broad nose. His father has similar facial features. What is the diagnosis? A) Chronic granulomatous disease B) Hypogammaglobulinaemia C) Hyper-IgE syndrome",
+"a": "C) Hyper-IgE syndrome. Eczema, candida, fractures, a broad nose and an affected father (autosomal dominant) is hyper-IgE (Job) syndrome. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 15,
+"id": "fm:11fc2b96fc"
+},
+{
+"topic": "Musculoskeletal",
+"q": "A 2-year-old child was born prematurely at 30 weeks. He walks on tiptoe but can stand on his heels, run and jump. He can climb stairs but is clumsy. He is not yet toilet trained and has a sacral dimple. What is the most likely diagnosis? A) Diplegic cerebral palsy B) Tethered cord syndrome C) Habitual tiptoe walking D) Hereditary motor sensory neuropathy",
+"a": "C) Habitual tiptoe walking. Idiopathic (habitual) toe walking: he can stand on his heels, run and jump; toilet training is not expected at 2 and a dimple within the natal cleft is low risk. Corrected from the matching MAY'22 recall, where tone and reflexes were normal. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 16,
+"id": "fm:e1b2c7a366"
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "A 13-year-old boy with obesity has a BMI of 38 kg/m² and an elevated HbA1c. He has participated in a weight management programme for 2 months without improvement. What will you prescribe? A) Metformin B) Sulfonylurea C) Subcutaneous insulin D) No treatment",
+"a": "A) Metformin. Type 2 diabetes in a young person: start metformin alongside lifestyle measures. Source: NICE NG18 (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 17,
+"id": "fm:af73df12f4"
+},
+{
+"topic": "Neurology",
+"q": "A teenage girl has recurrent blank episodes at home and school, often while concentrating on lessons. Her classmates notice that she closes her eyes and sometimes rolls them upwards. On regaining awareness, she realises she has missed part of the lesson. She can be roused when classmates call her name or snap their fingers. She feels sleepy throughout the day and reports that her legs give way when she laughs. What is the diagnosis? A) Pseudoseizure B) Absence seizure C) Daydreaming D) Narcolepsy",
+"a": "D) Narcolepsy. Daytime sleepiness with legs giving way on laughing (cataplexy) is narcolepsy; a child who can be roused is not having absences. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 18,
+"id": "fm:45433cd244"
+},
+{
+"topic": "Metabolic & electrolytes",
+"q": "A 5-day-old formula-fed baby presents with vomiting and bleeding from the umbilical stump. Total serum bilirubin is 240 micromol/L and unconjugated bilirubin is 220 micromol/L. ALT, AST and INR are elevated. PT is 67 seconds, aPTT is 123 seconds and fibrinogen is 0.35 g/dL. Blood and urine cultures are negative. Which test will best help establish the diagnosis? A) Liver biopsy B) Serum ammonia C) Plasma lactate D) Galactose-1-phosphate uridylyltransferase",
+"a": "D) Galactose-1-phosphate uridylyltransferase. A formula-fed baby with liver failure, coagulopathy and jaundice in the first week suggests galactosaemia: measure red cell GALT activity. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 19,
+"id": "fm:fb85296d31"
+},
+{
+"topic": "Neurology",
+"q": "An 8-year-old boy had an upper respiratory tract infection 4 months ago, after which he developed involuntary facial movements. He is aware of the movements but cannot stop them. They increase when his teacher speaks to him or asks him to perform a task (during stress). They occur both at school and at home. What is the best explanation for these abnormal movements? A) Vasovagal attack B) Post-anxiety tics C) Simple tics D) Post-infectious abnormal movement (Sydenham chorea)",
+"a": "D) Post-infectious abnormal movement (Sydenham chorea). Involuntary movements after a streptococcal infection, which the child cannot suppress and which worsen with stress, are Sydenham chorea. Tics can be briefly suppressed. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 20,
+"id": "fm:f0d3188e7d"
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "A 15-year-old boy was diagnosed with type 1 diabetes last year. Urinalysis shows protein 1+. You are planning to prescribe enalapril. Which precaution regarding investigations or monitoring will you discuss with his parents? A) Urine electrolytes after 2 days B) Measurement of blood pressure C) Urinalysis after 1 week D) Renal ultrasound",
+"a": "B) Measurement of blood pressure. ACE inhibitors can cause hypotension, hyperkalaemia and a creatinine rise: check blood pressure, and renal function and potassium in 1 to 2 weeks. Uncertain: a blood test is not offered. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 21,
+"id": "fm:57133dc363",
+"unsure": 1
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "A 14-year-old girl is tall and slim. She develops neurological symptoms and starts bumping into furniture. She is at Tanner stage 1 in all domains. What is the most likely diagnosis? A) Pituitary tumour B) Kallmann syndrome C) Turner syndrome D) Hypothalamic tumour",
+"a": "A) Pituitary tumour. Bumping into furniture means a visual field defect; with absent puberty this suggests a pituitary or suprasellar mass, typically craniopharyngioma. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 22,
+"id": "fm:a27b0945be"
+},
+{
+"topic": "Musculoskeletal",
+"q": "A 7-year-old boy presents with bone pain that wakes him from sleep. Examination is normal. WBC count is 12,000 and haemoglobin is 7 g/dL. ALP is elevated, while calcium and phosphate are at the lower end of the normal range. What is the next investigation? A) Bone marrow aspiration B) Bone scan C) DEXA scan D) Wrist X-ray",
+"a": "D) Wrist X-ray. Night bone pain with a high ALP and low-normal calcium and phosphate suggests rickets: a wrist X-ray shows it. Uncertain: Fatima's stem says Hb 7, which would point to leukaemia (bone marrow). The matching SEPT'24 recall was rickets, and the tutor chose a wrist X-ray. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 23,
+"id": "fm:e75fac2467",
+"unsure": 1
+},
+{
+"topic": "Gastroenterology & hepatology",
+"q": "A female patient with abdominal distension has been investigated for coeliac disease. IgA anti-tissue transglutaminase antibodies are elevated. What is the next appropriate step? A) Repeat total IgA to confirm the diagnosis B) Duodenal biopsy C) Trial of a gluten-free diet D) Upper GI endoscopy",
+"a": "B) Duodenal biopsy. A positive tTG needs referral for duodenal biopsy while still eating gluten; never start a gluten-free diet first. Source: NICE NG20 (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 24,
+"id": "fm:761d705703"
+},
+{
+"topic": "Gastroenterology & hepatology",
+"q": "A 12-year-old girl presents with weight loss, anorexia and vomiting. There is no relevant medication or travel history. She has mild jaundice and a scaphoid abdomen, with no palpable liver or spleen. Urine is dark and stools are normal. Ultrasound shows a normal liver and bile duct, a contracted gallbladder (the patient was not fasted), and a 17 mm cyst posterior to the kidney. Bilirubin is 84, GGT, AST and ALP are elevated, total protein is elevated, albumin is normal and prothrombin time is prolonged. Hepatitis markers are negative. What is the most likely diagnosis? A) Wilson's disease B) Primary biliary cirrhosis C) Chronic autoimmune hepatitis D) Congenital hepatic fibrosis",
+"a": "C) Chronic autoimmune hepatitis. High total protein with normal albumin means raised IgG: autoimmune hepatitis in a girl. Primary biliary cholangitis is an adult disease; always exclude Wilson's. Uncertain until Fatima's key. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 25,
+"id": "fm:d57d6525d0",
+"unsure": 1
+},
+{
+"topic": "Haematology & oncology",
+"q": "A female patient presents with severe epistaxis, fresh blood in the stool, widespread ecchymoses and purpura. Tranexamic acid has been given. Investigations show low WBC count, haemoglobin and platelet count. What is the next investigation? A) Bone marrow aspiration B) Repeat CBC with peripheral blood film C) Coagulation profile",
+"a": "B) Repeat CBC with peripheral blood film. A child with pancytopenia and bleeding: confirm with a repeat count and blood film before a bone marrow test. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 26,
+"id": "fm:6af68b5ee5"
+},
+{
+"topic": "Pharmacology",
+"q": "A patient with a haemangioma near the eye is receiving propranolol. What is the most important problem or contraindication associated with propranolol? A) Hypoglycaemia B) Supraventricular tachycardia C) Stridor",
+"a": "A) Hypoglycaemia. Propranolol in infants: hypoglycaemia (worse when not feeding) and bronchospasm are the key risks. Uncertain: the matching SEPT'24 recall keyed stopping it in a wheezy illness, so stridor (C) may be Fatima's intended answer. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 27,
+"id": "fm:1cbd540267",
+"unsure": 1
+},
+{
+"topic": "Emergency & critical care",
+"q": "A 10-year-old girl presents to the emergency department with severe headache for 3 days and neck pain on direct questioning. She is alert but distressed, with neck stiffness. Heart rate is 70 beats/min, respiratory rate is 20 breaths/min, blood pressure is 150/91 mmHg and oxygen saturation is 96%. Systemic examination is normal, with no focal neurological signs. Within 30 minutes, she becomes drowsy and unresponsive. What is the most appropriate next step? A) IV Lasix B) IV mannitol C) Intubate and ventilate D) IV labetalol",
+"a": "C) Intubate and ventilate. Headache and neck stiffness with hypertension and bradycardia, now unresponsive, means raised intracranial pressure: secure the airway by intubation and ventilation first. The matching SEPT'24 recall keyed intubation. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 28,
+"id": "fm:cc1db57e72"
+},
+{
+"topic": "Allergy",
+"q": "A 3-year-old child eats cake and peanuts at a party and develops wheeze and a rash. She looks pale. She is managed in the emergency department and receives one adrenaline auto-injector dose. What should be done next? A) Give oral antihistamine B) Inject IV steroid C) Skin prick test D) Prescribe another adrenaline auto-injector",
+"a": "D) Prescribe another adrenaline auto-injector. After anaphylaxis, prescribe two adrenaline auto-injectors and refer to allergy; antihistamines and steroids are not first-line. Source: Resuscitation Council UK 2021 (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 29,
+"id": "fm:271834d063"
+},
+{
+"topic": "Haematology & oncology",
+"q": "A 6-year-old girl has weight and height below the 0.4th centile. Two hyperpigmented patches, each less than 2 cm, are noted on her abdomen. Haemoglobin is 7 g/dL, WBC count is 3,000 and platelet count is 22,000. What is the most likely diagnosis? A) Fanconi anaemia B) Shwachman-Diamond syndrome C) Hereditary spherocytosis D) Leukaemia",
+"a": "A) Fanconi anaemia. Short stature, cafe-au-lait patches and bone marrow failure is Fanconi anaemia. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 30,
+"id": "fm:c2562ca3fb"
+},
+{
+"topic": "Genetics & syndromes",
+"q": "An 8-year-old boy attends the GP clinic. He was born at term with no neonatal problems. He has speech delay but normal hearing, and mild dysmorphic features including prominent ears and a large jaw. He is rigid on examination. What is the diagnosis? A) Marfan syndrome B) Sotos syndrome C) Beckwith-Wiedemann syndrome D) Fragile X syndrome AKP Major Systems Mock By Dr. Fatima Pictorial Diagnosis Section Questions 32–36",
+"a": "D) Fragile X syndrome AKP Major Systems Mock By Dr. Fatima Pictorial Diagnosis Section Questions 32–36. A boy with speech delay, prominent ears and a long jaw has fragile X syndrome; Sotos causes overgrowth with a large head. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 31,
+"id": "fm:34ebcbd54f"
+},
+{
+"topic": "Radiology",
+"q": "Identify the diagnosis shown in the chest X-ray of this newborn. A) Dextrocardia B) CCAM C) Congenital lobar emphysema",
+"a": "C) Congenital lobar emphysema. A hyperlucent, over-expanded left lung with vascular markings and mediastinal shift is congenital lobar emphysema; a CCAM shows cysts. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 32,
+"id": "fm:235492dd6d",
+"ecg": "fm32"
+},
+{
+"topic": "Endocrinology & diabetes",
+"q": "Identify the most likely diagnosis suggested by this picture of hyperpigmented gums in a child. A) Phenylketonuria B) Addison's disease C) Haemochromatosis D) Carotenaemia",
+"a": "B) Addison's disease. Hyperpigmented gums suggest Addison's disease (raised ACTH). (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 33,
+"id": "fm:dd5ca7b62d",
+"ecg": "fm33"
+},
+{
+"topic": "Dermatology",
+"q": "Identify the skin lesion shown in the picture. A) Mastocytoma B) Lipoma C) Infected eczema",
+"a": "A) Mastocytoma. A yellow-brown plaque with orange-peel skin is a mastocytoma (it urticates when rubbed: Darier sign). (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 34,
+"id": "fm:4e768bb7ee",
+"ecg": "fm34"
+},
+{
+"topic": "Neurology",
+"q": "Identify the most likely diagnosis shown in this MRI brain image. A) Cortical atrophy B) Brain oedema C) Hydrocephalus D) Medulloblastoma",
+"a": "D) Medulloblastoma. An enhancing posterior fossa mass with hydrocephalus in a child is most likely medulloblastoma. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 35,
+"id": "fm:aa375eb5b6",
+"ecg": "fm35"
+},
+{
+"topic": "Radiology",
+"q": "A child had a road traffic accident 6 months ago and had a subdural haematoma. He is now having convulsions and behavioural changes. What is the diagnosis shown in this CT brain image? A) Cortical atrophy B) Cerebral haemorrhage C) Subdural haematoma D) Extradural haematoma",
+"a": "A) Cortical atrophy. Dilated ventricles with widened sulci after an old head injury is cortical atrophy. (Claude's provisional answer: Fatima's key not yet received)",
+"source": "Dr Fatima's AKP Major Systems Mock (2026)",
+"paper": "Major system mock",
+"n": 36,
+"id": "fm:e405e26332",
+"ecg": "fm36"
 }
 ]
 }
