@@ -28,5 +28,25 @@
   "id": "q:0433fee7ac",
   "why": "Keyed option C names varicella zoster immunoglobulin (VZIG), which has been unavailable in the UK since September 2024. Current UKHSA guidance gives IV varicella immunoglobulin (Varitect CP or IVIG) plus IV aciclovir for neonates whose mother has chickenpox from 7 days before to 7 days after delivery. C is still the best option, but its wording is out of date.",
   "source": "UKHSA Guidelines on post-exposure prophylaxis for varicella or shingles, section D3 Group 1; Green Book chapter 34"
+ },
+ {
+  "id": "q:6df68cdcef",
+  "why": "BNFc neonatal dose is 250 mg/kg (2.5 mL/kg of 10%) over 5 minutes, not 2 mL/kg",
+  "src": "BNFc"
+ },
+ {
+  "id": "q:4e24001472",
+  "why": "BNFc initial adenosine for 1-11 years is 100 micrograms/kg (1.2 mg for 12 kg), not 150 micrograms/kg (1.8 mg)",
+  "src": "BNFc"
+ },
+ {
+  "id": "q:c7096d4d53",
+  "why": "BNFc neonate 1-28 days is 10 micrograms/kg IV; under 1 day it defers to RCUK newborn guidance, so 10 vs 20 micrograms/kg is not settled by BNFc.",
+  "src": "BNFc"
+ },
+ {
+  "id": "q:4e24001472",
+  "why": "BNFc adenosine for child 1-11 years starts at 100 micrograms/kg (1.2 mg for 12 kg); keyed 1.8 mg is 150 micrograms/kg, the under-1-year starting dose.",
+  "src": "BNFc"
  }
 ]

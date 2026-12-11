@@ -256,7 +256,7 @@
 "B": "Not this: hydralazine is later after labetalol and nitroprusside.",
 "C": "Correct: hypertensive encephalopathy is an emergency, treated first with IV labetalol.",
 "D": "Not this: oral drugs are too slow for an emergency with seizures.",
-"E": "Not this: oral enalapril is too slow, and ACE inhibitors are avoided in AGN."
+"E": "Not this: oral enalapril acts too slowly for a hypertensive emergency with seizure; BNFc lists it for hypertension and proteinuria in nephritis under expert supervision (BNFc)"
 },
 "q:03373bcaa7": {
 "A": "Not this: IV labetalol is for encephalopathy, which she does not have.",
@@ -1023,7 +1023,7 @@
 },
 "q:6e730f58d4": {
 "A": "Correct: 2 ml/kg of 10% glucose is 10 ml for a 4.8 kg infant, given IV.",
-"B": "Not this: 10 mL of 10% is correct, but 25 mL would be about 5 ml/kg, too much.",
+"B": "Not this: 25 mL of 10% is about 5 mL/kg, which matches the BNFc child dose of 500 mg/kg, so it is not too much (BNFc).",
 "C": "Not this: 50% glucose damages veins.",
 "D": "Not this: glucagon is used only when there is no IV access.",
 "E": "Not this: oral gel is not safe with a seizure."
@@ -1411,7 +1411,7 @@
 "B": "Not this: DIC gives abnormal clotting.",
 "C": "Correct: umbilical lines with haematuria, hypertension and low platelets suggest renal vein thrombosis.",
 "D": "Not this: HUS follows diarrhoea and gives haemolysis.",
-"E": "Not this: gentamicin toxicity does not cause haematuria and low platelets."
+"E": "Not this: gentamicin mainly causes ototoxicity and nephrotoxicity; thrombocytopenia is rare, and it does not explain haematuria and hypertension after UAC use (BNFc)."
 },
 "q:4072913ff5": {
 "A": "Not this: MCUG assesses reflux and valves.",
@@ -6267,7 +6267,7 @@
 "q:c43c0ded8a": {
 "A": "Not this: One pen is not enough; patients need two at all times in case a second dose is required.",
 "B": "Not this: 300 micrograms is too high for 22 kg; 150 micrograms suits 15 to 30 kg, and two should be carried.",
-"C": "Correct: Two 150 microgram pens at 15 to 30 kg weight, carried at all times (MHRA).",
+"C": "Correct: Two 150 microgram pens at 15 to 24 kg weight (300 micrograms may suit some children), carried at all times (BNFc).",
 "D": "Not this: Two 300 microgram pens are for over 30 kg, so too large for this boy.",
 "E": "Not this: 500 micrograms is the adult-strength device, far too high for a 22 kg child, who needs 150 micrograms."
 },
@@ -6577,7 +6577,7 @@
 "B": "Not this: 100 micrograms/kg is the endotracheal dose, a fivefold overdose if given intravenously.",
 "C": "Not this: The tracheal route is poorly reliable, and 10 micrograms/kg is below the current dose.",
 "D": "Not this: 1 mg is the adult dose and a gross overdose for a neonate.",
-"E": "Correct: RCUK and BNFc give IV adrenaline 20 micrograms/kg (0.2 mL/kg of 1 in 10,000) for the neonate."
+"E": "Correct: RCUK newborn guidance gives IV adrenaline 10 to 30 micrograms/kg; BNFc gives 10 micrograms/kg from day 1 and defers to RCUK under 1 day (BNFc)."
 },
 "q:77869fdd08": {
 "A": "Not this: Immediate clamping removes placental transfusion and is only for babies needing urgent resuscitation.",
@@ -9443,7 +9443,7 @@
 "E": "Not this: critical pulmonary stenosis gives a normal-sized heart and an ejection systolic murmur."
 },
 "q:ec013d35fd": {
-"A": "Correct: if anaphylaxis persists 5 minutes after IM adrenaline, repeat 150 micrograms IM (age 6 months to 6 years).",
+"A": "Correct: if anaphylaxis persists 5 minutes after IM adrenaline, repeat 150 micrograms IM (age 6 months to 5 years) (BNFc)",
 "B": "Not this: an IV adrenaline infusion is for refractory anaphylaxis after two IM doses, started by experts.",
 "C": "Not this: antihistamines are second-line and do not treat airway obstruction.",
 "D": "Not this: steroids are no longer recommended in the initial management of anaphylaxis.",
@@ -15093,7 +15093,7 @@
 },
 "q:b4ccbb6dfa": {
 "A": "Not this: Steroids are no longer first-line and do not treat life-threatening features.",
-"B": "Correct: Persisting airway or breathing problems after 5 minutes need repeat IM adrenaline, 150 micrograms at age 6 months to 6 years.",
+"B": "Correct: Persisting airway or breathing problems after 5 minutes need repeat IM adrenaline, 150 micrograms at age 6 months to 5 years (BNFc).",
 "C": "Not this: Antihistamines do not treat airway or breathing problems.",
 "D": "Not this: 300 micrograms is for ages 6-12 years; at age 3 the dose is 150.",
 "E": "Not this: Salbutamol alone is not enough; he still needs adrenaline."
@@ -16261,7 +16261,7 @@
 "E": "Not this: CKD would impair urine concentrating."
 },
 "q:c1da176a22": {
-"A": "Correct: Repeat IM adrenaline after 5 minutes, 300 micrograms at 6-12 years.",
+"A": "Correct: repeat IM adrenaline after 5 minutes, 300 micrograms at 6-11 years (500 micrograms from 12 years) (BNFc)",
 "B": "Not this: Antihistamines are not first-line.",
 "C": "Not this: IV adrenaline bolus is not for non-arrest anaphylaxis.",
 "D": "Not this: Steroids are not first-line.",
@@ -18159,7 +18159,7 @@
 },
 "q:4e24001472": {
 "A": "Not this: 0.6 mg is a fraction of the dose and slow injection does not work for adenosine.",
-"B": "Correct: 150 micrograms/kg is 1.8 mg, given as a rapid bolus with a flush because adenosine has a very short half-life.",
+"B": "Correct: BNFc starts adenosine at 100 micrograms/kg (1.2 mg here) for ages 1-11 years, stepping up by 50-100 micrograms/kg; give as rapid IV bolus with a flush (BNFc)",
 "C": "Not this: A slow infusion would be metabolised before it acts.",
 "D": "Not this: 6 mg is the maximum first dose; at 12 kg the 0.1-0.2 mg/kg dose is about 1.2-2.4 mg (RCUK).",
 "E": "Not this: 12 mg is far above the 0.1-0.2 mg/kg first dose (about 1.2-2.4 mg at 12 kg) and is too much for her (RCUK)."
