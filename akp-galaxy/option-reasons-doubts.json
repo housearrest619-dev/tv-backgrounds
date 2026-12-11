@@ -1,0 +1,122 @@
+[
+ {
+  "id": "q:a2e420f768",
+  "why": "Check against current BHIVA 2025 pregnancy guideline: some low-risk infants (mother on ART, viral load below 50) may now not need zidovudine. Keyed answer may be outdated."
+ },
+ {
+  "id": "q:703818450e",
+  "why": "Keyed HUS as the 'most urgent' same-day phone notification, but all five listed diseases are notifiable and UKHSA urgent-phone criteria are not clearly HUS-specific; stem is ambiguous."
+ },
+ {
+  "id": "q:a28d878626",
+  "why": "Keyed father (arrested alleged perpetrator) as consenter. RCPCH guidance usually seeks consent from another person with PR or involves the local authority (police protection or s47); keyed answer is debatable."
+ },
+ {
+  "id": "q:4afe28a4c1",
+  "why": "Symptoms have lasted 3 months, under the usual 6-month threshold for generalised anxiety disorder, so the key rests on the overall anxiety picture."
+ },
+ {
+  "id": "q:fe93aa8903",
+  "why": "Police involvement for a 16-year-old who left after a low-risk overdose is not standard; usual UK practice is urgent CAMHS/safeguarding contact and parental notification, not automatic police return."
+ },
+ {
+  "id": "q:e5aca0cee0",
+  "why": "Father is the alleged perpetrator and in custody; consent is usually sought from another person with parental responsibility (mother), the local authority, or a court, not simply the abusing father."
+ },
+ {
+  "id": "q:075c85332b",
+  "why": "Missed clinics, weight loss and withdrawal in a 12-year-old girl with T1DM could equally suggest insulin omission linked to an eating disorder."
+ },
+ {
+  "id": "q:607eac36dc",
+  "why": "Key admits it is only moderately sure; low K, low Ca with chronic loose stools could fit other tubular or gut causes."
+ },
+ {
+  "id": "q:828edb8340",
+  "why": "Question depends on an image not available; the key could not be verified from the text."
+ },
+ {
+  "id": "q:be0f4ac5a6",
+  "why": "Upright T in V1 is usually considered abnormal from about 7 days until adolescence, so the age band quoted (4 days-4 years) is a simplification."
+ },
+ {
+  "id": "q:2509b9ccba",
+  "why": "Key (cerebral abscess) was not marked in source. Stem says high blood pressure and a loud second sound with convulsions; hypertensive encephalopathy is arguable, though Eisenmenger usually causes pulmonary rather than systemic hypertension and abscess risk with right-to-left shunt is classic."
+ },
+ {
+  "id": "q:e9f6d5839f",
+  "why": "Key is MRI brain. The history (daily paracetamol and ibuprofen, migraine features with aura) is also typical of medication overuse headache; NICE/SIGN would not routinely image migraine with aura, so key depends on red-flag weighting."
+ },
+ {
+  "id": "q:4bbfaea2e0",
+  "why": "NICE NG129 and BSPGHAN/ESPGHAN favour exclusive enteral nutrition first line for inducing remission in children with Crohn's; corticosteroids are used when EEN is not suitable. Key (prednisolone) is only correct because EEN is not an option."
+ },
+ {
+  "id": "q:8f7b0d36d2",
+  "why": "RCPCH brainstem death guidance advises against formal brainstem death testing in babies under 37 weeks corrected and urges great caution in term babies under 2 months; a 5-day-old would not normally be tested this way."
+ },
+ {
+  "id": "q:93ef06caea",
+  "why": "Green Book hepatitis B schedule for at-risk babies gives the booster and blood test at 12 months; the option's '18 months' timing may be out of date, though it is still the best option."
+ },
+ {
+  "id": "q:5b86bf075f",
+  "why": "NICE NG224 (2022) changed UTI imaging advice (infants under 3 months: ultrasound within 6 weeks; acute ultrasound only for atypical features in some groups). Key follows CG54 and may be outdated."
+ },
+ {
+  "id": "q:05e329d97c",
+  "why": "NICE NG224 (2022) replaced CG54 imaging recommendations; for a child aged 3 or over with atypical UTI, current advice may differ from acute-phase ultrasound as keyed."
+ },
+ {
+  "id": "q:0433fee7ac",
+  "why": "Green Book recommends VZIG for neonates whose mothers develop chickenpox 7 days before to 7 days after delivery; routine aciclovir prophylaxis is not clearly part of UK guidance, so the key (VZIG plus aciclovir) may be over-specific."
+ },
+ {
+  "id": "q:0ac160a130",
+  "why": "Duration of secondary prophylaxis (to age 21 or 5 years) comes from WHO/AHA, not a UK guideline, and UK practice (BNFc/specialist) may differ."
+ },
+ {
+  "id": "q:0433fee7ac",
+  "why": "Key says VZIG plus aciclovir prophylaxis; UKHSA/Green Book clearly support VZIG for maternal rash 7 days before to 7 days after delivery, but routine aciclovir prophylaxis at birth is less clearly stated, so option B (VZIG alone) may also be defensible."
+ },
+ {
+  "id": "q:0ac160a130",
+  "why": "Key (to age 21 / 5 years, whichever longer) follows WHO/AHA; there is no NICE guideline, and UK practice (BNFc, specialist advice) may use different durations, so the key may not be provable from UK guidance."
+ },
+ {
+  "id": "q:23220ad560",
+  "why": "NICE CG64 does not recommend routine antibiotic prophylaxis for dental procedures even in high-risk cardiac children; the key is the 'highest risk' pick."
+ },
+ {
+  "id": "q:3162c80959",
+  "why": "A well child with a soft ejection murmur and normal S2 most likely has an innocent (flow) murmur; the key is a recall answer."
+ },
+ {
+  "id": "q:bdae9a813a",
+  "why": "Breast stage 2 at 14 with mother's menarche at 14 fits constitutional delay of growth and puberty as well as Turner syndrome (spontaneous puberty is less typical of Turner); the Turner key looks like a recall answer."
+ },
+ {
+  "id": "q:970ed2b0a8",
+  "why": "NICE CG150 advises stopping overused acute headache medicines for at least 1 month, not 2 to 3 weeks; the keyed option (2 to 3 weeks) is a recall answer that does not match UK guidance."
+ },
+ {
+  "id": "q:b341584609",
+  "why": "BHIVA guidance for a baby of a mother on ART with a sustained undetectable viral load may allow omitting zidovudine prophylaxis in very low-risk cases (and supports breastfeeding with monitoring); the key may not match the current BHIVA risk category."
+ },
+ {
+  "id": "q:23220ad560",
+  "why": "NICE CG64 does not recommend routine antibiotic prophylaxis for dental procedures in any child, including tetralogy of Fallot; the key is an exam-recall pick of the highest-risk lesion rather than UK practice."
+ },
+ {
+  "id": "q:3162c80959",
+  "why": "A well child with a soft ejection murmur and a normal second sound is most often an innocent flow murmur; radiation to the back after infancy is the only pointer to pulmonary stenosis, so the key is a recall answer that is hard to defend from stem alone."
+ },
+ {
+  "id": "q:78f104aef9",
+  "why": "Mandatory FGM duty (Home Office guidance) may still be arguable when a parent discloses FGM in a girl under 18; key says it does not apply."
+ },
+ {
+  "id": "q:4e24001472",
+  "why": "Key uses adenosine 150 micrograms/kg (1.8 mg) as the first dose; RCUK PLS 2021 and BNFc give 100 micrograms/kg (1.2 mg here) first, then 200 micrograms/kg. No option offers 1.2 mg, so the key is the closest but the dose basis may not match current UK guidance."
+ }
+]
