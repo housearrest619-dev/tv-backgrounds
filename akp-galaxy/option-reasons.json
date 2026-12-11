@@ -1037,7 +1037,7 @@
 },
 "q:ff65b9c00b": {
 "A": "Correct: not shocked, so 10 mL/kg 0.9% sodium chloride over 30 minutes, then calculated fluids.",
-"B": "Not this: BSPED avoids 20 mL/kg boluses in DKA unless shocked.",
+"B": "Not this: BSPED does not use 20 mL/kg boluses in DKA; even shocked children get 10 mL/kg over 15 minutes (BSPED DKA).",
 "C": "Not this: potassium is added after initial bolus when urine output is established.",
 "D": "Not this: glucose is added later when glucose falls.",
 "E": "Not this: calculated rate comes after the 10 mL/kg bolus."
@@ -2303,10 +2303,10 @@
 "E": "Not this: Entamoeba histolytica is linked to travel and dysentery, not a pet reptile."
 },
 "q:d07285bef2": {
-"A": "Correct: Broad-spectrum IV antibiotics at once: neutrophils 0.5 or below with a home temperature of 38 or more is neutropenic sepsis; do not wait for results.",
+"A": "Correct: Broad-spectrum IV antibiotics at once: neutrophils 0.5 or below with a temperature above 38 is neutropenic sepsis; do not wait for results (NICE CG151).",
 "B": "Not this: Oral antibiotics are inadequate for neutropenic sepsis.",
 "C": "Not this: Discharge is unsafe; the normal arrival temperature does not cancel the home reading.",
-"D": "Not this: Waiting for cultures delays treatment that must start within 1 hour.",
+"D": "Not this: Waiting for cultures delays treatment; NICE CG151 says give empiric antibiotics immediately.",
 "E": "Not this: Observation alone without antibiotics risks sepsis; treatment must start first."
 },
 "q:6b98bcc5d0": {
@@ -2865,7 +2865,7 @@
 "q:0433fee7ac": {
 "A": "Not this: Observation alone risks severe neonatal varicella.",
 "B": "Not this: VZIG alone misses the aciclovir prophylaxis used when the mother's rash is this close to delivery.",
-"C": "Correct: VZIG and aciclovir prophylaxis: maternal rash from 7 days before to 7 days after delivery.",
+"C": "Correct: IV varicella immunoglobulin (Varitect CP or IVIG) plus aciclovir, as maternal rash falls from 7 days before to 7 days after delivery (UKHSA PEP guidance).",
 "D": "Not this: Aciclovir only if a rash appears gives treatment too late to prevent severe disease.",
 "E": "Not this: Varicella vaccine is a live vaccine and not given to newborns."
 },
@@ -2899,7 +2899,7 @@
 },
 "q:041758d990": {
 "A": "Not this: Oral trimethoprim is inadequate for a febrile infant under 3 months.",
-"B": "Correct: IV cefotaxime and amoxicillin: the cephalosporin covers GBS and E. coli, and amoxicillin covers Listeria in infants under 3 months (NICE NG240).",
+"B": "Correct: IV cefotaxime and amoxicillin: a third-generation cephalosporin covers GBS and E. coli, and amoxicillin covers Listeria in infants under 3 months (NICE NG143).",
 "C": "Not this: Flucloxacillin does not cover Gram-negatives such as E. coli or Listeria, so it is not empirical treatment for sepsis or meningitis at 6 weeks.",
 "D": "Not this: Delaying antibiotics risks sepsis and meningitis.",
 "E": "Not this: Oral amoxicillin is inadequate for suspected sepsis."
@@ -4256,7 +4256,7 @@
 "E": "Not this: adrenal crisis is not a typical result."
 },
 "q:58ed58b796": {
-"A": "Correct: all children with transient loss of consciousness need a 12-lead ECG first to exclude long QT and other arrhythmias (NICE).",
+"A": "Correct: after a first suspected seizure or collapse, a 12-lead ECG looks for long QT and other cardiac mimics (NICE NG217).",
 "B": "Not this: EEG is not used to diagnose or rule out epilepsy when the cause may be syncope.",
 "C": "Not this: MRI is not indicated without focal features.",
 "D": "Not this: echo is for suspected structural heart disease and does not come first.",
@@ -4544,7 +4544,7 @@
 },
 "q:208f48c852": {
 "A": "Not this: valproate is avoided in girls able to have children, given teratogenicity.",
-"B": "Correct: NICE NG217 gives lamotrigine first-line for tonic or atonic seizures in girls able to have children.",
+"B": "Correct: NICE NG217 offers lamotrigine or sodium valproate first line for tonic or atonic seizures; valproate is tightly restricted in girls who could become pregnant, so lamotrigine fits.",
 "C": "Not this: carbamazepine can worsen tonic and atonic seizures.",
 "D": "Not this: phenytoin is not first-line.",
 "E": "Not this: ethosuximide is for absence seizures."
@@ -4860,7 +4860,7 @@
 "q:d865a103b2": {
 "A": "Not this: BCG is delayed until the SCID screening result.",
 "B": "Correct: a grandparent born in a high-incidence country makes him eligible; give at about 28 days after SCID screening.",
-"C": "Not this: BCG is not given at 12 months for this indication.",
+"C": "Not this: BCG is given at about 28 days, not held until 12 months; it is only given later to children who missed it (Green Book ch 32).",
 "D": "Not this: Mantoux is not used before neonatal BCG.",
 "E": "Not this: BCG is indicated by this family origin."
 },
@@ -5637,7 +5637,7 @@
 "q:4939ff6feb": {
 "A": "Not this: methylphenidate is for ADHD, which he does not have.",
 "B": "Not this: fluoxetine is for depression.",
-"C": "Correct: NICE advises considering risperidone for severe challenging behaviour after psychosocial interventions fail.",
+"C": "Correct: NICE CG170 says consider an antipsychotic, started by a specialist, when psychosocial interventions fail or cannot be delivered; risperidone is the usual choice.",
 "D": "Not this: melatonin is for sleep.",
 "E": "Not this: valproate is not recommended for behaviour."
 },
@@ -6281,7 +6281,7 @@
 "q:0f12ab6180": {
 "A": "Not this: Skin prick tests detect IgE sensitisation and do not diagnose non-IgE allergy.",
 "B": "Not this: Specific IgE does not identify non-IgE-mediated allergy.",
-"C": "Not this: Atopy patch tests are not recommended by NICE for diagnosing food allergy.",
+"C": "Not this: NICE CG116 says not to use atopy patch testing to diagnose IgE-mediated food allergy in primary care; elimination then reintroduction confirms non-IgE allergy.",
 "D": "Not this: Total IgE is non-specific and is not recommended for food allergy diagnosis.",
 "E": "Correct: NICE CG116 diagnoses non-IgE allergy with a 2 to 6 week elimination trial then planned reintroduction."
 },
@@ -6619,7 +6619,7 @@
 "B": "Not this: AOAE then AABR only if no response is the well-baby pathway.",
 "C": "Correct: Babies over 48 hours in NICU have both AOAE and AABR, to detect auditory neuropathy.",
 "D": "Not this: Behavioural testing at 8 months is a later test and not a replacement.",
-"E": "Not this: Delaying to 6 to 8 weeks is not the pathway; screening is before discharge or by 4 to 5 weeks."
+"E": "Not this: delaying to 6 to 8 weeks is not the pathway; screening is done before discharge, or by 4 weeks of age in the community (NHSP)."
 },
 "q:7ba2646598": {
 "A": "Correct: At 22+4 weeks, BAPM allows active stabilisation after senior counselling, with in-utero transfer to a unit with neonatal ICU.",
@@ -6637,9 +6637,9 @@
 },
 "q:8eef41b013": {
 "A": "Not this: Jaundice within 24 hours is a clinical indicator, not a red flag; one indicator alone does not mean starting antibiotics.",
-"B": "Not this: A heart rate above 160/min is a clinical indicator, not a red flag; a single indicator needs assessment and observation, not antibiotics.",
+"B": "Not this: a fast heart rate is a clinical indicator, not a red flag; one indicator alone needs clinical judgement and monitoring, not antibiotics (NICE NG195).",
 "C": "Not this: Reluctance to feed is a clinical indicator, not a red flag; on its own it does not trigger antibiotics.",
-"D": "Not this: 37.9°C is below the NICE indicator threshold of 38°C or above, and a single indicator would not trigger antibiotics anyway.",
+"D": "Not this: NICE's temperature indicator is above 38°C or below 36°C, so 37.9°C does not count, and one indicator alone would not start antibiotics (NG195).",
 "E": "Correct: NICE NG195 red flag: any seizure alone is enough to start antibiotics."
 },
 "q:7b9252ad15": {
@@ -6931,8 +6931,8 @@
 },
 "q:8489ad865b": {
 "A": "Not this: Recurrent UTI at this age needs imaging, so none is not right.",
-"B": "Correct: Recurrent UTI at 6 months to 3 years: ultrasound within 6 weeks plus DMSA at 4 to 6 months (NICE CG54).",
-"C": "Not this: MCUG is only for under 6 months with atypical or recurrent infection, or dilation on ultrasound.",
+"B": "Correct: recurrent UTI at 6 months to under 3 years needs ultrasound within 6 weeks plus DMSA at 4 to 6 months (NICE NG224).",
+"C": "Not this: MCUG is not routine at this age; consider it only with dilatation on ultrasound, poor urine flow, non-E. coli infection or family history of VUR (NICE NG224).",
 "D": "Not this: DMSA alone misses structural anomalies, which need ultrasound too.",
 "E": "Not this: Ultrasound during the illness alone is for atypical UTI and is not enough for recurrent infection."
 },
@@ -7093,7 +7093,7 @@
 "q:7ee9647548": {
 "A": "Not this: Immunosuppressed and non-immune after significant exposure; waiting for rash is unsafe.",
 "B": "Not this: Vaccine is live and contraindicated on high-dose steroids, and not post-exposure therapy.",
-"C": "Correct: VZIG is first line for some, but oral aciclovir from day 7 for 7 days is the UKHSA option for exposed immunosuppressed children.",
+"C": "Correct: oral aciclovir from day 7 to day 14 after exposure is now first-choice PEP for susceptible immunosuppressed children; VZIG is no longer available (UKHSA PEP guidance).",
 "D": "Not this: IV aciclovir is for established chickenpox, not prophylaxis.",
 "E": "Not this: Stopping steroids abruptly risks relapse and adrenal crisis."
 },
@@ -7163,7 +7163,7 @@
 "q:16ea5971af": {
 "A": "Not this: Waiting 5 years would miss a likely familial hypercholesterolaemia.",
 "B": "Not this: Statins in this age group are started by specialists, not in primary care.",
-"C": "Correct: Total cholesterol over 6.7 or LDL over 4.0 with a premature family history needs specialist FH referral.",
+"C": "Correct: a child being investigated for familial hypercholesterolaemia, with a parent's premature coronary death and raised LDL, should be referred to a specialist FH service (NICE CG71).",
 "D": "Not this: Diet alone delays diagnosis when FH is likely.",
 "E": "Not this: Ezetimibe in primary care is not appropriate and is a specialist decision."
 },
@@ -7527,7 +7527,7 @@
 "q:7325215c83": {
 "A": "Not this: Discharging a child who self-harmed without assessment leaves her at risk.",
 "B": "Not this: A letter to the GP is too slow for a child at risk now.",
-"C": "Correct: A 15-year-old who left before assessment is a missing child at risk, so inform the police (NICE NG225).",
+"C": "Correct: a 15-year-old who leaves before assessment is a child at risk; NICE NG225 says assess her safety before she goes and follow local policy for those who leave.",
 "D": "Not this: Waiting passively does not protect her.",
 "E": "Not this: Restraining a child is not appropriate and not a safe plan."
 },
@@ -7555,7 +7555,7 @@
 "q:a7a3a2387c": {
 "A": "Not this: Saline in haemorrhagic shock dilutes clotting factors and worsens bleeding.",
 "B": "Not this: Hartmann's is also crystalloid and is not first in major haemorrhage.",
-"C": "Correct: NICE NG39: active bleeding in major trauma gets red cells and plasma in a 1:1 ratio, 5 mL/kg.",
+"C": "Correct: NICE NG39: children with active bleeding in major trauma get red cells and plasma in a 1:1 ratio, with the volume based on weight.",
 "D": "Not this: Albumin does not carry oxygen or replace clotting factors.",
 "E": "Not this: Red cells alone lack plasma, so clotting factors are not replaced."
 },
@@ -7674,7 +7674,7 @@
 "q:1a42b9d29c": {
 "A": "Not this: Glandular fever does not need exclusion if the child is well.",
 "B": "Not this: Hand, foot and mouth does not require exclusion in well children.",
-"C": "Correct: UKHSA: impetigo needs exclusion until lesions are crusted and healed, or 48 hours after starting antibiotics.",
+"C": "Correct: UKHSA: impetigo needs exclusion until all blisters have formed scabs, or 2 days after starting antibiotics.",
 "D": "Not this: Head lice do not need exclusion once treatment is started.",
 "E": "Not this: Threadworms do not need exclusion."
 },
@@ -7763,7 +7763,7 @@
 "E": "Not this: Krabbe disease causes irritability, spasticity and neuropathy, without cherry-red spot or organomegaly."
 },
 "q:eab5ffabb7": {
-"A": "Not this: 20 ml/kg boluses are for shocked children; this boy has good pulses and capillary refill, and rapid fluid raises cerebral oedema risk.",
+"A": "Not this: BSPED uses 10 mL/kg, not 20 mL/kg; shocked children get 10 mL/kg over 15 minutes, and this boy is not shocked (BSPED DKA).",
 "B": "Correct: BSPED gives a non-shocked child in DKA 10 ml/kg 0.9% saline over 30 minutes, then insulin 1-2 hours later.",
 "C": "Not this: insulin boluses are never given in DKA; infusion is used at 0.05-0.1 units/kg/hour.",
 "D": "Not this: BSPED starts insulin 1-2 hours after fluids, not before, to reduce cerebral oedema risk.",
@@ -8127,7 +8127,7 @@
 "E": "Correct: MEED rates sitting systolic BP below the 0.4th centile as red, so 70 mmHg is high risk."
 },
 "q:a5f7012e44": {
-"A": "Not this: BSPED avoids a single 20 ml/kg bolus in DKA because of cerebral oedema risk; use 10 ml/kg aliquots.",
+"A": "Not this: BSPED does not use a 20 ml/kg bolus in DKA; the bolus is 10 ml/kg, repeated only if shocked (BSPED DKA).",
 "B": "Not this: potassium-containing maintenance fluid follows the initial bolus and deficit calculation, not the first step.",
 "C": "Not this: insulin infusion starts 1-2 hours after fluids, and BSPED uses 0.05-0.1 units/kg/hour.",
 "D": "Correct: BSPED gives a 10 ml/kg bolus of 0.9% saline, repeated in 10 ml/kg aliquots with reassessment if shocked.",
@@ -8379,7 +8379,7 @@
 "E": "Correct: QTc is 0.42 over the square root of 0.68, about 510 ms; with exertional symptoms and broad T waves this is long QT."
 },
 "q:4c5ee551bb": {
-"A": "Correct: exertional collapse is a cardiac red flag; NICE advises a 12-lead ECG for all transient loss of consciousness.",
+"A": "Correct: collapse during exercise is a cardiac red flag; do a 12-lead ECG, as NICE NG217 advises after a first suspected seizure.",
 "B": "Not this: EEG is not a first-line test for transient loss of consciousness.",
 "C": "Not this: echocardiography follows after an ECG and cardiology review, and is not the first test.",
 "D": "Not this: Holter monitoring is later if arrhythmia is suspected; ECG is the first step.",
@@ -8494,7 +8494,7 @@
 "A": "Not this: valproate is avoided in girls who could become pregnant because of teratogenicity (MHRA).",
 "B": "Not this: carbamazepine can worsen myoclonic seizures.",
 "C": "Not this: lamotrigine can worsen myoclonic jerks and is not first line.",
-"D": "Correct: NICE advises levetiracetam first line for myoclonic seizures in girls who could become pregnant, as valproate is restricted.",
+"D": "Correct: NICE NG217 offers levetiracetam or sodium valproate first line for myoclonic seizures; valproate is restricted in girls who could become pregnant, so levetiracetam fits.",
 "E": "Not this: ethosuximide treats absence seizures only."
 },
 "q:d1b9b3dc87": {
@@ -8519,8 +8519,8 @@
 "E": "Correct: eczema, staphylococcal abscesses, pneumonias, candidiasis, minimal-trauma fractures and coarse broad-nosed facies are autosomal dominant hyper-IgE syndrome."
 },
 "q:cd5f5c6401": {
-"A": "Not this: for children aged 2-17 NICE advises Mantoux first, with IGRA used if Mantoux is positive.",
-"B": "Correct: NICE advises Mantoux first for household contacts aged 2-17, with IGRA used if the Mantoux is positive.",
+"A": "Not this: IGRA is not the first test at age 7. NICE offers a Mantoux test first, with IGRA at 6 weeks if the Mantoux is negative (NICE NG33).",
+"B": "Correct: NICE offers contacts aged 2 to 17 a Mantoux test first; if positive assess for active TB, if negative do IGRA at 6 weeks (NICE NG33).",
 "C": "Not this: a chest X-ray alone does not detect latent infection; it is part of assessment if tests are positive.",
 "D": "Not this: treatment is not started without evidence of infection, though window prophylaxis may apply under 2 years.",
 "E": "Not this: BCG does not give reliable protection, and a smear-positive household contact needs screening."
@@ -9191,7 +9191,7 @@
 "E": "Correct: IV salbutamol commonly causes lactic acidosis, with tachypnoea that mimics worsening asthma; wean it as wheeze improves."
 },
 "q:1067bcc68d": {
-"A": "Correct: suspected haemorrhagic shock from trauma needs blood products in 10 ml/kg aliquots, avoiding crystalloid where possible.",
+"A": "Correct: NICE NG39: with active bleeding in hospital, avoid crystalloid and give red cells and plasma 1:1, with the volume based on weight.",
 "B": "Not this: 20 ml/kg saline dilutes clotting factors and worsens bleeding in trauma.",
 "C": "Not this: 10 ml/kg saline is crystalloid and not first choice in haemorrhagic shock.",
 "D": "Not this: albumin gives no oxygen-carrying capacity and does not replace clotting factors.",
@@ -9450,7 +9450,7 @@
 "E": "Not this: salbutamol treats bronchospasm, not stridor and angioedema."
 },
 "q:6a648eece5": {
-"A": "Not this: BSPED avoids repeated 20 ml/kg boluses because of cerebral oedema risk, and he is not shocked.",
+"A": "Not this: BSPED does not use 20 ml/kg boluses in DKA, and he is not shocked, so a single 10 ml/kg bolus is given (BSPED DKA).",
 "B": "Not this: insulin is started 1-2 hours after fluids, not before.",
 "C": "Correct: BSPED gives a non-shocked child in DKA 10 ml/kg 0.9% saline over 30 minutes, subtracted from the deficit.",
 "D": "Not this: oral rehydration is not safe in moderate DKA with vomiting.",
@@ -9780,7 +9780,7 @@
 },
 "q:26945c4d44": {
 "A": "Not this: glandular fever has no exclusion if the child feels well.",
-"B": "Correct: children with impetigo stay off school until lesions are crusted and healed, or 48 hours after starting antibiotics.",
+"B": "Correct: children with impetigo stay off school until all blisters have formed scabs, or 2 days after starting antibiotics (UKHSA).",
 "C": "Not this: there is no exclusion for hand, foot and mouth disease.",
 "D": "Not this: MRSA colonisation needs no exclusion.",
 "E": "Not this: head lice need no exclusion; treat if live lice are found."
@@ -9870,10 +9870,10 @@
 "E": "Not this: CF gives diffuse airway disease, not a localised sequestration."
 },
 "q:b7910c4ff2": {
-"A": "Correct: NICE advises admission for persistent oxygen saturation below 92% in air, apnoea, cyanosis or severe distress.",
+"A": "Correct: NICE NG9 advises admission for persistent oxygen saturation below 90% in air at 6 weeks or older (below 92% if younger or with a health condition), apnoea or severe distress.",
 "B": "Not this: respiratory rate 58 with nasal flaring is moderate; NICE urgent referral threshold is over 70/min.",
 "C": "Not this: fever of 38.5 alone does not require admission.",
-"D": "Not this: taking 80% of feeds is above the 50% threshold for admission.",
+"D": "Not this: taking 80% of usual feeds is above the 50 to 75% range that NICE NG9 counts as inadequate intake for admission.",
 "E": "Not this: mild subcostal recession alone is not an indication for admission."
 },
 "q:5a8af457aa": {
@@ -10327,7 +10327,7 @@
 "q:75688f87a1": {
 "A": "Not this: Premature adrenarche has pubic hair and odour but normal blood pressure and only mildly advanced bone age.",
 "B": "Correct: Prepubertal testes with androgen excess shows an adrenal source; hypertension from 11-deoxycorticosterone excess points to 11-beta-hydroxylase deficiency.",
-"C": "Not this: Central precocious puberty has testicular enlargement (above 4 mL); his testes are 2 mL.",
+"C": "Not this: central precocious puberty has testicular enlargement (above 3 mL); his testes are 2 mL (BSPED GnRHa testing guidance).",
 "D": "Not this: 17-alpha-hydroxylase deficiency causes low androgens and hypertension, not virilisation.",
 "E": "Not this: 21-hydroxylase deficiency causes virilisation but not hypertension."
 },
@@ -10403,8 +10403,8 @@
 },
 "q:d19bf01ed3": {
 "A": "Not this: One dose is for immunocompetent people under 25; immunosuppression needs more doses.",
-"B": "Not this: Two doses 6-12 months apart was the old schedule for those under 15, not for someone with HIV.",
-"C": "Not this: She is eligible; the programme covers those under 25 and immunosuppressed people regardless of age limits.",
+"B": "Not this: two doses was the former adolescent schedule; people living with HIV need three doses (Green Book ch 18a).",
+"C": "Not this: she is 16 and eligible, as the programme covers under 25s; immunosuppressed people get three doses (Green Book ch 18a).",
 "D": "Not this: HPV vaccine is non-live and is not contraindicated in HIV; it is recommended.",
 "E": "Correct: Immunosuppressed people, including those living with HIV on ART, should have three doses (0, 1, 4-6 months)."
 },
@@ -10566,7 +10566,7 @@
 "A": "Not this: Septic shock from toxic shock: 20 mL/kg over 30 minutes is not the current UK recommendation; bolus is 10 mL/kg.",
 "B": "Not this: Maintenance fluid alone does not resuscitate shock.",
 "C": "Not this: Oral rehydration is not appropriate in a shocked, lethargic child.",
-"D": "Correct: Septic shock needs fluid resuscitation alongside antibiotics; current NICE NG51 and APLS advise a 10 mL/kg bolus of 0.9% sodium chloride, then reassess.",
+"D": "Correct: septic shock needs fluid resuscitation with antibiotics; NICE NG254 advises a 10 ml/kg bolus of glucose-free crystalloid over under 10 minutes, then reassess.",
 "E": "Not this: Delaying treatment for cultures is dangerous in septic shock; antibiotics and fluids must not wait."
 },
 "q:c64486bf0f": {
@@ -10970,7 +10970,7 @@
 },
 "q:5646a8570a": {
 "A": "Not this: Crystalloid 20 mL/kg worsens bleeding by dilution and clotting dysfunction; blood products are used in haemorrhage.",
-"B": "Correct: In compensated haemorrhagic shock from trauma, give blood products via the major haemorrhage protocol: 10 mL/kg red cells with plasma.",
+"B": "Correct: In compensated haemorrhagic shock from trauma, use the major haemorrhage protocol: red cells and plasma 1:1, volume by weight (NICE NG39).",
 "C": "Not this: A 10 mL/kg saline bolus dilutes clotting factors and is not used in haemorrhage.",
 "D": "Not this: Albumin is not recommended for trauma resuscitation.",
 "E": "Not this: CT angiography should not delay resuscitation; stabilise first."
@@ -11231,7 +11231,7 @@
 "A": "Not this: PTU is avoided in children because of liver failure risk.",
 "B": "Not this: Radioiodine is for relapse after drug treatment or when drugs fail; it is not first-line in children.",
 "C": "Not this: Thyroidectomy is for failure of medical therapy or large goitre, not first-line.",
-"D": "Correct: Graves disease (high T4, low TSH, positive TSH receptor antibodies) is treated first with carbimazole for 2-3 years.",
+"D": "Correct: Graves disease (high T4, low TSH, positive TSH receptor antibodies) is treated first with carbimazole for at least 3 years (BSPED-hosted ETA guideline).",
 "E": "Not this: Waiting 6 months is unsafe as she already has rising T4 and growth acceleration."
 },
 "q:887fe9902e": {
@@ -11358,7 +11358,7 @@
 "B": "Not this: NF1 gives axillary freckling that is discrete spots, not velvety thickened skin.",
 "C": "Not this: Coeliac disease can cause dermatitis herpetiformis, not acanthosis nigricans.",
 "D": "Not this: Hypothyroidism causes dry skin and weight gain but not acanthosis nigricans.",
-"E": "Correct: Acanthosis nigricans in an obese adolescent is a marker of insulin resistance and type 2 diabetes risk; NICE advises screening."
+"E": "Correct: acanthosis nigricans in an obese adolescent marks insulin resistance, and NICE says to consider type 2 diabetes (NG18)."
 },
 "q:21034c4242": {
 "A": "Not this: Malrotation gives bilious vomiting with a gasless or double bubble pattern, without portal venous gas.",
@@ -11596,7 +11596,7 @@
 "B": "Not this: Carbamazepine can worsen generalised seizure types and is not first line for generalised polyspike discharges.",
 "C": "Not this: Ethosuximide is for absence seizures, not for generalised tonic-clonic seizures.",
 "D": "Not this: Phenytoin is not first line for GTCS and has long-term side effects.",
-"E": "Correct: In girls able to have children, NICE NG217 advises lamotrigine or levetiracetam for GTCS because of valproate risks."
+"E": "Correct: NICE NG217 offers lamotrigine, levetiracetam or sodium valproate for tonic-clonic seizures; valproate is restricted in girls who could become pregnant, so the other two fit."
 },
 "q:4790df8157": {
 "A": "Not this: Levetiracetam has rare severe skin reactions; behaviour change is its main problem.",
@@ -11657,7 +11657,7 @@
 "q:b60ce9fa7a": {
 "A": "Not this: Desmopressin is not first-line until constipation is treated.",
 "B": "Not this: An alarm is used after treating constipation and with motivation, not first.",
-"C": "Correct: Treat constipation before enuresis treatment (NICE CG111); a loaded rectum reduces bladder capacity.",
+"C": "Correct: constipation is a common cause of bedwetting and should be investigated and treated (NICE CG111, section 1.3).",
 "D": "Not this: Oxybutynin is for daytime urgency and bladder overactivity, which he lacks.",
 "E": "Not this: Renal ultrasound is not needed with a normal dipstick and no daytime symptoms."
 },
@@ -11755,7 +11755,7 @@
 "q:66f75c2837": {
 "A": "Not this: Reducing insulin below 0.05 units/kg/hour is not advised in BSPED DKA while ketones remain raised.",
 "B": "Correct: Ketones remain above 1 mmol/L and she is improving; continue insulin at 0.05 units/kg/hour with glucose-containing fluids.",
-"C": "Not this: Switch to subcutaneous insulin only when ketones are below 0.6 and she is eating.",
+"C": "Not this: BSPED says consider switching to subcutaneous insulin once ketones are below 1.0 mmol/L, ketosis is resolving and she can drink (BSPED DKA).",
 "D": "Not this: Increasing insulin above 0.05 is not recommended and risks too rapid fall in glucose.",
 "E": "Not this: Bicarbonate is not recommended in DKA, as it is associated with cerebral oedema risk."
 },
@@ -11973,7 +11973,7 @@
 "A": "Not this: Migraine is pulsating, worse with activity, and has nausea and photophobia.",
 "B": "Correct: Bilateral band-like pressing mild headache not worsened by activity, with no nausea, is tension-type headache.",
 "C": "Not this: Cluster headache is unilateral with tearing and restlessness.",
-"D": "Not this: Medication overuse headache needs analgesia on more than 15 days a month.",
+"D": "Not this: NICE CG150 defines medication overuse headache as simple analgesics on 15 or more days a month for 3 months or more.",
 "E": "Not this: A space-occupying lesion gives progressive headache with neurological signs and papilloedema."
 },
 "q:0dd175edc3": {
@@ -13280,7 +13280,7 @@
 },
 "q:d2def054b6": {
 "A": "Correct: a fixed regular narrow-complex tachycardia above 180 in a child with no P waves and no beat-to-beat variation is SVT.",
-"B": "Not this: sinus tachycardia has visible P waves, varies and rarely exceeds 220/min in a child.",
+"B": "Not this: sinus tachycardia has visible P waves and varies; in a child it is typically 160-180/min, and SVT is above 180/min (RCUK).",
 "C": "Not this: VT has broad complexes, but this is narrow.",
 "D": "Not this: atrial fibrillation is irregularly irregular, not regular.",
 "E": "Not this: flutter with 2:1 block gives sawtooth waves and a rate of about 150 in children, usually with visible flutter waves."
@@ -13359,7 +13359,7 @@
 "A": "Not this: an above-elbow cast is unnecessary for a stable torus fracture.",
 "B": "Not this: no safeguarding concerns exist and a buckle fracture with a plausible fall does not need referral.",
 "C": "Not this: a backslab with clinic and repeat X-ray adds appointments without benefit for a stable buckle fracture.",
-"D": "Correct: buckle fractures of the distal radius are stable. NICE advises a removable splint and no routine follow-up, with return advice.",
+"D": "Correct: buckle fractures of the distal radius are stable. NICE says no rigid cast, discharge after first assessment, further review not usually needed (NICE NG38).",
 "E": "Not this: manipulation is for displaced fractures, not a stable buckle."
 },
 "q:aea2318ad7": {
@@ -13545,7 +13545,7 @@
 "E": "Not this: hypomelanosis of Ito gives whorled or linear streaks, and is less typical than ash-leaf macules."
 },
 "q:0cf4dd6629": {
-"A": "Not this: 20 ml/kg over 5 minutes is not used in non-shocked DKA. Rapid fluids risk cerebral oedema.",
+"A": "Not this: BSPED does not use 20 ml/kg boluses in DKA; without shock the bolus is 10 ml/kg over 30 minutes (BSPED DKA).",
 "B": "Not this: insulin should start 1 to 2 hours after fluids, and she needs a fluid bolus first.",
 "C": "Not this: albumin is not used for resuscitation in DKA.",
 "D": "Not this: oral rehydration is not enough for moderate to severe DKA with acidosis.",
@@ -13889,7 +13889,7 @@
 },
 "q:893866d82c": {
 "A": "Not this: below 30 C the heart responds poorly to shocks and drugs, so continuing as normothermic arrest is ineffective and harmful.",
-"B": "Not this: amiodarone is not effective below 30 C.",
+"B": "Not this: only a first amiodarone loading dose is given below 30°C, with further doses delayed until rewarmed; rewarming comes first (RCUK 2025).",
 "C": "Not this: do not stop. No one is dead until warm and dead.",
 "D": "Not this: calcium chloride is not advised in hypothermic arrest.",
 "E": "Correct: continue CPR with active rewarming and withhold further adrenaline and shocks until above 30 C (Resuscitation Council UK)."
@@ -13983,7 +13983,7 @@
 "B": "Not this: IV immunoglobulin is for non-immune or high-risk babies, not a term baby of an immune mother.",
 "C": "Not this: testing antibodies is unnecessary as maternal immunity gives protection.",
 "D": "Correct: a term baby of an immune mother has maternal antibody, so reassure and advise review if rash or illness appears.",
-"E": "Not this: vaccine is not given at 3 weeks and does not give post-exposure protection."
+"E": "Not this: varicella vaccine is not given under 9 months, so it cannot be used as post-exposure protection for a 3-week-old (Green Book ch 34)."
 },
 "q:676daefedc": {
 "A": "Not this: DMSA shows renal scarring or function, not a vein thrombosis.",
@@ -14287,7 +14287,7 @@
 "E": "Correct: recurrent UTI not prevented by hygiene measures, with a solitary kidney, warrants specialist-advised prophylaxis. Cefalexin suits as trimethoprim is resisted."
 },
 "q:d71a1322c2": {
-"A": "Correct: suspected neutropenic sepsis needs IV piperacillin with tazobactam within 1 hour, without waiting for results.",
+"A": "Correct: suspected neutropenic sepsis needs IV piperacillin with tazobactam immediately, without waiting for results (NICE CG151).",
 "B": "Not this: waiting for cultures delays treatment of a life-threatening infection.",
 "C": "Not this: oral antibiotics and next-day review are not safe in a neutropenic child with fever.",
 "D": "Not this: G-CSF is not first-line in febrile neutropenia and does not treat infection.",
@@ -14392,7 +14392,7 @@
 "E": "Not this: reactive arthritis follows an infection, and there is no preceding illness."
 },
 "q:9e53832ef7": {
-"A": "Not this: 20 mL/kg boluses are for shock. He has normal capillary refill and warm peripheries.",
+"A": "Not this: BSPED does not use 20 mL/kg boluses in DKA; shocked children get 10 mL/kg over 15 minutes, and she has normal refill (BSPED DKA).",
 "B": "Correct: BSPED advises 10 mL/kg 0.9% saline over 30 minutes for DKA without shock, then deficit replacement.",
 "C": "Not this: maintenance only does not replace the deficit in moderate to severe DKA.",
 "D": "Not this: glucose is not added to fluids at this glucose level.",
@@ -14541,7 +14541,7 @@
 "q:c7e5a9d0c3": {
 "A": "Correct: regular narrow-complex rhythm with sawtooth atrial waves at about 440/min and 2:1 block is atrial flutter.",
 "B": "Not this: atrial fibrillation is irregularly irregular without organised sawtooth waves.",
-"C": "Not this: sinus tachycardia has P waves and varies, and rarely reaches 220 in a newborn.",
+"C": "Not this: sinus tachycardia has P waves and varies; in an infant it is typically 180-220/min, whereas SVT is above 220/min (RCUK).",
 "D": "Not this: VT has broad complexes, not narrow.",
 "E": "Not this: AVRT shows no flutter waves and has a rate that is usually around 220 without sawtooth."
 },
@@ -16346,7 +16346,7 @@
 },
 "q:8a84041c7c": {
 "A": "Not this: Reassurance misses possible familial hypercholesterolaemia.",
-"B": "Correct: Premature parental coronary death needs specialist FH assessment by age 10.",
+"B": "Correct: children being investigated for FH should be referred to a specialist service; offer DNA testing early and again by age 10 if untested (NICE CG71).",
 "C": "Not this: Statins are started later, after assessment.",
 "D": "Not this: Waiting until 18 delays diagnosis.",
 "E": "Not this: Diet advice alone is not enough."
@@ -16556,7 +16556,7 @@
 },
 "q:453c1bfcd5": {
 "A": "Not this: EEG is not first-line and does not exclude cardiac causes.",
-"B": "Correct: NICE advises a 12-lead ECG for all transient loss of consciousness to find long QT or other cardiac causes.",
+"B": "Correct: a 12-lead ECG looks for long QT or other cardiac causes; NICE NG217 advises one after a first suspected seizure.",
 "C": "Not this: CT head is not indicated without head injury or focal signs.",
 "D": "Not this: Glucose alone ignores cardiac causes and he recovered quickly.",
 "E": "Not this: MRI is not first-line for brief collapse."
@@ -16605,7 +16605,7 @@
 },
 "q:267fb9aeb3": {
 "A": "Not this: Immunoblot alone is not the first test.",
-"B": "Not this: Without erythema migrans, NICE advises testing, not treating on suspicion.",
+"B": "Not this: without erythema migrans NICE advises an ELISA first, though antibiotics can be considered while waiting if suspicion is high (NICE NG95).",
 "C": "Correct: NG95: no rash means ELISA first, then immunoblot if positive.",
 "D": "Not this: ASO tests rheumatic fever, which is not suggested.",
 "E": "Not this: EBV monospot does not explain tick exposure."
@@ -17362,7 +17362,7 @@
 "q:7290af50ac": {
 "A": "Not this: hypotonic fluids can worsen hyponatraemia and are dangerous.",
 "B": "Not this: potassium should not be added until urine output is established.",
-"C": "Correct: NICE advises isotonic fluid with glucose for ongoing fluid, as hypotonic fluids are dangerous.",
+"C": "Correct: NICE NG29 advises isotonic crystalloid (sodium 131 to 154 mmol/L) for maintenance IV fluid in children; hypotonic fluid risks hyponatraemia.",
 "D": "Not this: 0.18% sodium chloride is hypotonic and can worsen hyponatraemia and cause cerebral oedema.",
 "E": "Not this: he is shocked with a deficit, so fluid cannot simply be restricted."
 },
@@ -18043,7 +18043,7 @@
 "B": "Not this: Ultrasound of the head is less sensitive than CT for bleeding.",
 "C": "Not this: A skull X-ray alone is not adequate for neuroimaging.",
 "D": "Not this: MRI of the spine is not routine in this setting.",
-"E": "Correct: NICE: CT head is advised for all children under 1 year with suspected physical abuse."
+"E": "Correct: head imaging is advised in infants under 1 year with suspected abuse even if neurologically normal; NICE NG232 advises CT within 1 hour when non-accidental injury is suspected."
 },
 "q:09d30b25f5": {
 "A": "Not this: Bone biochemistry might help rickets but does not separate OI.",
@@ -18161,8 +18161,8 @@
 "A": "Not this: 0.6 mg is a fraction of the dose and slow injection does not work for adenosine.",
 "B": "Correct: 150 micrograms/kg is 1.8 mg, given as a rapid bolus with a flush because adenosine has a very short half-life.",
 "C": "Not this: A slow infusion would be metabolised before it acts.",
-"D": "Not this: 6 mg is an adult dose.",
-"E": "Not this: 12 mg is the adult maximum and a gross overdose here."
+"D": "Not this: 6 mg is the maximum first dose; at 12 kg the 0.1-0.2 mg/kg dose is about 1.2-2.4 mg (RCUK).",
+"E": "Not this: 12 mg is far above the 0.1-0.2 mg/kg first dose (about 1.2-2.4 mg at 12 kg) and is too much for her (RCUK)."
 },
 "q:a0c50ee802": {
 "A": "Not this: Repeating the same energy is not the escalation recommended.",

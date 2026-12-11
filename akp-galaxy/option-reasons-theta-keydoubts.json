@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q:8974439f32",
+  "why": "Key says NICE recommends a removable splint; NG38 only says do not use a rigid cast for torus fractures and discharge with no routine review. Outcome of the key matches, but the 'removable splint' attribution to NICE is not in NG38.",
+  "source": "NICE NG38 1.3.3-1.3.4"
+ },
+ {
+  "id": "q:7ba2646598",
+  "why": "Key cites the BAPM 2019 extreme preterm framework, which BAPM has replaced with a 2026 revision (published 9 Feb 2026, updated outcome figures and guidance on comfort care). Key's content could not be checked against the new text.",
+  "source": "https://www.bapm.org/resources/perinatal-management-of-extreme-preterm-birth-before-27-weeks-of-gestation"
+ },
+ {
+  "id": "q:173c1c982c",
+  "why": "Key cites the BAPM 2019 risk-based framework, now superseded by the 2026 revision with updated risk figures; check the modifying factors against the 2026 text.",
+  "source": "https://www.bapm.org/resources/perinatal-management-of-extreme-preterm-birth-before-27-weeks-of-gestation"
+ },
+ {
+  "id": "q:0f0d6bc332",
+  "why": "Key cites the BAPM 2017 hypoglycaemia framework; BAPM page says it has been revised (2024 version). Gel, feed and 1-hour recheck steps need checking against the 2024 text.",
+  "source": "https://www.bapm.org/resources/40-identification-and-management-of-neonatal-hypoglycaemia-in-the-full-term-infant-2017"
+ },
+ {
+  "id": "q:b7910c4ff2",
+  "why": "Key says admit for persistent saturation of 90% in air, citing a 92% threshold. NICE NG9 (2021 update) now admits for persistent saturation below 90% in children aged 6 weeks and over (92% only if under 6 weeks or with an underlying condition), so a persistent 90% in a 4-month-old does not clearly meet the criterion.",
+  "source": "NICE NG9 bronchiolitis rec 1.3.2"
+ },
+ {
+  "id": "q:0433fee7ac",
+  "why": "Keyed option C names varicella zoster immunoglobulin (VZIG), which has been unavailable in the UK since September 2024. Current UKHSA guidance gives IV varicella immunoglobulin (Varitect CP or IVIG) plus IV aciclovir for neonates whose mother has chickenpox from 7 days before to 7 days after delivery. C is still the best option, but its wording is out of date.",
+  "source": "UKHSA Guidelines on post-exposure prophylaxis for varicella or shingles, section D3 Group 1; Green Book chapter 34"
+ }
+]
