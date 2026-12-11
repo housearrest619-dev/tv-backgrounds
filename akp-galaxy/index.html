@@ -703,9 +703,9 @@ function mkShow(){const m=mkList()[mkI];if(!m)return;const st=mkSt(m),b=mkBox(),
   $('#mkback').onclick=()=>{mkEnd=false;mkShow()};b.scrollIntoView({block:'start'});return}
  const i=Math.max(0,Math.min(st.i||0,n-1)),it=m.items[i],a=st.ans[it.n];
  b.innerHTML=`<div class="card fc"><div class="meta">${esc(m.name)} · question ${i+1} of ${n} · from ${esc(m.by)} · answers are saved, not marked</div><div class="q" style="text-align:left">${esc(it.q)}</div>${it.img?`<figure class="ecg"><img src="${esc(it.img)}" alt="Image for question ${it.n}" style="max-width:100%;height:auto"></figure>`:''}<div class="opts" role="group" aria-label="Options">${it.o.map(([L,t])=>`<button class="opt${a===L?' sel':''}" data-mko="${L}" aria-pressed="${a===L}"><b>${L}</b> ${esc(t)}</button>`).join('')}</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px">${i?'<button class="sm" data-mkg="-1">← Previous</button>':''}${i<n-1?'<button class="sm pri" data-mkg="1">Next →</button>':''}<button class="sm" data-mkfin="1">Finish: get my answer list</button></div><div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px">${m.items.map((x,j)=>`<button class="sm${j===i?' pri':''}" data-mkj="${j}" style="min-width:34px;${st.ans[x.n]?'':'opacity:.55'}" aria-label="Question ${x.n}${st.ans[x.n]?' answered':' not answered'}">${x.n}</button>`).join('')}</div></div>`;
- b.querySelectorAll('[data-mko]').forEach(e=>e.onclick=()=>{st.ans[it.n]=e.dataset.mko;st.ts=Date.now();save();mkShow()});
- b.querySelectorAll('[data-mkg]').forEach(e=>e.onclick=()=>{st.i=i+ +e.dataset.mkg;save();mkShow()});
- b.querySelectorAll('[data-mkj]').forEach(e=>e.onclick=()=>{st.i=+e.dataset.mkj;save();mkShow()});
+ b.querySelectorAll('[data-mko]').forEach(e=>e.onclick=()=>{const t=mkSt(m);t.ans[it.n]=e.dataset.mko;t.i=i;t.ts=Date.now();save();mkShow()});
+ b.querySelectorAll('[data-mkg]').forEach(e=>e.onclick=()=>{mkSt(m).i=i+ +e.dataset.mkg;save();mkShow();mkBox().scrollIntoView({block:'start'})});
+ b.querySelectorAll('[data-mkj]').forEach(e=>e.onclick=()=>{mkSt(m).i=+e.dataset.mkj;save();mkShow();mkBox().scrollIntoView({block:'start'})});
  b.querySelector('[data-mkfin]').onclick=()=>{mkEnd=true;mkShow()}}
 $('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mkI=+b.dataset.mk;mkEnd=false;mkShow();mkBox().scrollIntoView({block:'start'})});
 
