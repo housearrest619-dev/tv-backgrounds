@@ -127,7 +127,7 @@ footer{padding:20px 0 40px}
 <header><div><h1>AKP Galaxy</h1><div class="meta">Every topic is a star. Practise it and it grows; get it right and it burns hotter.</div></div><div class="save" id="save">Loading your galaxy…</div></header>
 
 
-<nav id="tabs"><button data-t="galaxy">Topics</button><button data-t="years">Recall galaxy</button><button data-t="log">Log practice</button><button data-t="quiz">Quiz bank</button><button data-t="misses">Quiz misses</button><button data-t="hooks">Memory hooks</button><button data-t="data">History & backup</button></nav>
+<nav id="tabs"><button data-t="galaxy">Topics</button><button data-t="years">Recall galaxy</button><button data-t="log">Log practice</button><button data-t="quiz">Quiz bank</button><button data-t="misses">Quiz misses</button><button data-t="hooks">Memory hooks</button><button data-t="book">Book</button><button data-t="data">History & backup</button></nav>
 
 <main id="main">
 <section id="v-galaxy">
@@ -203,6 +203,7 @@ footer{padding:20px 0 40px}
  <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">All hooks</h2><select id="hfilter" style="flex:0 1 220px" aria-label="Filter hooks by topic"></select></div><div id="hookList"></div></div>
 </section>
 
+<section id="v-book" class="hide"><iframe id="bookf" title="AKP notes book" style="width:100%;height:calc(100vh - 130px);min-height:480px;border:1px solid #8884;border-radius:10px;background:#fff"></iframe></section>
 <section id="v-data" class="hide">
  <div class="card"><h2>Exam date</h2><div class="row" style="align-items:end"><div><label for="exd">Your AKP exam date</label><input id="exd" type="date"></div><button id="exs" style="flex:0 0 auto">Save date</button></div><p class="note">Shown as a countdown on the Topics page.</p></div>
  <div class="card"><h2>Practice history</h2><div class="scroll"><table class="stack" id="htable"></table></div></div>
@@ -715,9 +716,9 @@ function mkShow(){const m=mkList()[mkI];if(!m)return;const st=mkSt(m),b=mkBox(),
  b.querySelector('[data-mkfin]').onclick=()=>{mkEnd=true;mkShow()}}
 $('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mkI=+b.dataset.mk;mkEnd=false;mkShow();mkBox().scrollIntoView({block:'start'})});
 
-function go(t){tab=t;if(t==='years'){renderYears();renderReports();requestAnimationFrame(drawRGal)}$$('#tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});['galaxy','quiz','years','log','misses','hooks','data'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==t));try{if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}catch(e){}if(t==='log')drawChart()}
+function go(t){tab=t;if(t==='years'){renderYears();renderReports();requestAnimationFrame(drawRGal)}$$('#tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(t==='book'){const f=$('#bookf');if(!f.src)f.src='book.html'}['galaxy','quiz','years','log','misses','hooks','book','data'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==t));try{if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}catch(e){}if(t==='log')drawChart()}
 $('#skipmap').onclick=()=>{const h=$('#weakh');if(h){h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}};
-const h0=location.hash.slice(1);go(['galaxy','quiz','years','log','misses','hooks','data'].includes(h0)?h0:'galaxy');
+const h0=location.hash.slice(1);go(['galaxy','quiz','years','log','misses','hooks','book','data'].includes(h0)?h0:'galaxy');
 function swipeTo(t){if(t===tab)return;const el=$('#v-'+t);go(t);if(el){el.classList.remove('slin-l','slin-r');void el.offsetWidth;el.classList.add(t==='years'?'slin-l':'slin-r')}scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-swipe]');if(b)swipeTo(b.dataset.swipe)});
 {let sx=null,sy=0;const M=$('#main');M.addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('input,select,textarea,svg,#ecgv')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});M.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.5)return;if(dx<0&&tab==='galaxy')swipeTo('years');else if(dx>0&&tab==='years')swipeTo('galaxy')},{passive:true});let acc=0,lock=0;M.addEventListener('wheel',e=>{if(tab!=='galaxy'&&tab!=='years')return;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*2)return;const now=Date.now();if(now<lock)return;acc+=e.deltaX;if(acc>120&&tab==='galaxy'){acc=0;lock=now+800;swipeTo('years')}else if(acc<-120&&tab==='years'){acc=0;lock=now+800;swipeTo('galaxy')}clearTimeout(M._wt);M._wt=setTimeout(()=>acc=0,200)},{passive:true})}
