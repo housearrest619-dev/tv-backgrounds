@@ -246,6 +246,9 @@ const optRx=q=>/(?:^|\s)A\)\s/.test(q)?/(?:^|\s)([A-H])\)\s+/g:/(?:^|\s)([A-H])\
 const fmtQ=s=>{const t=String(s);const rx=optRx(t);const L=[...t.matchAll(rx)];if(L.length<2||L[0][1]!=='A')return esc(t).replace(/\n/g,'<br>');let o='',k=0;L.forEach((m,i)=>{if(m[1]!=='ABCDEFGH'[i])return;o+=esc(t.slice(k,m.index))+'<br>'+m[1]+') ';k=m.index+m[0].length});return(o+esc(t.slice(k))).replace(/\n/g,'<br>').replace(/^<br>/,'')};
 function hydrate(o){for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&!x.q){x.q=z.q;x.a=z.a;x.source=z.source||''}}return o}
 function ser(){const o=JSON.parse(JSON.stringify(S));for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&x.q===z.q&&x.a===z.a){delete x.q;delete x.a;delete x.source}}return o}
+async function zipS(o){const b=await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)}
+async function unzS(z){const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+window.__z={zipS,unzS};
 function stamp(st){let m=+(st&&st.sv)||0;for(const l of (st&&st.logs)||[])if(+l.ts>m)m=+l.ts;return m}
 let S=blank();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 let SEED=null,settled=false,BANK=[],qb=null;window.__qs=()=>{try{return{qb,rv}}catch(e){return{}}};const ECGQ={};
@@ -256,7 +259,7 @@ let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device
 const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
 let lsFail=false;function save(){dirty=true;S.sv=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{await ref.set({state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
+ try{await ref.set(typeof CompressionStream==='function'?{z:await zipS(ser()),v:3}:{state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
  writing=false;if(again){again=false;flush()}else dirty=false}
 (async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
@@ -264,7 +267,7 @@ async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return
  db=d;ref=db.doc('data/users/'+id+'/galaxy');
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
  ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(dirty||writing)return;
-  if(s.exists){const st=s.data().state;if(stamp(S)>stamp(st)+1000){dirty=true;setSave('Uploading your newer progress from this device…');flush();if(!s.metadata.fromCache)settle();return}S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
+  if(s.exists){const dd=s.data();(dd.z?unzS(dd.z):Promise.resolve(dd.state)).then(st=>{if(dirty||writing)return;if(stamp(S)>stamp(st)+1000){dirty=true;setSave('Uploading your newer progress from this device…');flush();if(!s.metadata.fromCache)settle();return}S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
