@@ -1,0 +1,383 @@
+[
+ {
+  "id": "la1",
+  "title": "Overgrowth syndromes",
+  "topic": "Genetics & syndromes",
+  "rule": "Big tongue or exomphalos = Beckwith-Wiedemann. Big head + clumsy + learning difficulty = Sotos. Big ears + big testes + family history = Fragile X. Tall + thin + lens/aorta = Marfan. Tall boy + small testes = Klinefelter.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Beckwith-Wiedemann (11p15)",
+    "Macroglossia, exomphalos, ear lobe creases/pits, hemihypertrophy, neonatal hypoglycaemia (hyperinsulinism)",
+    "Abdominal ultrasound every 3 months to age 7 (Wilms tumour, hepatoblastoma)"
+   ],
+   [
+    "Sotos (NSD1)",
+    "Tall from birth with a big head, long face, prominent forehead, pointed chin, down-slanting eyes, advanced bone age, learning difficulty, clumsy",
+    "NSD1 genetic testing"
+   ],
+   [
+    "Fragile X (FMR1)",
+    "Long face, large ears, large testes after puberty, learning disability, autism/ADHD, affected relatives (X-linked, anticipation)",
+    "FMR1 DNA test for CGG repeats (NOT a karyotype)"
+   ],
+   [
+    "Marfan (FBN1)",
+    "Tall and thin, long arms and fingers, upward lens dislocation, aortic root dilatation, normal intelligence",
+    "Echocardiogram, eye check, FBN1 testing"
+   ],
+   [
+    "Klinefelter (47,XXY)",
+    "Tall boy, small firm testes, gynaecomastia, poor progress through puberty",
+    "Karyotype"
+   ]
+  ],
+  "trap": "Normal intelligence points away from Sotos and Fragile X. Hypoglycaemia in a big baby points to Beckwith-Wiedemann.",
+  "src": "RCPCH AKP curriculum (genetics); UK Wilms tumour surveillance (CCLG)"
+ },
+ {
+  "id": "la2",
+  "title": "The short child (falling height)",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Weight falls BEFORE height = gut/nutrition (coeliac, Crohn's). Height falls while weight goes UP = endocrine (hypothyroid, GH deficiency, Cushing). Headache or visual field loss = a mass: craniopharyngioma. Every short girl with no clear cause = karyotype.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Turner (45,X)",
+    "Short girl ± delayed puberty, webbed neck, wide carrying angle, coarctation, lymphoedema at birth",
+    "Karyotype in every girl with unexplained short stature"
+   ],
+   [
+    "Craniopharyngioma",
+    "Falling height + headache + bitemporal field loss ± weight gain, thirst (diabetes insipidus)",
+    "MRI brain and formal visual fields"
+   ],
+   [
+    "Hypothyroidism",
+    "Height falls, weight rises, tired, constipated; no headache or field loss; bone age delayed",
+    "Thyroid function tests (TSH, free T4)"
+   ],
+   [
+    "GH deficiency",
+    "Slow growth, chubby, young-looking face; no headache, no field loss",
+    "Growth hormone stimulation tests, after other causes excluded"
+   ],
+   [
+    "Coeliac disease",
+    "Weight falters first, then height; bloating, diarrhoea or none",
+    "tTG IgA plus total IgA"
+   ],
+   [
+    "Constitutional delay",
+    "Normal height velocity, late puberty in a parent, delayed bone age",
+    "Reassure; growth chart over time"
+   ]
+  ],
+  "trap": "A visual field defect is never idiopathic GH deficiency: image the brain.",
+  "src": "RCPCH AKP curriculum (endocrinology); NICE NG20 (coeliac disease)"
+ },
+ {
+  "id": "la3",
+  "title": "Neonatal hypoglycaemia: which cause?",
+  "topic": "Endocrinology & diabetes",
+  "rule": "No ketones + big baby + high glucose need = hyperinsulinism. Micropenis + prolonged jaundice = hypopituitarism. Low sodium + high potassium = CAH. Big liver = glycogen storage disease. Starts after milk feeds + jaundice + cataract = galactosaemia.",
+  "cols": [
+   "Cause",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Hyperinsulinism",
+    "Large baby (or infant of diabetic mother, Beckwith-Wiedemann), needs high glucose infusion, NO ketones, low free fatty acids",
+    "Insulin and C-peptide during hypoglycaemia; diazoxide"
+   ],
+   [
+    "Hypopituitarism",
+    "Hypoglycaemia + micropenis + prolonged jaundice ± midline defects, nystagmus (septo-optic dysplasia)",
+    "Cortisol and GH at hypoglycaemia; MRI brain"
+   ],
+   [
+    "CAH (21-hydroxylase)",
+    "Girl: ambiguous genitalia. Boy: salt-losing crisis at 1-3 weeks with low sodium, high potassium, low glucose, acidosis",
+    "17-hydroxyprogesterone; hydrocortisone + fludrocortisone"
+   ],
+   [
+    "Fatty acid oxidation (MCAD)",
+    "Low glucose after fasting or illness with LOW ketones but HIGH free fatty acids",
+    "Acylcarnitines (blood spot screening in UK)"
+   ],
+   [
+    "Glycogen storage type I",
+    "Big liver, doll face, lactic acidosis, high triglycerides and urate, low glucose after short fasts",
+    "Frequent feeds; genetic testing"
+   ],
+   [
+    "Galactosaemia",
+    "After milk feeds: vomiting, jaundice, liver failure, E. coli sepsis, cataracts",
+    "Stop lactose now; GALT enzyme test"
+   ]
+  ],
+  "trap": "Hyperinsulinism and MCAD both have low ketones: free fatty acids are LOW in hyperinsulinism and HIGH in MCAD.",
+  "src": "RCPCH AKP curriculum (neonatology, metabolic); BAPM hypoglycaemia framework"
+ },
+ {
+  "id": "la4",
+  "title": "Sickle cell crises",
+  "topic": "Haematology & oncology",
+  "rule": "Reticulocytes LOW = aplastic crisis (parvovirus B19). Reticulocytes HIGH + big spleen + shock = splenic sequestration. Hands and feet in a baby = dactylitis. One hot bone + high fever = think osteomyelitis.",
+  "cols": [
+   "Crisis",
+   "The clincher",
+   "First action"
+  ],
+  "rows": [
+   [
+    "Painful (vaso-occlusive)",
+    "Pain, Hb near the child's baseline",
+    "Analgesia within 30 minutes, fluids, reassess every 30 minutes (NICE CG143)"
+   ],
+   [
+    "Dactylitis",
+    "Age 6 months-2 years, painful swollen hands and/or feet, often both sides",
+    "Analgesia and fluids"
+   ],
+   [
+    "Osteomyelitis",
+    "One site, high fever, unwell, very high CRP (Salmonella, Staph. aureus)",
+    "Blood cultures, imaging, IV antibiotics"
+   ],
+   [
+    "Acute chest syndrome",
+    "Chest pain, fever, hypoxia, new infiltrate on X-ray",
+    "Oxygen, antibiotics including a macrolide, incentive spirometry, transfusion"
+   ],
+   [
+    "Splenic sequestration",
+    "Hb falls by 2 g/dL or more, spleen enlarging, reticulocytes HIGH, shock",
+    "Urgent transfusion (small volumes)"
+   ],
+   [
+    "Aplastic crisis",
+    "Pale, tired, Hb low, reticulocytes LOW, spleen normal, recent viral illness",
+    "Transfusion; isolate from pregnant staff"
+   ],
+   [
+    "Stroke",
+    "Weakness, speech or fit",
+    "Urgent exchange transfusion; transcranial Doppler screening yearly age 2-16"
+   ]
+  ],
+  "trap": "Dactylitis is usually several digits and both sides; osteomyelitis is usually one site with a very sick child.",
+  "src": "NICE CG143 (sickle cell acute painful episode); BSH sickle cell guidance; NHS Sickle Cell and Thalassaemia standards"
+ },
+ {
+  "id": "la5",
+  "title": "Low platelets",
+  "topic": "Haematology & oncology",
+  "rule": "Only platelets low + well child + recent virus = ITP. ANY other line abnormal, bone pain, big liver/spleen or nodes = leukaemia until proven otherwise. Bloody diarrhoea + kidneys failing = HUS. Fever + unwell + rash = meningococcal sepsis.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "ITP",
+    "Well child, 1-4 weeks after a viral illness, bruises/petechiae, isolated low platelets, normal film, no organomegaly",
+    "Observe with safety advice if no or mild bleeding"
+   ],
+   [
+    "Acute lymphoblastic leukaemia",
+    "Low platelets PLUS anaemia or abnormal white cells, blasts, bone pain, hepatosplenomegaly, nodes",
+    "Urgent blood film; bone marrow BEFORE any steroids"
+   ],
+   [
+    "HUS",
+    "Bloody diarrhoea (E. coli O157) then pallor, fragmented red cells, acute kidney injury",
+    "U&E, film, stool culture; supportive care, dialysis if needed"
+   ],
+   [
+    "Meningococcal sepsis / DIC",
+    "Fever, unwell, spreading non-blanching rash",
+    "Antibiotics NOW (ceftriaxone); fluids"
+   ],
+   [
+    "Fanconi anaemia",
+    "Pancytopenia, short, thumb or radial anomalies, café-au-lait spots",
+    "Chromosomal breakage test"
+   ],
+   [
+    "Wiskott-Aldrich",
+    "Boy, small platelets, eczema, repeated infections",
+    "Platelet size on film; WAS gene"
+   ]
+  ],
+  "trap": "Never give steroids for 'ITP' before leukaemia is excluded if anything else on the count or examination is abnormal.",
+  "src": "RCPCH AKP curriculum (haematology); NICE NG12 (suspected cancer); UK ITP guidance"
+ },
+ {
+  "id": "la6",
+  "title": "DKA fluids: one flowchart",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Shocked = 10 mL/kg 0.9% saline, repeat to 40 mL/kg, NOT subtracted. Not shocked but dehydrated = consider 10 mL/kg over 30 min, SUBTRACTED. Then deficit over 48 hours + maintenance, 0.9% saline with 40 mmol/L KCl (not in the bolus). Insulin 0.05-0.1 units/kg/h, 1-2 hours after fluids start.",
+  "cols": [
+   "Step",
+   "What",
+   "Detail"
+  ],
+  "rows": [
+   [
+    "1. Diagnose",
+    "Glucose >11 (or known diabetes) + pH <7.3 or bicarbonate <15 + ketones ≥3",
+    "pH ≥7.1 assume 5% dehydration; pH <7.1 assume 10%"
+   ],
+   [
+    "2. Shocked?",
+    "10 mL/kg 0.9% saline as fast as possible, repeat up to 40 mL/kg",
+    "Shock boluses are NOT subtracted from the deficit"
+   ],
+   [
+    "3. Not shocked",
+    "Consider 10 mL/kg 0.9% saline over 30 minutes",
+    "This bolus IS subtracted from the deficit"
+   ],
+   [
+    "4. Rest of fluids",
+    "Deficit over 48 hours + maintenance, 0.9% saline with 40 mmol/L KCl",
+    "KCl in all fluids except the bolus. If K is high at the start, add it once urine is passed or K is normal. If K <3, hold insulin until K >3"
+   ],
+   [
+    "5. Insulin",
+    "0.05-0.1 units/kg/h, start 1-2 hours after IV fluids",
+    "No insulin bolus. Keep basal (glargine/detemir) going"
+   ],
+   [
+    "6. Glucose <14",
+    "Add glucose: 5% glucose in 0.9% saline with KCl",
+    "Don't stop insulin to fix the glucose"
+   ],
+   [
+    "7. Cerebral oedema",
+    "Headache, slowing heart rate, rising BP, falling GCS",
+    "Mannitol 20% 0.5-1 g/kg or 2.7-3% saline; restrict fluids"
+   ]
+  ],
+  "trap": "Bicarbonate is not given routinely.",
+  "src": "BSPED DKA guideline (2021); NICE NG18",
+  "ord": true
+ },
+ {
+  "id": "la7",
+  "title": "Sick-day rules",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Type 1: NEVER stop basal insulin. Check glucose and ketones every 1-2 hours. High glucose + ketones = extra rapid-acting insulin. Vomiting or ketones ≥3 = hospital. Low glucose + ketones = sugary drinks, keep basal. Adrenal insufficiency: sick-day hydrocortisone; IM hydrocortisone if vomiting.",
+  "cols": [
+   "Situation",
+   "Do this",
+   "Why"
+  ],
+  "rows": [
+   [
+    "Unwell, not eating (type 1)",
+    "Keep basal insulin; drink fluids",
+    "Illness raises glucose; no insulin = DKA"
+   ],
+   [
+    "Glucose high + blood ketones 0.6-1.4",
+    "Extra rapid-acting insulin, about 10% of total daily dose; recheck in 2 hours",
+    "Clears ketones early"
+   ],
+   [
+    "Glucose high + blood ketones ≥1.5",
+    "Extra rapid-acting insulin, 10-20% of total daily dose; recheck in 1-2 hours; call the diabetes team",
+    "Ketones rising = heading to DKA"
+   ],
+   [
+    "Ketones ≥3, or vomiting, or drowsy, or breathing fast",
+    "Go to hospital now",
+    "Possible DKA"
+   ],
+   [
+    "Insulin pump: high glucose + ketones",
+    "Correction by pen injection; change set and cannula",
+    "Pump failure = no long-acting insulin on board"
+   ],
+   [
+    "Glucose LOW + ketones",
+    "Sugary fluids, keep basal (may reduce it); no correction dose",
+    "Starvation ketones"
+   ],
+   [
+    "On hydrocortisone, unwell",
+    "BSPED 2022: about 30 mg/m²/day in 4 doses (6-hourly) while ill. Older exam keys: double or triple the dose. Vomiting or drowsy = IM hydrocortisone and call 999",
+    "Prevents adrenal crisis"
+   ]
+  ],
+  "trap": "Stopping insulin because the child is not eating is the classic wrong answer. Exact ketone bands vary by local unit plan; follow the child's written plan.",
+  "src": "ISPAD 2022 sick-day guidance; NICE NG18; BSPED adrenal insufficiency consensus 2022"
+ },
+ {
+  "id": "la8",
+  "title": "Diabetes types & MODY",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Mild, stable fasting glucose 5.5-8 + parent with 'mild diabetes' = glucokinase MODY: no treatment. Two or more generations + glycosuria + sulfonylurea-sensitive = HNF1A. Renal cysts = HNF1B. Under 6 months = neonatal diabetes: gene test, often sulfonylurea.",
+  "cols": [
+   "Type",
+   "The clincher",
+   "Treatment"
+  ],
+  "rows": [
+   [
+    "Type 1",
+    "Thirst, weight loss, ketones; antibodies (GAD, IA-2, ZnT8) positive; low C-peptide",
+    "Insulin"
+   ],
+   [
+    "Type 2",
+    "Obesity, acanthosis nigricans, family history, South Asian or African-Caribbean; antibodies negative",
+    "Lifestyle + metformin"
+   ],
+   [
+    "Glucokinase MODY (GCK)",
+    "Mild stable fasting hyperglycaemia from birth, small rise on OGTT, parent similar",
+    "No treatment (except in pregnancy)"
+   ],
+   [
+    "HNF1A MODY",
+    "Family history in 2 or more generations, glycosuria at near-normal glucose, progressive",
+    "Low-dose sulfonylurea (gliclazide)"
+   ],
+   [
+    "HNF4A MODY",
+    "Like HNF1A + big baby or neonatal hyperinsulinaemic hypoglycaemia",
+    "Low-dose sulfonylurea"
+   ],
+   [
+    "HNF1B MODY",
+    "Renal cysts, genital tract malformations, diabetes",
+    "Insulin; renal follow-up"
+   ],
+   [
+    "Neonatal diabetes",
+    "Diagnosed under 6 months of age (KCNJ11, ABCC8)",
+    "Gene test; high-dose sulfonylurea often replaces insulin"
+   ],
+   [
+    "Cystic fibrosis-related",
+    "Weight loss, falling lung function, older child with CF",
+    "Yearly OGTT from age 10; insulin"
+   ]
+  ],
+  "trap": "Diagnosis thresholds: fasting ≥7.0, random or 2-hour OGTT ≥11.1 mmol/L. Impaired fasting 6.1-6.9; impaired tolerance 7.8-11.0.",
+  "src": "NICE NG18; Exeter MODY guidance (diabetesgenes.org); RCPCH AKP curriculum"
+ }
+]
