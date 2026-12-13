@@ -226,7 +226,7 @@ const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const pct=(c,d)=>d?Math.round(c/d*100):null;
 const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],flags:[],exam:'',xp:0,best:0,bonusDay:'',reports:[],doubts:[],rans:{},dim:0,qz:0,dimBest:0,mk:{}});
-const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk==='object'&&!Array.isArray(o.mk))b.mk=o.mk;for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay;if(o.rans&&typeof o.rans==='object'&&!Array.isArray(o.rans))for(const k in o.rans){if(o.rans[k]===0||o.rans[k]===1)b.rans[k]=o.rans[k]}for(const k of ['dim','qz','dimBest'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e5)b[k]=o[k]}
+const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk==='object'&&!Array.isArray(o.mk))b.mk=o.mk;for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay;if(o.rans&&typeof o.rans==='object'&&!Array.isArray(o.rans))for(const k in o.rans){if(o.rans[k]===0||o.rans[k]===1)b.rans[k]=o.rans[k]}for(const k of ['dim','qz','dimBest'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e5)b[k]=o[k];if(+o.sv>0)b.sv=+o.sv}
  const str=v=>typeof v==='string'&&v.length>0,day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
  b.topics=b.topics.filter(t=>t&&str(t.id)&&str(t.name));const tids=new Set(b.topics.map(t=>t.id));
  b.logs=b.logs.filter(l=>l&&str(l.id)&&tids.has(l.topicId)&&day(l.date)&&+l.done>0&&+l.done<=1000&&+l.correct>=0&&+l.correct<=+l.done);
@@ -246,6 +246,7 @@ const optRx=q=>/(?:^|\s)A\)\s/.test(q)?/(?:^|\s)([A-H])\)\s+/g:/(?:^|\s)([A-H])\
 const fmtQ=s=>{const t=String(s);const rx=optRx(t);const L=[...t.matchAll(rx)];if(L.length<2||L[0][1]!=='A')return esc(t).replace(/\n/g,'<br>');let o='',k=0;L.forEach((m,i)=>{if(m[1]!=='ABCDEFGH'[i])return;o+=esc(t.slice(k,m.index))+'<br>'+m[1]+') ';k=m.index+m[0].length});return(o+esc(t.slice(k))).replace(/\n/g,'<br>').replace(/^<br>/,'')};
 function hydrate(o){for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&!x.q){x.q=z.q;x.a=z.a;x.source=z.source||''}}return o}
 function ser(){const o=JSON.parse(JSON.stringify(S));for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&x.q===z.q&&x.a===z.a){delete x.q;delete x.a;delete x.source}}return o}
+function stamp(st){let m=+(st&&st.sv)||0;for(const l of (st&&st.logs)||[])if(+l.ts>m)m=+l.ts;return m}
 let S=blank();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 let SEED=null,settled=false,BANK=[],qb=null;window.__qs=()=>{try{return{qb,rv}}catch(e){return{}}};const ECGQ={};
 let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=null;
@@ -253,9 +254,9 @@ let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=nul
 // ---- storage ----
 let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
 const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
-let lsFail=false;function save(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
+let lsFail=false;function save(){dirty=true;S.sv=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{await ref.set({state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device')}
+ try{await ref.set({state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
  writing=false;if(again){again=false;flush()}else dirty=false}
 (async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
@@ -263,7 +264,7 @@ async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return
  db=d;ref=db.doc('data/users/'+id+'/galaxy');
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
  ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(dirty||writing)return;
-  if(s.exists){const st=s.data().state;S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
+  if(s.exists){const st=s.data().state;if(stamp(S)>stamp(st)+1000){dirty=true;setSave('Uploading your newer progress from this device…');flush();if(!s.metadata.fromCache)settle();return}S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
