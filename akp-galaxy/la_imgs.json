@@ -1,0 +1,43 @@
+{
+ "la1": [
+  {
+   "src": "la/bws_0.jpg",
+   "cap": "Beckwith-Wiedemann: macroglossia, facial naevus flammeus, ear helix and lobe creases",
+   "alt": "Beckwith-Wiedemann newborn with a large protruding tongue and ear creases",
+   "by": "Mbuyi-Musanzayi S et al., Case Rep Genet (PMC4290800)",
+   "lic": "CC BY"
+  },
+  {
+   "src": "la/sotos2_11.jpg",
+   "cap": "Sotos: prominent forehead, high frontal hairline, large head",
+   "alt": "Child with Sotos syndrome in profile showing a prominent forehead",
+   "by": "Liu X et al., Brain Behav (PMC10726859)",
+   "lic": "CC BY"
+  }
+ ],
+ "la2": [
+  {
+   "src": "la/turner2_5.jpg",
+   "cap": "Turner: high-arched palate, low hairline, short stature, wide carrying angle (cubitus valgus)",
+   "alt": "Turner syndrome features: high palate, low hairline, short stature with wide carrying angle",
+   "by": "Nóbrega PR et al., BMC Neurol (PMC9547406)",
+   "lic": "CC BY"
+  },
+  {
+   "src": "la/cranio_5.jpg",
+   "cap": "Craniopharyngioma on MRI: suprasellar cystic and solid mass (coronal and sagittal)",
+   "alt": "MRI of a craniopharyngioma above the pituitary",
+   "by": "Beuriat PA et al., Childs Nerv Syst (PMC12033113)",
+   "lic": "CC BY"
+  }
+ ],
+ "la8": [
+  {
+   "src": "la/acan_13.jpg",
+   "cap": "Type 2 clue: acanthosis nigricans, velvety dark skin on the back of the neck",
+   "alt": "Dark velvety skin on the back of a teenager's neck",
+   "by": "Mustafa M et al., Case Rep Endocrinol (PMC4255054)",
+   "lic": "CC BY"
+  }
+ ]
+}

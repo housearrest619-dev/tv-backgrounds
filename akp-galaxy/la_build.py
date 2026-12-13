@@ -44,7 +44,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let cur=0,mode='learn';try{cur=Math.min(C.length-1,+localStorage.getItem('la_cur')||0)}catch(e){}
 function chips(){$('#chips').innerHTML=C.map((c,i)=>`<button role="tab" aria-selected="${i===cur}" class="${i===cur?'on':''}" data-i="${i}">${i+1}. ${esc(c.title)}</button>`).join('')}
 function render(){const c=C[cur];const hideCol=mode==='test'?1:mode==='name'?0:-1;
- const figs=(D.imgs[c.id]||[]).map(f=>`<figure><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.cap)}<br>Image: ${esc(f.by)}, ${esc(f.lic)}, Wikimedia Commons</figcaption></figure>`).join('');
+ const figs=(D.imgs[c.id]||[]).map(f=>`<figure><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.cap)}<br>Image: ${esc(f.by)}, ${esc(f.lic)}, via NLM Open-i</figcaption></figure>`).join('');
  $('#card').innerHTML=`<h2>${esc(c.title)}</h2><span class="lab">Claude explanation, board-checked · ${esc(c.topic)}</span>
  <div class="modes" role="group" aria-label="Mode">${[['learn','Learn'],['test','Test me: hide the clincher'],['name','Name it: hide the condition']].map(m=>`<button data-m="${m[0]}" class="${mode===m[0]?'on':''}" aria-pressed="${mode===m[0]}">${m[1]}</button>`).join('')}<span class="score" id="sc"></span></div>
  ${mode==='learn'?`<div class="rule"><b>The one rule:</b> ${esc(c.rule)}</div>`:`<div class="rule">Say the answer out loud, then tap the striped cell to check.</div>`}
