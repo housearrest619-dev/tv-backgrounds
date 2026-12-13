@@ -804,7 +804,7 @@ setInterval(()=>{if(!on&&active()&&Date.now()-last>IDLE)show()},5000);
 #mc .ssub,#astro .ssub{position:relative;z-index:2;margin-top:1.4vmin;font:600 clamp(13px,2.2vmin,20px) system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
 #astro .bg{filter:brightness(.9)}
 #astro .ring{position:absolute;top:42%;left:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;box-shadow:0 0 0 2px rgba(180,220,255,.6),0 0 60px 20px rgba(120,180,255,.45),inset 0 0 80px 30px rgba(140,200,255,.5);animation:gpop .8s cubic-bezier(.2,1.4,.4,1) both,uspin 8s linear infinite}
-#astro .man{position:absolute;top:42%;left:50%;width:min(60vmin,560px);aspect-ratio:1;transform:translate(-50%,-50%);background:center/cover no-repeat;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,#000 55%,transparent 71%);mask:radial-gradient(circle,#000 55%,transparent 71%);animation:afly 3s cubic-bezier(.15,.9,.3,1) both,adrift 7s 3s ease-in-out infinite}
+#astro .man{position:absolute;top:42%;left:50%;width:min(58vmin,540px);aspect-ratio:1;transform:translate(-50%,-50%);background:center 30%/cover no-repeat;border-radius:50%;box-shadow:0 0 60px 10px rgba(140,200,255,.5);-webkit-mask:radial-gradient(circle,#000 55%,transparent 71%);mask:radial-gradient(circle,#000 55%,transparent 71%);animation:afly 3s cubic-bezier(.15,.9,.3,1) both,adrift 7s 3s ease-in-out infinite}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes blink{50%{opacity:.35}}
 @keyframes gpop{from{transform:scale(0)}to{transform:scale(1)}}
@@ -832,7 +832,7 @@ const msg=`SHIV, THIS IS MISSION CONTROL.\nWE HAVE LOST YOUR SIGNAL.\nTHE QUIZ I
 quindar();staticN(.3,.5,.25);setTimeout(()=>type(d.querySelector('.term'),msg),600);
 setTimeout(()=>{if(d.isConnected)speak(`Shiv, this is Mission Control. We have lost your signal. The quiz is more important. Return to ${q}. Now.`,.9,.95,()=>{if(d.isConnected){quindar();staticN(.25,.3,.2)}})},900)}
 function showAstro(){const w=where(),q=w?'question '+w.n:'your quiz';const d=base('astro','rg/d'+(7+Math.floor(Math.random()*24))+'.jpg');
-d.insertAdjacentHTML('beforeend',`<div class="ring"></div><div class="man" style="background-image:url(rg/astro.jpg)"></div><div class="term"></div><div class="ssub">${w?(w.of-w.n+1)+' to go · ':''}tap anywhere to return · Photo: NASA, untethered spacewalk 1984</div>`);
+d.insertAdjacentHTML('beforeend',`<div class="ring"></div><div class="man" style="background-image:url(rg/astro.jpg)"></div><div class="term"></div><div class="ssub">${w?(w.of-w.n+1)+' to go · ':''}tap anywhere to return · Photo: NASA, Bruce McCandless II, first untethered spacewalk, 1984</div>`);
 const msg=`MISSION CONTROL: ASTRONAUT DISPATCHED.\nCROSSED DIMENSIONS TO BRING YOU BACK.\nSHIV, ${q.toUpperCase()} IS WAITING. RETURN NOW.`;
 whoosh();setTimeout(()=>{quindar();type(d.querySelector('.term'),msg)},1600);
 setTimeout(()=>{if(d.isConnected)speak(`Astronaut dispatched. We crossed dimensions to bring you back. Shiv, ${q} is waiting. Return now.`,.85,.95,()=>{if(d.isConnected)quindar()})},2000)}
