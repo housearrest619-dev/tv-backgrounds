@@ -5,14 +5,16 @@
    "cap": "Beckwith-Wiedemann: macroglossia, facial naevus flammeus, ear helix and lobe creases",
    "alt": "Beckwith-Wiedemann newborn with a large protruding tongue and ear creases",
    "by": "Mbuyi-Musanzayi S et al., Case Rep Genet (PMC4290800)",
-   "lic": "CC BY"
+   "lic": "CC BY",
+   "via": "NLM Open-i"
   },
   {
    "src": "la/sotos2_11.jpg",
    "cap": "Sotos: prominent forehead, high frontal hairline, large head",
    "alt": "Child with Sotos syndrome in profile showing a prominent forehead",
    "by": "Liu X et al., Brain Behav (PMC10726859)",
-   "lic": "CC BY"
+   "lic": "CC BY",
+   "via": "NLM Open-i"
   }
  ],
  "la2": [
@@ -21,14 +23,16 @@
    "cap": "Turner: high-arched palate, low hairline, short stature, wide carrying angle (cubitus valgus)",
    "alt": "Turner syndrome features: high palate, low hairline, short stature with wide carrying angle",
    "by": "Nóbrega PR et al., BMC Neurol (PMC9547406)",
-   "lic": "CC BY"
+   "lic": "CC BY",
+   "via": "NLM Open-i"
   },
   {
    "src": "la/cranio_5.jpg",
    "cap": "Craniopharyngioma on MRI: suprasellar cystic and solid mass (coronal and sagittal)",
    "alt": "MRI of a craniopharyngioma above the pituitary",
    "by": "Beuriat PA et al., Childs Nerv Syst (PMC12033113)",
-   "lic": "CC BY"
+   "lic": "CC BY",
+   "via": "NLM Open-i"
   }
  ],
  "la8": [
@@ -37,7 +41,73 @@
    "cap": "Type 2 clue: acanthosis nigricans, velvety dark skin on the back of the neck",
    "alt": "Dark velvety skin on the back of a teenager's neck",
    "by": "Mustafa M et al., Case Rep Endocrinol (PMC4255054)",
-   "lic": "CC BY"
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  }
+ ],
+ "la4": [
+  {
+   "src": "la/seq_9.jpg",
+   "cap": "Sickle cell: enlarged spleen marked on the abdomen. A spleen that grows fast with falling Hb = sequestration",
+   "alt": "Child with sickle cell anaemia with the enlarged spleen outlined on the skin",
+   "by": "Al-Salem AH, ISRN Hematol (PMC3200071)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  }
+ ],
+ "la5": [
+  {
+   "src": "la/dn_meningococcal.jpg",
+   "cap": "Meningococcal sepsis: petechiae and a purpuric spot. Fever + unwell + this rash = antibiotics now",
+   "alt": "Petechiae and purpura on the hand in meningococcal disease",
+   "by": "DermNet (dermnetnz.org/topics/meningococcal-disease)",
+   "lic": "CC BY-NC-ND 4.0",
+   "via": "DermNet",
+   "link": "https://dermnetnz.org/topics/meningococcal-disease"
+  },
+  {
+   "src": "la/hus_2.jpg",
+   "cap": "Fragmented red cells (schistocytes, black arrows) with few platelets: the film of HUS/TTP",
+   "alt": "Blood film showing fragmented red cells and few platelets",
+   "by": "Hashmi HR et al., Case Rep Crit Care (PMC4637463)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  },
+  {
+   "src": "la/wiskott_4.jpg",
+   "cap": "Wiskott-Aldrich: very small platelets (red arrows) on the film",
+   "alt": "Blood film with tiny platelets marked by arrows",
+   "by": "Kiputa M et al., J Med Case Rep (PMC9327242)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  },
+  {
+   "src": "la/fanc_11.jpg",
+   "cap": "Fanconi anaemia: thumb and hand anomalies with pigmented skin patches",
+   "alt": "Child with Fanconi anaemia showing abnormal thumbs and skin patches",
+   "by": "Clin Case Rep (PMC10965749)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  }
+ ],
+ "la3": [
+  {
+   "src": "la/sod_3.jpg",
+   "cap": "Hypopituitarism on MRI: ectopic posterior pituitary, no visible anterior lobe, thin optic nerves",
+   "alt": "MRI brain with ectopic posterior pituitary and small optic nerves",
+   "by": "Kinjo K et al., Sci Rep (PMC7335161)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
+  }
+ ],
+ "la6": [
+  {
+   "src": "la/cedema_0.jpg",
+   "cap": "DKA cerebral oedema on CT: swollen brain, squashed ventricles, no sulci (adult case)",
+   "alt": "CT head showing diffuse cerebral oedema",
+   "by": "Meaden CW et al., Case Rep Emerg Med (PMC5884290)",
+   "lic": "CC BY",
+   "via": "NLM Open-i"
   }
  ]
 }

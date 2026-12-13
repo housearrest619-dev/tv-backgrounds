@@ -37,7 +37,7 @@
    ]
   ],
   "trap": "Normal intelligence points away from Sotos and Fragile X. Hypoglycaemia in a big baby points to Beckwith-Wiedemann.",
-  "src": "RCPCH AKP curriculum (genetics); UK Wilms tumour surveillance (CCLG)"
+  "src": "RCPCH AKP curriculum (genetics); UK Wilms tumour surveillance (Scott et al, Arch Dis Child 2006)"
  },
  {
   "id": "la2",
@@ -73,7 +73,7 @@
    [
     "Coeliac disease",
     "Weight falters first, then height; bloating, diarrhoea or none",
-    "tTG IgA plus total IgA"
+    "tTG IgA plus total IgA, while the child is still eating gluten"
    ],
    [
     "Constitutional delay",
@@ -82,7 +82,7 @@
    ]
   ],
   "trap": "A visual field defect is never idiopathic GH deficiency: image the brain.",
-  "src": "RCPCH AKP curriculum (endocrinology); NICE NG20 (coeliac disease)"
+  "src": "RCPCH AKP curriculum (endocrinology); NICE NG20 (2015, reviewed 2019)"
  },
  {
   "id": "la3",
@@ -127,7 +127,7 @@
    ]
   ],
   "trap": "Hyperinsulinism and MCAD both have low ketones: free fatty acids are LOW in hyperinsulinism and HIGH in MCAD.",
-  "src": "RCPCH AKP curriculum (neonatology, metabolic); BAPM hypoglycaemia framework"
+  "src": "RCPCH AKP curriculum (neonatology, metabolic); BAPM neonatal hypoglycaemia framework (2024)"
  },
  {
   "id": "la4",
@@ -143,7 +143,7 @@
    [
     "Painful (vaso-occlusive)",
     "Pain, Hb near the child's baseline",
-    "Analgesia within 30 minutes, fluids, reassess every 30 minutes (NICE CG143)"
+    "Analgesia within 30 minutes; check pain every 30 minutes until controlled, then at least every 4 hours (NICE CG143)"
    ],
    [
     "Dactylitis",
@@ -176,8 +176,8 @@
     "Urgent exchange transfusion; transcranial Doppler screening yearly age 2-16"
    ]
   ],
-  "trap": "Dactylitis is usually several digits and both sides; osteomyelitis is usually one site with a very sick child.",
-  "src": "NICE CG143 (sickle cell acute painful episode); BSH sickle cell guidance; NHS Sickle Cell and Thalassaemia standards"
+  "trap": "Dactylitis is usually several digits and both sides; osteomyelitis is usually one site with a very sick child. NICE CG143 (updated Sept 2026) also lists bone marrow (fat) embolism as a complication to watch for.",
+  "src": "NICE CG143 (2012, updated Sept 2026); BSH sickle cell guidance; NHS sickle cell standards"
  },
  {
   "id": "la5",
@@ -198,7 +198,7 @@
    [
     "Acute lymphoblastic leukaemia",
     "Low platelets PLUS anaemia or abnormal white cells, blasts, bone pain, hepatosplenomegaly, nodes",
-    "Urgent blood film; bone marrow BEFORE any steroids"
+    "Unexplained petechiae or big liver/spleen = immediate specialist referral; pallor, tiredness, bone pain or bruising = very urgent FBC within 48 hours (NICE NG12). Bone marrow BEFORE any steroids"
    ],
    [
     "HUS",
@@ -208,7 +208,7 @@
    [
     "Meningococcal sepsis / DIC",
     "Fever, unwell, spreading non-blanching rash",
-    "Antibiotics NOW (ceftriaxone); fluids"
+    "Antibiotics as soon as possible (ceftriaxone, or benzylpenicillin in the community) (NICE NG240)"
    ],
    [
     "Fanconi anaemia",
@@ -222,13 +222,13 @@
    ]
   ],
   "trap": "Never give steroids for 'ITP' before leukaemia is excluded if anything else on the count or examination is abnormal.",
-  "src": "RCPCH AKP curriculum (haematology); NICE NG12 (suspected cancer); UK ITP guidance"
+  "src": "RCPCH AKP curriculum (haematology); NICE NG12 (updated April 2026); NICE NG240 (2024); international ITP consensus (Provan et al, 2019)"
  },
  {
   "id": "la6",
   "title": "DKA fluids: one flowchart",
   "topic": "Endocrinology & diabetes",
-  "rule": "Shocked = 10 mL/kg 0.9% saline, repeat to 40 mL/kg, NOT subtracted. Not shocked but dehydrated = consider 10 mL/kg over 30 min, SUBTRACTED. Then deficit over 48 hours + maintenance, 0.9% saline with 40 mmol/L KCl (not in the bolus). Insulin 0.05-0.1 units/kg/h, 1-2 hours after fluids start.",
+  "rule": "Shocked = 10 mL/kg 0.9% saline, repeat to 40 mL/kg, NOT subtracted. Not shocked but dehydrated = give 10 mL/kg over 30 min, SUBTRACTED. Then deficit over 48 hours + maintenance, 0.9% saline with 40 mmol/L KCl (not in the bolus). Insulin 0.05-0.1 units/kg/h, 1-2 hours after fluids start.",
   "cols": [
    "Step",
    "What",
@@ -237,17 +237,17 @@
   "rows": [
    [
     "1. Diagnose",
-    "Glucose >11 (or known diabetes) + pH <7.3 or bicarbonate <15 + ketones ≥3",
+    "Glucose >11 (or known diabetes) + pH <7.3 or bicarbonate <15 + ketones >3 mmol/L",
     "pH ≥7.1 assume 5% dehydration; pH <7.1 assume 10%"
    ],
    [
     "2. Shocked?",
     "10 mL/kg 0.9% saline as fast as possible, repeat up to 40 mL/kg",
-    "Shock boluses are NOT subtracted from the deficit"
+    "Shock boluses are NOT subtracted (repeat to 40 mL/kg is BSPED; NICE gives one bolus then senior review)"
    ],
    [
     "3. Not shocked",
-    "Consider 10 mL/kg 0.9% saline over 30 minutes",
+    "Give 10 mL/kg 0.9% saline over 30 minutes",
     "This bolus IS subtracted from the deficit"
    ],
    [
@@ -257,7 +257,7 @@
    ],
    [
     "5. Insulin",
-    "0.05-0.1 units/kg/h, start 1-2 hours after IV fluids",
+    "0.05-0.1 units/kg/h, start 1-2 hours after IV fluids (BSPED: 0.05 for most children and all under-5s)",
     "No insulin bolus. Keep basal (glargine/detemir) going"
    ],
    [
@@ -268,11 +268,11 @@
    [
     "7. Cerebral oedema",
     "Headache, slowing heart rate, rising BP, falling GCS",
-    "Mannitol 20% 0.5-1 g/kg or 2.7-3% saline; restrict fluids"
+    "2.7-3% saline 2.5-5 mL/kg or mannitol 20% 0.5-1 g/kg over 10-15 minutes; cut fluids to half maintenance"
    ]
   ],
   "trap": "Bicarbonate is not given routinely.",
-  "src": "BSPED DKA guideline (2021); NICE NG18",
+  "src": "BSPED DKA guideline 2021 (v3, updated Nov 2024); NICE NG18 (DKA section 2020, updated May 2023)",
   "ord": true
  },
  {
@@ -318,12 +318,12 @@
    ],
    [
     "On hydrocortisone, unwell",
-    "BSPED 2022: about 30 mg/m²/day in 4 doses (6-hourly) while ill. Older exam keys: double or triple the dose. Vomiting or drowsy = IM hydrocortisone and call 999",
+    "BSPED: about 30 mg/m²/day in 4 evenly spaced doses while ill. Older exam keys: double or triple the dose. Dose vomited within 30 minutes, or drowsy = IM hydrocortisone and call 999",
     "Prevents adrenal crisis"
    ]
   ],
   "trap": "Stopping insulin because the child is not eating is the classic wrong answer. Exact ketone bands vary by local unit plan; follow the child's written plan.",
-  "src": "ISPAD 2022 sick-day guidance; NICE NG18; BSPED adrenal insufficiency consensus 2022"
+  "src": "ISPAD sick-day guidance; NICE NG18 (updated May 2023: individual written sick-day rules); BSPED adrenal insufficiency guidelines (2023)"
  },
  {
   "id": "la8",
@@ -338,7 +338,7 @@
   "rows": [
    [
     "Type 1",
-    "Thirst, weight loss, ketones; antibodies (GAD, IA-2, ZnT8) positive; low C-peptide",
+    "Thirst, weight loss, ketones; antibodies (GAD, IA-2, ZnT8) positive; low C-peptide. NICE: don't measure C-peptide or antibodies at first presentation to tell type 1 from type 2",
     "Insulin"
    ],
    [
@@ -374,10 +374,10 @@
    [
     "Cystic fibrosis-related",
     "Weight loss, falling lung function, older child with CF",
-    "Yearly OGTT from age 10; insulin"
+    "Yearly screening from age 10 (CGM, serial glucose or OGTT); insulin"
    ]
   ],
   "trap": "Diagnosis thresholds: fasting ≥7.0, random or 2-hour OGTT ≥11.1 mmol/L. Impaired fasting 6.1-6.9; impaired tolerance 7.8-11.0.",
-  "src": "NICE NG18; Exeter MODY guidance (diabetesgenes.org); RCPCH AKP curriculum"
+  "src": "NICE NG18 (updated May 2023); NICE NG78 (2017); Exeter MODY guidance; RCPCH AKP curriculum"
  }
 ]
