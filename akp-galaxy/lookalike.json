@@ -379,5 +379,210 @@
   ],
   "trap": "Diagnosis thresholds: fasting ≥7.0, random or 2-hour OGTT ≥11.1 mmol/L. Impaired fasting 6.1-6.9; impaired tolerance 7.8-11.0.",
   "src": "NICE NG18 (updated May 2023); NICE NG78 (2017); Exeter MODY guidance; RCPCH AKP curriculum"
+ },
+ {
+  "id": "la9",
+  "title": "Floppy baby: which cause?",
+  "topic": "Neurology & neuromuscular",
+  "rule": "Alert + no reflexes + tongue fasciculations = SMA. Weak face + talipes + mother can't let go of a grip = myotonic dystrophy. Floppy + poor suck + reflexes present + small genitals = Prader-Willi. Big tongue + big heart = Pompe. Big tongue + prolonged jaundice + umbilical hernia = hypothyroid. Constipation, then ptosis and big pupils = botulism.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "SMA type 1 (SMN1, autosomal recessive)",
+    "Bright alert face, tongue fasciculations, absent reflexes, frog-leg posture, bell-shaped chest with see-saw (abdominal) breathing; onset before 6 months",
+    "SMN1 genetic test; disease-modifying treatment (nusinersen, risdiplam, onasemnogene)"
+   ],
+   [
+    "Congenital myotonic dystrophy (DMPK CTG repeat)",
+    "Polyhydramnios, breathing failure at birth, facial weakness with a tented upper lip, talipes; affected mother (grip myotonia, mild learning difficulty). Anticipation",
+    "Examine the mother; DMPK repeat test"
+   ],
+   [
+    "Prader-Willi (15q11-13, paternal loss)",
+    "Severe central hypotonia, poor suck needing tube feeds, almond eyes, small hands and feet, small genitals / undescended testes; reflexes usually present (may be reduced). Later overeating",
+    "DNA methylation test"
+   ],
+   [
+    "Congenital hypothyroidism",
+    "Prolonged jaundice, big tongue, umbilical hernia, constipation, large posterior fontanelle, hoarse cry",
+    "Newborn blood spot TSH; thyroid function; levothyroxine early"
+   ],
+   [
+    "Pompe disease, infantile (GAA, autosomal recessive)",
+    "Hypotonia + big tongue + cardiomegaly (hypertrophic cardiomyopathy); ECG short PR with huge QRS; high CK",
+    "Acid alpha-glucosidase enzyme on dried blood spot; enzyme replacement"
+   ],
+   [
+    "Infant botulism",
+    "Previously normal baby, constipation first, then descending weakness: ptosis, poor suck, weak cry, dilated sluggish pupils. Honey or soil exposure",
+    "Stool for toxin; botulism immune globulin; notify"
+   ]
+  ],
+  "trap": "Central (brain) floppiness keeps the reflexes and the baby is less alert; peripheral (nerve or muscle) weakness loses the reflexes and the baby is alert. Fasciculations = SMA only. SMA spares the face. Always look at the mother.",
+  "src": "RCPCH AKP curriculum (neurology, neonatology); Illustrated Textbook of Paediatrics; NICE TA588 nusinersen, TA755 risdiplam, HST15 onasemnogene (SMA); UK newborn blood spot screening"
+ },
+ {
+  "id": "la10",
+  "title": "Fever + rash",
+  "topic": "Infection & immunology",
+  "rule": "Rash as the fever goes = roseola (HHV-6). Rash with fever still high + cough, coryza, conjunctivitis = measles. Well child, red cheeks, lacy rash = parvovirus B19. Fever 5 days or more + red eyes, lips, hands + irritable = Kawasaki. Sore throat + sandpaper rash = scarlet fever. Non-blanching rash + unwell = meningococcal.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Roseola (HHV-6, sometimes HHV-7)",
+    "6 months to 2 years, 3 to 5 days of high fever in a well child, then a pink rash on the trunk and neck AS THE FEVER SETTLES; febrile seizures",
+    "Clinical; reassure"
+   ],
+   [
+    "Measles",
+    "Cough, coryza, conjunctivitis and fever BEFORE the rash; Koplik spots; rash starts behind the ears and face and spreads down while fever continues",
+    "Notify UKHSA; oral fluid test; exclude until 4 days after rash onset; check contacts' MMR"
+   ],
+   [
+    "Parvovirus B19 (slapped cheek)",
+    "Well child, bright red cheeks, then a lacy rash on the limbs. Danger: aplastic crisis in sickle cell or spherocytosis; fetal hydrops in pregnancy",
+    "No exclusion once the rash appears (not infectious then); FBC and reticulocytes in haemolytic anaemia"
+   ],
+   [
+    "Kawasaki disease",
+    "Fever for 5 days or more + very irritable + non-purulent conjunctivitis, red cracked lips / strawberry tongue, rash, red swollen hands and feet (peeling later), one large neck node",
+    "IV immunoglobulin + aspirin; echocardiogram for coronary aneurysms"
+   ],
+   [
+    "Scarlet fever (group A strep)",
+    "Sore throat, fine sandpaper rash, flushed cheeks with pale skin around the mouth, strawberry tongue, later peeling",
+    "Phenoxymethylpenicillin 10 days; notifiable; exclude until 24 hours after starting antibiotics"
+   ],
+   [
+    "Meningococcal disease",
+    "Non-blanching petechiae or purpura in an unwell child; cold hands, leg pain, fever",
+    "IM or IV benzylpenicillin before hospital (don't delay transfer); IV ceftriaxone in hospital"
+   ]
+  ],
+  "trap": "Strawberry tongue is in both scarlet fever and Kawasaki. Kawasaki: fever 5 days or more, eyes red without pus, no response to antibiotics, very irritable. In roseola the child is well and the rash comes after the fever.",
+  "src": "NICE CKS (roseola, measles, parvovirus B19, scarlet fever); NICE NG143 Fever in under 5s; UKHSA exclusion guidance (2023); RCPCH AKP curriculum"
+ },
+ {
+  "id": "la11",
+  "title": "Child with low sugar: read the ketones",
+  "topic": "Metabolic & endocrinology",
+  "rule": "High ketones + well + thin + after a missed meal = ketotic hypoglycaemia. Low ketones + low fatty acids = too much insulin. Low ketones + high fatty acids = fat-burning defect (MCAD). Big liver + high lactate = glycogen storage type I. Insulin high + C-peptide low = insulin given by someone. Insulin high + C-peptide high = sulfonylurea or hyperinsulinism.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Ketotic hypoglycaemia",
+    "About 18 months to 5 years, often thin and small, low sugar after a missed meal or illness, HIGH ketones, normal liver; usually outgrown by about 8 to 9 years",
+    "Hypoglycaemia screen at the time; avoid fasting, sugary drinks when ill"
+   ],
+   [
+    "Hyperinsulinism",
+    "LOW ketones and LOW free fatty acids, insulin detectable when sugar is low, needs a lot of glucose to stay normal",
+    "Insulin and C-peptide at the time of the low; diazoxide first-line"
+   ],
+   [
+    "MCAD deficiency",
+    "Unwell with vomiting or fasting, drowsy, LOW ketones but HIGH free fatty acids; can cause sudden death",
+    "Picked up on UK newborn blood spot screening; acylcarnitines; emergency regimen, avoid fasting"
+   ],
+   [
+    "Glycogen storage disease type I",
+    "BIG LIVER, doll face, low sugar after a short fast (3 to 4 hours), high lactate, ketones low or only mildly raised, high urate, high triglycerides (types III, VI, IX: big liver with HIGH ketones)",
+    "Genetic test; frequent feeds, cornstarch"
+   ],
+   [
+    "Cortisol or growth hormone deficiency",
+    "High ketones. Addison: tanned skin, low sodium, high potassium. Hypopituitarism: micropenis, prolonged jaundice, short",
+    "Cortisol (and ACTH), growth hormone at the time; hydrocortisone"
+   ],
+   [
+    "Insulin given by someone (FII)",
+    "LOW ketones, HIGH insulin with LOW C-peptide",
+    "Safeguarding; insulin and C-peptide at the time"
+   ]
+  ],
+  "trap": "Low ketones means fat is not being used: either insulin is blocking it, or the child cannot burn it. A sulfonylurea gives high insulin AND high C-peptide, like hyperinsulinism. For newborns, see the card 'Neonatal hypoglycaemia: which cause?'.",
+  "src": "RCPCH AKP curriculum (metabolic medicine); BIMDG emergency guidelines; UK newborn blood spot screening (MCADD); Illustrated Textbook of Paediatrics"
+ },
+ {
+  "id": "la12",
+  "title": "Bugs by exposure",
+  "topic": "Infection & immunology",
+  "rule": "Use the exposure only if the picture fits. Turtle + diarrhoea = Salmonella. Chicken + bloody diarrhoea = Campylobacter. Petting farm or burger + bloody diarrhoea = E. coli O157 (watch for HUS). Pool or lambs + watery diarrhoea for weeks = Cryptosporidium. Cat scratch + one big node = Bartonella. Rats or fresh water + jaundice + kidney injury = Leptospira.",
+  "cols": [
+   "Exposure",
+   "Organism",
+   "The picture"
+  ],
+  "rows": [
+   [
+    "Pet turtle, terrapin, lizard, snake",
+    "Non-typhoidal Salmonella",
+    "Diarrhoea, fever; UKHSA: reptiles are not suitable pets for households with children under 5"
+   ],
+   [
+    "Undercooked chicken, barbecue",
+    "Campylobacter jejuni",
+    "Bloody diarrhoea, cramping pain; Guillain-Barré later"
+   ],
+   [
+    "Petting farm, undercooked beef burger",
+    "E. coli O157 (STEC)",
+    "Bloody diarrhoea, then HUS: anaemia, low platelets, kidney injury. No antibiotics"
+   ],
+   [
+    "Swimming pool, lambs or calves",
+    "Cryptosporidium",
+    "Watery diarrhoea, often 1 to 2 weeks or longer; off school until 48 hours after diarrhoea stops; no swimming for 2 weeks after diarrhoea stops"
+   ],
+   [
+    "Cat scratch or lick",
+    "Bartonella henselae",
+    "Tender large lymph node near the scratch, fever"
+   ],
+   [
+    "Cat faeces, undercooked meat (in pregnancy)",
+    "Toxoplasma gondii",
+    "Congenital: hydrocephalus, scattered brain calcification, chorioretinitis"
+   ],
+   [
+    "Unpasteurised milk, soft cheese (in pregnancy)",
+    "Listeria monocytogenes",
+    "Preterm labour, neonatal sepsis and meningitis; amoxicillin covers it"
+   ],
+   [
+    "Rats, flooded fields, fresh water (canoeing)",
+    "Leptospira",
+    "Fever, red eyes, muscle pain, jaundice, kidney injury"
+   ],
+   [
+    "Parrots and pet birds",
+    "Chlamydia psittaci",
+    "Atypical pneumonia, headache"
+   ],
+   [
+    "Sheep or goats giving birth",
+    "Coxiella burnetii (Q fever)",
+    "Fever, atypical pneumonia, hepatitis"
+   ],
+   [
+    "Tick bite (New Forest, Scottish Highlands)",
+    "Borrelia burgdorferi (Lyme)",
+    "Erythema migrans: treat on sight. Under 9 years amoxicillin; 9 and over doxycycline"
+   ]
+  ],
+  "trap": "Common beats exotic. A farm child with a large pleural effusion still has Streptococcus pneumoniae, not Q fever. A pool trip does not make bloody diarrhoea Cryptosporidium.",
+  "src": "UKHSA (reptile salmonellosis, STEC, exclusion guidance); NICE CKS Gastroenteritis; NICE NG95 Lyme disease; BTS pleural infection in children; RCPCH AKP curriculum"
  }
 ]

@@ -109,5 +109,43 @@
    "lic": "CC BY",
    "via": "NLM Open-i"
   }
+ ],
+ "la10": [
+  {
+   "src": "la/dn_roseola-001.jpg",
+   "cap": "Roseola: pink rash on the trunk, appearing as the fever settles",
+   "alt": "Pink maculopapular rash on a child’s trunk in roseola",
+   "by": "DermNet (dermnetnz.org/topics/roseola)",
+   "lic": "CC BY-NC-ND 4.0",
+   "via": "DermNet",
+   "link": "https://dermnetnz.org/topics/roseola"
+  },
+  {
+   "src": "la/dn_measles03.jpg",
+   "cap": "Measles: widespread blotchy rash; fever, cough, coryza and conjunctivitis came first",
+   "alt": "Blotchy red maculopapular rash on the back in measles",
+   "by": "DermNet (dermnetnz.org/topics/measles)",
+   "lic": "CC BY-NC-ND 4.0",
+   "via": "DermNet",
+   "link": "https://dermnetnz.org/topics/measles"
+  },
+  {
+   "src": "la/dn_fifth1.jpg",
+   "cap": "Parvovirus B19: bright red “slapped” cheeks in well children",
+   "alt": "Three siblings with bright red cheeks in erythema infectiosum",
+   "by": "DermNet (dermnetnz.org/topics/erythema-infectiosum)",
+   "lic": "CC BY-NC-ND 4.0",
+   "via": "DermNet",
+   "link": "https://dermnetnz.org/topics/erythema-infectiosum"
+  },
+  {
+   "src": "la/dn_scarlet-fever.jpg",
+   "cap": "Scarlet fever: flushed cheeks with pale skin around the mouth",
+   "alt": "Child’s face with flushed red cheeks and a pale area around the mouth in scarlet fever",
+   "by": "DermNet (dermnetnz.org/topics/scarlet-fever)",
+   "lic": "CC BY-NC-ND 4.0",
+   "via": "DermNet",
+   "link": "https://dermnetnz.org/topics/scarlet-fever"
+  }
  ]
 }
