@@ -31,7 +31,7 @@ header{padding:18px 0 6px;display:flex;gap:12px;align-items:end;justify-content:
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .stat b{display:block;font:600 clamp(22px,4vw,30px)/1.1 Sora,sans-serif;white-space:nowrap}
 .stat span{font-size:13px;color:var(--mut)}
-.up{color:#7be3a6}.down{color:var(--weak)}
+.up{color:#7be3a6}.down{color:var(--weak)}#savebar{display:none;position:sticky;top:0;z-index:999;background:#c0392b;color:#fff;font-weight:700;padding:10px 14px;text-align:center}#savebar.on{display:block}#savebar.amber{background:#b9770e}
 nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:10px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 6px 10px -6px var(--bg)}#qbrun,#detail,.fc{scroll-margin-top:72px}.row.mark{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));z-index:6;margin-top:14px;padding:8px;border-radius:16px;background:rgba(8,12,28,.92);box-shadow:0 -8px 18px rgba(6,10,23,.8)}.err{color:var(--weak);margin:8px 0 0;min-height:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ring{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--weak);vertical-align:-2px;margin-right:6px}
 nav button{flex:none}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
@@ -123,6 +123,7 @@ footer{padding:20px 0 40px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="savebar" role="alert"></div>
 <div class="wrap">
 <header><div><h1>AKP Galaxy</h1><div class="meta">Every topic is a star. Practise it and it grows; get it right and it burns hotter.</div></div><div class="save" id="save">Loading your galaxy…</div></header>
 
@@ -225,7 +226,7 @@ const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const pct=(c,d)=>d?Math.round(c/d*100):null;
-const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],flags:[],exam:'',xp:0,best:0,bonusDay:'',reports:[],doubts:[],rans:{},dim:0,qz:0,dimBest:0,mk:{}});
+const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],flags:[],exam:'',xp:0,best:0,bonusDay:'',reports:[],doubts:[],rans:{},dim:0,qz:0,dimBest:0,mk:{},al:[]});
 const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk==='object'&&!Array.isArray(o.mk))b.mk=o.mk;for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay;if(o.rans&&typeof o.rans==='object'&&!Array.isArray(o.rans))for(const k in o.rans){if(o.rans[k]===0||o.rans[k]===1)b.rans[k]=o.rans[k]}for(const k of ['dim','qz','dimBest'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e5)b[k]=o[k];if(+o.sv>0)b.sv=+o.sv}
  const str=v=>typeof v==='string'&&v.length>0,day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
  b.topics=b.topics.filter(t=>t&&str(t.id)&&str(t.name));const tids=new Set(b.topics.map(t=>t.id));
@@ -256,6 +257,16 @@ let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=nul
 
 // ---- storage ----
 
+// ---- safety: backups, size warning, loud save failures ----
+let UPATH='',bkPaper=false;
+async function backup(zz,out){try{const d=today(),n=(out.reports||[]).length;
+ if(localStorage.getItem('akp-bk-day')!==d){await putZ(UPATH+'-bk'+new Date().getDay(),zz,{d});localStorage.setItem('akp-bk-day',d)}
+ const lr=out.reports&&out.reports[n-1],sig=lr?JSON.stringify([lr.d,lr.papers,lr.n,lr.ok]):'';if(sig&&localStorage.getItem('akp-bk-rep')!==sig){const c=(+localStorage.getItem('akp-bk-c')||0)+1;await putZ(UPATH+'-bkp'+(c%3),zz,{d,after:(lr.papers||[]).join(', ')});localStorage.setItem('akp-bk-rep',sig);localStorage.setItem('akp-bk-c',String(c))}}catch(e){}}
+const CH=180000;
+async function putZ(path,zz,extra){const n=Math.ceil(zz.length/CH)||1,id=Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ for(let k=1;k<n;k++)await db.doc(path+'-c'+k).set({z:zz.slice(k*CH,(k+1)*CH),id});
+ await db.doc(path).set(Object.assign({z:zz.slice(0,CH),v:3,id},n>1?{more:n-1}:{},extra||{}))}
+async function getZ(path,dd,t){if(!dd)return null;if(!dd.z)return dd.state;let z=dd.z;for(let k=1;k<=(dd.more||0);k++){const g=await db.doc(path+'-c'+k).get();const x=g&&g.exists&&g.data();if(!x||x.id!==dd.id){if((t||0)>=6)throw new Error('part');await new Promise(r=>setTimeout(r,1000));const m=await db.doc(path).get();return getZ(path,m&&m.exists?m.data():null,(t||0)+1)}z+=x.z}return unzS(z)}
 // ---- merge sync: 3-way merge of this device, account copy and last agreed copy ----
 const CJ=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -277,20 +288,21 @@ const setBase=x=>{BASE=x;try{localStorage.setItem(KEY+'-base',JSON.stringify(x))
 function adopt(m){const cur=ser();if(sameSt(cur,m))return false;S=hydrate(clean(JSON.parse(JSON.stringify(m))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}return true}
 window.__m3=merge3;
 let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
-const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
+const setSave=t=>{{const el=$('#savebar');if(el){const bad=/^Not saved|Couldn|full|saved on this device/i.test(t)&&!/^Saved on this device only/.test(t);el.textContent=bad?'⚠ NOT SAVED TO YOUR ACCOUNT: '+t+' Don\'t close this page; it keeps retrying. Tell Claude if this stays red.':'';el.classList.toggle('on',bad)}}if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
 let lsFail=false;function save(){dirty=true;S.sv=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{let R=null;try{const g=await ref.get();if(g&&g.exists){const dd=g.data();R=dd.z?await unzS(dd.z):dd.state}}catch(e){}
+ try{let R=null;try{const g=await ref.get();if(g&&g.exists)R=await getZ(UPATH,g.data())}catch(e){}
   let out=ser();if(R){out=merge3(out,BASE,R);adopt(out)}
-  await ref.set(typeof CompressionStream==='function'?{z:await zipS(out),v:3}:{state:out,v:2});setBase(out);setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
+  const zz=typeof CompressionStream==='function'?await zipS(out):null;if(zz)await putZ(UPATH,zz);else await ref.set({state:out,v:2});setBase(out);setSave('Saved to your Claude account');
+  if(zz)backup(zz,out)}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
  writing=false;if(again){again=false;flush()}else dirty=false}
 (async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
  const id=await u.id();if(!id){setSave('Saved on this device only');settle();return}
- db=d;ref=db.doc('data/users/'+id+'/galaxy');
+ db=d;UPATH='data/users/'+id+'/galaxy';ref=db.doc(UPATH);
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
  ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(writing)return;
-  if(s.exists){const dd=s.data();(dd.z?unzS(dd.z):Promise.resolve(dd.state)).then(st=>{if(writing||!st)return;const m=merge3(ser(),BASE,st);adopt(m);if(!s.metadata.fromCache)setBase(st);if(!sameSt(m,st)){if(!s.metadata.fromCache){dirty=true;setSave('Merging this device\'s progress into your account…');clearTimeout(tmr);tmr=setTimeout(flush,600);settle()}return}if(!dirty&&!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
+  if(s.exists){const dd=s.data();getZ(UPATH,dd).then(st=>{if(writing||!st)return;const m=merge3(ser(),BASE,st);adopt(m);if(!s.metadata.fromCache)setBase(st);if(!sameSt(m,st)){if(!s.metadata.fromCache){dirty=true;setSave('Merging this device\'s progress into your account…');clearTimeout(tmr);tmr=setTimeout(flush,600);settle()}return}if(!dirty&&!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
@@ -616,7 +628,7 @@ function qbCard(){const el=$('#qbrun');if(!qb){const o=qbSaved();el.innerHTML=o?
  const sh=$('#qbshow');if(sh)sh.onclick=()=>{qb.shown=true;qbCard();const y=$('#qbyes');if(y)y.scrollIntoView({behavior:'smooth',block:'nearest'})};
  const y=$('#qbyes'),no=$('#qbno');if(y){y.onclick=()=>{qbAnswer(true);qbNext()};no.onclick=()=>{qbAnswer(false);qbNext()}}}
 function qbAnswer(ok,pick){const it=qb.items[qb.i],h={i:qb.i,xp:S.xp,best:S.best,bonusDay:S.bonusDay,run,miss:null,log:null,seen:(S.qSeen||[]).includes(it.id)};
- if(!qb.g0)qb.g0=gSnap();reward(ok,isRec(it)&&recQuiz());recAnswer(it,ok,h);qb.res.push({it,ok,pick});
+ if(!qb.g0)qb.g0=gSnap();reward(ok,isRec(it)&&recQuiz());recAnswer(it,ok,h);qb.res.push({it,ok,pick});if(it.paper){(S.al=S.al||[]).push([it.id,ok?1:0,pick||'',Date.now()])}
  const td=today(),key=it.topic+'|'+td;let L=S.logs.find(l=>l.id===qb.logs[key]);
  if(!L){L={id:uid(),ts:Date.now(),topicId:topicId(it.topic),date:td,done:0,correct:0,conf:3,note:'Quiz bank'};S.logs.push(L);qb.logs[key]=L.id}
  L.done++;if(ok)L.correct++;h.log=L.id;h.key=key;
@@ -739,7 +751,7 @@ function mkSt(m){S.mk=S.mk&&typeof S.mk==='object'?S.mk:{};return S.mk[m.name]=S
 function mkLog(m,res){const st=mkSt(m);if(st.logged)return;const by={};res.forEach(({it,ok})=>{const id=topicId(it.topic);by[id]=by[id]||{d:0,c:0};by[id].d++;if(ok)by[id].c++});const dt=st.imported?new Date(st.imported).toISOString().slice(0,10):today();Object.entries(by).forEach(([id,v])=>S.logs.push({id:uid(),ts:st.imported||Date.now(),topicId:id,date:dt,done:v.d,correct:v.c,conf:3,note:'Mock: '+m.name}));st.logged=1}
 function mkImport(){if(!settled||!BANK.length)return;let ch=false;mkList().forEach(m=>{const st=mkSt(m);if(st.imported&&!st.logged&&m.items.every(x=>x.ck)){const by=Object.fromEntries(BANK.map(q=>[q.id,q])),A=Object.assign({},m.yours||{},st.ans),res=[];m.items.forEach(x=>{const q=by[x.id];if(q&&A[x.n])res.push({it:q,ok:A[x.n]===x.ck})});if(res.length){mkLog(m,res);ch=true}}});mkList().forEach(m=>{const st=mkSt(m);if(st.imported||!m.items.every(x=>x.ck))return;const A=Object.assign({},m.yours||{},st.ans);if(Object.keys(A).length<m.items.length)return;
  const by=Object.fromEntries(BANK.map(q=>[q.id,q])),res=[];S.rans=S.rans||{};const seen=new Set(S.qSeen||[]);
- m.items.forEach(x=>{const q=by[x.id];if(!q)return;const ok=A[x.n]===x.ck;res.push({it:q,ok});S.rans[q.id]=ok?1:0;seen.add(q.id);
+ m.items.forEach(x=>{const q=by[x.id];if(!q)return;const ok=A[x.n]===x.ck;res.push({it:q,ok});S.rans[q.id]=ok?1:0;(S.al=S.al||[]).push([q.id,ok?1:0,A[x.n]||'',Date.now()]);seen.add(q.id);
   if(!ok&&!S.misses.some(z=>z.q===q.q))S.misses.push({id:uid(),topicId:topicId(q.topic),q:q.q,a:q.a+' Your answer: '+A[x.n]+'.',box:0,due:today(),created:Date.now(),resolved:false,source:'Quiz · '+m.name})});
  if(!res.length)return;mkLog(m,res);const rp=akpReport(res);rp.of=m.items.length;rp.wrong=res.filter(x=>!x.ok).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);S.qSeen=[...seen];st.imported=Date.now();st.score=rp.ok;ch=true});if(ch)save()}
 function mkCards(){mkImport();const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),d=Object.keys(st.ans).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span>${repLine(m.name,d)}<span>${m.live?'Right or wrong shown after each answer · streaks on':st.imported?'Marked: '+st.score+' of '+n+' (provisional key)':'No answers shown'}</span></button>`}).join('')}
