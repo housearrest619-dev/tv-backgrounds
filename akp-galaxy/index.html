@@ -255,19 +255,42 @@ let SEED=null,settled=false,BANK=[],qb=null;window.__qs=()=>{try{return{qb,rv}}c
 let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=null;
 
 // ---- storage ----
+
+// ---- merge sync: 3-way merge of this device, account copy and last agreed copy ----
+const CJ=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
+const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const IDK=new Set(['topics','logs','hooks','misses','flags','doubts']),CNT=new Set(['xp','qz','best','dimBest']);
+const m3v=(l,b,r,h)=>h?(CJ(l)!==CJ(b)?l:r):(r!==undefined?r:l);
+function m3o(L,B,R,h){const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){const l=L[k],r=R[k],b=B[k];const v=(isO(l)&&isO(r))?m3o(l,isO(b)?b:{},r,h):m3v(l,b,r,h);if(v!==undefined)o[k]=v}return o}
+function m3a(k,L,B,R,h){const f=IDK.has(k)?(x=>x&&x.id):(x=>typeof x==='string'?x:CJ(x));const bm=new Map(B.map(x=>[f(x),x])),lm=new Map(L.map(x=>[f(x),x])),out=[],dn=new Set();
+ for(const r of R){const id=f(r);if(dn.has(id))continue;dn.add(id);if(lm.has(id)){const l=lm.get(id);out.push(h&&CJ(l)!==CJ(bm.get(id))?l:r)}else if(!(h&&bm.has(id)))out.push(r)}
+ for(const l of L){const id=f(l);if(dn.has(id))continue;dn.add(id);if(!(h&&bm.has(id)))out.push(l)}return out}
+function merge3(L,B,R){const h=isO(B);B=h?B:{};const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){if(k==='sv')continue;const l=L[k],r=R[k],b=B[k];let v;
+ if(Array.isArray(l)||Array.isArray(r))v=m3a(k,Array.isArray(l)?l:[],Array.isArray(b)?b:[],Array.isArray(r)?r:[],h);
+ else if(isO(l)||isO(r))v=m3o(isO(l)?l:{},isO(b)?b:{},isO(r)?r:{},h);
+ else if(CNT.has(k)&&(!h||(CJ(l)!==CJ(b)&&CJ(r)!==CJ(b))))v=Math.max(+l||0,+r||0);
+ else v=m3v(l,b,r,h);if(v!==undefined)o[k]=v}
+ const sv=Math.max(+L.sv||0,+R.sv||0);if(sv)o.sv=sv;return o}
+const sameSt=(a,b)=>{const x=Object.assign({},a),y=Object.assign({},b);delete x.sv;delete y.sv;return CJ(x)===CJ(y)};
+let BASE=null;try{BASE=JSON.parse(localStorage.getItem(KEY+'-base'))}catch(e){}
+const setBase=x=>{BASE=x;try{localStorage.setItem(KEY+'-base',JSON.stringify(x))}catch(e){}};
+function adopt(m){const cur=ser();if(sameSt(cur,m))return false;S=hydrate(clean(JSON.parse(JSON.stringify(m))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}return true}
+window.__m3=merge3;
 let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
 const setSave=t=>{if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
 let lsFail=false;function save(){dirty=true;S.sv=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
 async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{await ref.set(typeof CompressionStream==='function'?{z:await zipS(ser()),v:3}:{state:ser(),v:2});setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
+ try{let R=null;try{const g=await ref.get();if(g&&g.exists){const dd=g.data();R=dd.z?await unzS(dd.z):dd.state}}catch(e){}
+  let out=ser();if(R){out=merge3(out,BASE,R);adopt(out)}
+  await ref.set(typeof CompressionStream==='function'?{z:await zipS(out),v:3}:{state:out,v:2});setBase(out);setSave('Saved to your Claude account')}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
  writing=false;if(again){again=false;flush()}else dirty=false}
 (async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
  const id=await u.id();if(!id){setSave('Saved on this device only');settle();return}
  db=d;ref=db.doc('data/users/'+id+'/galaxy');
  const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
- ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(dirty||writing)return;
-  if(s.exists){const dd=s.data();(dd.z?unzS(dd.z):Promise.resolve(dd.state)).then(st=>{if(dirty||writing)return;if(stamp(S)>stamp(st)+1000){dirty=true;setSave('Uploading your newer progress from this device…');flush();if(!s.metadata.fromCache)settle();return}S=hydrate(clean(JSON.parse(JSON.stringify(st))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();if(!qb&&BANK.length){qbCard();qbAuto()}if(!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
+ ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(writing)return;
+  if(s.exists){const dd=s.data();(dd.z?unzS(dd.z):Promise.resolve(dd.state)).then(st=>{if(writing||!st)return;const m=merge3(ser(),BASE,st);adopt(m);if(!s.metadata.fromCache)setBase(st);if(!sameSt(m,st)){if(!s.metadata.fromCache){dirty=true;setSave('Merging this device\'s progress into your account…');clearTimeout(tmr);tmr=setTimeout(flush,600);settle()}return}if(!dirty&&!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
   else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
   ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
 }catch(e){setSave('Saved on this device only');settle()}})();
@@ -568,7 +591,7 @@ function repHTML(r){const tot=pc(r.ok,r.n),g=rag(tot),bar=(p,c)=>`<div style="ba
 function doubtHTML(){const D=(S.doubts||[]).slice().reverse();if(!D.length)return'';const by=Object.fromEntries(BANK.map(x=>[x.id,x]));
  return`<h2 style="margin-top:18px">Questions you doubt (${D.length})</h2><p class="note">Questions where you think the question or its answer may be wrong. Ask Claude to check them against current UK guidance and fix the bank.</p><ul class="list">${D.map(d=>{const it=by[d.id];if(!it)return'';const p=parseMCQ(it);return`<li><div style="width:100%"><div class="meta">${esc(it.topic)}${it.source?' · '+esc(it.source):''}</div><div>${esc((p?p.stem:it.q).slice(0,220))}${(p?p.stem:it.q).length>220?' …':''}</div><div class="meta">Answer in the bank: ${esc(String(it.a).slice(0,200))}</div>${d.note?`<div class="meta"><b>Your note:</b> ${esc(d.note)}</div>`:''}<button class="sm ghost" data-undoubt="${esc(d.id)}" style="margin-top:6px">Remove from list</button></div></li>`}).join('')}</ul>`}
 function renderReports(){const el=$('#yrreps');if(!el)return;const R=(S.reports||[]).slice().reverse();el.innerHTML=R.length?`<h2>Your paper reports</h2><p class="note">A report is saved each time you finish a full recall paper or a yearly set.</p>${(S.flags||[]).length?`<button class="sm" data-qbunsure="1">Re-test all unsure \/ guessed questions (${S.flags.length})</button>`:''}${R.map(r=>`<details style="margin:8px 0"><summary style="cursor:pointer;padding:6px 0">${esc(r.papers.join(', '))} · ${esc(r.d)} · ${r.ok} of ${r.n} (${pc(r.ok,r.n)}%)</summary>${repHTML(r)}</details>`).join('')}`:`<h2>Your paper reports</h2><p class="note">Finish a full recall paper (Quiz bank, Past paper) or a yearly set and your AKP curriculum report will appear here.</p>`;el.innerHTML+=doubtHTML()}
-function qbEnd(el){const ok=qb.res.filter(x=>x.ok).length,W=qb.res.filter(x=>!x.ok);const rp=isFullPaper()?akpReport(qb.res):null;if(rp&&qb.of)rp.of=qb.of;if(rp){S.reports=(S.reports||[]).concat([rp]).slice(-60);save()}
+function qbEnd(el){const ok=qb.res.filter(x=>x.ok).length,W=qb.res.filter(x=>!x.ok);const rp=isFullPaper()?akpReport(qb.res):null;if(rp&&qb.of)rp.of=qb.of;if(rp){rp.wrong=qb.res.filter(x=>!x.ok).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);save()}
  el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Every answer was saved as you went. Wrong answers are in your quiz misses for review.</p>${galUpd(qb.g0,qb.res.map(r=>topicId(r.it.topic)))}${rp?repHTML(rp):''}${W.length?`<div style="text-align:left"><h3 style="margin:12px 0 6px">Review these</h3><ul class="list">${W.map(({it})=>{const p=parseMCQ(it);return`<li><div><div class="meta">${esc(it.topic)}</div><div>${esc((p?p.stem:it.q).slice(0,160))}${(p?p.stem:it.q).length>160?' …':''}</div><div class="meta">Answer: ${esc(String(it.a).slice(0,200))}</div></div></li>`}).join('')}</ul></div>`:''}<div class="row" style="justify-content:center">${(S.flags||[]).length?'<button data-qbunsure="1">Re-test unsure questions</button>':''}<button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;
  $('#qbagain').onclick=qbStart;qbClear()}
 function qbReview(el){const k=qb.rv,r=qb.res[k],it=r.it,p=parseMCQ(it),K=p?p.keys:[],pk=r.pick||'',lim=qb.res.length-(qb.ans?1:0);
@@ -718,7 +741,7 @@ function mkImport(){if(!settled||!BANK.length)return;let ch=false;mkList().forEa
  const by=Object.fromEntries(BANK.map(q=>[q.id,q])),res=[];S.rans=S.rans||{};const seen=new Set(S.qSeen||[]);
  m.items.forEach(x=>{const q=by[x.id];if(!q)return;const ok=A[x.n]===x.ck;res.push({it:q,ok});S.rans[q.id]=ok?1:0;seen.add(q.id);
   if(!ok&&!S.misses.some(z=>z.q===q.q))S.misses.push({id:uid(),topicId:topicId(q.topic),q:q.q,a:q.a+' Your answer: '+A[x.n]+'.',box:0,due:today(),created:Date.now(),resolved:false,source:'Quiz · '+m.name})});
- if(!res.length)return;mkLog(m,res);const rp=akpReport(res);rp.of=m.items.length;S.reports=(S.reports||[]).concat([rp]).slice(-60);S.qSeen=[...seen];st.imported=Date.now();st.score=rp.ok;ch=true});if(ch)save()}
+ if(!res.length)return;mkLog(m,res);const rp=akpReport(res);rp.of=m.items.length;rp.wrong=res.filter(x=>!x.ok).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);S.qSeen=[...seen];st.imported=Date.now();st.score=rp.ok;ch=true});if(ch)save()}
 function mkCards(){mkImport();const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),d=Object.keys(st.ans).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span>${repLine(m.name,d)}<span>${m.live?'Right or wrong shown after each answer · streaks on':st.imported?'Marked: '+st.score+' of '+n+' (provisional key)':'No answers shown'}</span></button>`}).join('')}
 let mkI=-1,mkEnd=false;
 function mkBox(){let b=$('#mkrun');if(!b){const y=$('#yrlist');b=document.createElement('div');b.id='mkrun';(y.closest('.card')||y).insertAdjacentElement('afterend',b)}return b}
