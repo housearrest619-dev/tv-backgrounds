@@ -226,8 +226,8 @@ const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const pct=(c,d)=>d?Math.round(c/d*100):null;
-const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],flags:[],exam:'',xp:0,best:0,bonusDay:'',reports:[],doubts:[],rans:{},dim:0,qz:0,dimBest:0,mk:{},al:[],tw:{}});
-const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk==='object'&&!Array.isArray(o.mk))b.mk=o.mk;if(o.tw&&typeof o.tw==='object'&&!Array.isArray(o.tw))for(const k in o.tw){const v=o.tw[k];if(Array.isArray(v)&&(v[0]===0||v[0]===1))b.tw[k]=v}for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay;if(o.rans&&typeof o.rans==='object'&&!Array.isArray(o.rans))for(const k in o.rans){if(o.rans[k]===0||o.rans[k]===1)b.rans[k]=o.rans[k]}for(const k of ['dim','qz','dimBest'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e5)b[k]=o[k];if(+o.sv>0)b.sv=+o.sv}
+const blank=()=>({topics:[],logs:[],hooks:[],misses:[],seedSeen:[],qSeen:[],rd:[],cq:[],flags:[],exam:'',xp:0,best:0,bonusDay:'',reports:[],doubts:[],rans:{},dim:0,qz:0,dimBest:0,mk:{},al:[],tw:{},cqDone:[]});
+const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk==='object'&&!Array.isArray(o.mk))b.mk=o.mk;if(o.tw&&typeof o.tw==='object'&&!Array.isArray(o.tw))for(const k in o.tw){const v=o.tw[k];if(Array.isArray(v)&&(v[0]===0||v[0]===1))b.tw[k]=v}for(const k in b)if(Array.isArray(b[k])&&Array.isArray(o[k]))b[k]=o[k];if(+o.xp>0)b.xp=+o.xp;if(+o.best>0)b.best=+o.best;if(typeof o.bonusDay==='string')b.bonusDay=o.bonusDay;if(o.rans&&typeof o.rans==='object'&&!Array.isArray(o.rans))for(const k in o.rans){if(o.rans[k]===0||o.rans[k]===1)b.rans[k]=o.rans[k]}for(const k of ['dim','qz','dimBest'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e5)b[k]=o[k];if(+o.sv>0)b.sv=+o.sv;for(const k in o)if(!(k in b)&&k!=='sv')b[k]=o[k]}
  const str=v=>typeof v==='string'&&v.length>0,day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
  b.topics=b.topics.filter(t=>t&&str(t.id)&&str(t.name));const tids=new Set(b.topics.map(t=>t.id));
  b.logs=b.logs.filter(l=>l&&str(l.id)&&tids.has(l.topicId)&&day(l.date)&&+l.done>0&&+l.done<=1000&&+l.correct>=0&&+l.correct<=+l.done);
@@ -256,60 +256,92 @@ let SEED=null,settled=false,BANK=[],qb=null;window.__qs=()=>{try{return{qb,rv}}c
 let sel=null,tab='galaxy',editLog=null,editMiss=null,editHook=null,conf=3,rv=null;
 
 // ---- storage ----
+// Account copy: main doc {z (first chunk), v:3, cv:2, id, more, anc:[ancestor ids]}; extra chunks at <path>-c<k>-<id>.
+// A save only ever commits by writing the main doc last, so a half-finished save never breaks the readable copy.
 
-// ---- safety: backups, size warning, loud save failures ----
-let UPATH='',bkPaper=false;
+// ---- safety: backups and loud save failures ----
+let UPATH='';
+const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const CH=180000;
+const ckPath=(path,dd,k)=>dd.cv===2?path+'-c'+k+'-'+dd.id:path+'-c'+k;
+async function putZ(path,zz,extra,id){id=id||newId();const n=Math.ceil(zz.length/CH)||1;let old=null;try{const g=await db.doc(path).get();old=g&&g.exists?g.data():null}catch(e){}
+ for(let k=1;k<n;k++)await db.doc(path+'-c'+k+'-'+id).set({z:zz.slice(k*CH,(k+1)*CH),id});
+ await db.doc(path).set(Object.assign({z:zz.slice(0,CH),v:3,cv:2,id},n>1?{more:n-1}:{},extra||{}));
+ if(old&&old.more&&old.id!==id)for(let k=1;k<=old.more;k++){try{await db.doc(ckPath(path,old,k)).delete()}catch(e){}}
+ return id}
+async function getZ(path,dd,t){if(!dd)return null;if(!dd.z)return dd.state;let z=dd.z;
+ for(let k=1;k<=(dd.more||0);k++){const g=await db.doc(ckPath(path,dd,k)).get();const x=g&&g.exists&&g.data();
+  if(!x||x.id!==dd.id){if((t||0)>=6)throw new Error('part');await new Promise(r=>setTimeout(r,1000));const m=await db.doc(path).get();return getZ(path,m&&m.exists?m.data():null,(t||0)+1)}z+=x.z}
+ return unzS(z)}
+async function readRemote(){const g=await ref.get();if(!g||!g.exists)return null;const dd=g.data();const st=await getZ(UPATH,dd);return st?{id:dd.id||null,anc:Array.isArray(dd.anc)?dd.anc:[],st}:null}
 async function backup(zz,out){try{const d=today(),n=(out.reports||[]).length;
  if(localStorage.getItem('akp-bk-day')!==d){await putZ(UPATH+'-bk'+new Date().getDay(),zz,{d});localStorage.setItem('akp-bk-day',d)}
  const lr=out.reports&&out.reports[n-1],sig=lr?JSON.stringify([lr.d,lr.papers,lr.n,lr.ok]):'';if(sig&&localStorage.getItem('akp-bk-rep')!==sig){const c=(+localStorage.getItem('akp-bk-c')||0)+1;await putZ(UPATH+'-bkp'+(c%3),zz,{d,after:(lr.papers||[]).join(', ')});localStorage.setItem('akp-bk-rep',sig);localStorage.setItem('akp-bk-c',String(c))}}catch(e){}}
-const CH=180000;
-async function putZ(path,zz,extra){const n=Math.ceil(zz.length/CH)||1,id=Date.now()+'-'+Math.random().toString(36).slice(2,7);
- for(let k=1;k<n;k++)await db.doc(path+'-c'+k).set({z:zz.slice(k*CH,(k+1)*CH),id});
- await db.doc(path).set(Object.assign({z:zz.slice(0,CH),v:3,id},n>1?{more:n-1}:{},extra||{}))}
-async function getZ(path,dd,t){if(!dd)return null;if(!dd.z)return dd.state;let z=dd.z;for(let k=1;k<=(dd.more||0);k++){const g=await db.doc(path+'-c'+k).get();const x=g&&g.exists&&g.data();if(!x||x.id!==dd.id){if((t||0)>=6)throw new Error('part');await new Promise(r=>setTimeout(r,1000));const m=await db.doc(path).get();return getZ(path,m&&m.exists?m.data():null,(t||0)+1)}z+=x.z}return unzS(z)}
-// ---- merge sync: 3-way merge of this device, account copy and last agreed copy ----
+
+// ---- merge sync: 3-way merge of this device (L), the account copy (R) and the last copy both agreed on (B) ----
+// c.h: B is known. c.keep: R was not built on B (a concurrent write), so "missing from R" is not treated as deleted.
+// c.lw: no B yet and this device saved more recently than the account copy, so this device wins conflicts.
 const CJ=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const IDK=new Set(['topics','logs','hooks','misses','flags','doubts']),CNT=new Set(['xp','qz','best','dimBest']);
-const m3v=(l,b,r,h)=>h?(CJ(l)!==CJ(b)?l:r):(r!==undefined?r:l);
-function m3o(L,B,R,h){const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){const l=L[k],r=R[k],b=B[k];const v=(isO(l)&&isO(r))?m3o(l,isO(b)?b:{},r,h):m3v(l,b,r,h);if(v!==undefined)o[k]=v}return o}
-function m3a(k,L,B,R,h){const f=IDK.has(k)?(x=>x&&x.id):(x=>typeof x==='string'?x:CJ(x));const bm=new Map(B.map(x=>[f(x),x])),lm=new Map(L.map(x=>[f(x),x])),out=[],dn=new Set();
- for(const r of R){const id=f(r);if(dn.has(id))continue;dn.add(id);if(lm.has(id)){const l=lm.get(id);out.push(h&&CJ(l)!==CJ(bm.get(id))?l:r)}else if(!(h&&bm.has(id)))out.push(r)}
- for(const l of L){const id=f(l);if(dn.has(id))continue;dn.add(id);if(!(h&&bm.has(id)))out.push(l)}return out}
-function merge3(L,B,R){const h=isO(B);B=h?B:{};const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){if(k==='sv')continue;const l=L[k],r=R[k],b=B[k];let v;
- if(Array.isArray(l)||Array.isArray(r))v=m3a(k,Array.isArray(l)?l:[],Array.isArray(b)?b:[],Array.isArray(r)?r:[],h);
- else if(isO(l)||isO(r))v=m3o(isO(l)?l:{},isO(b)?b:{},isO(r)?r:{},h);
- else if(CNT.has(k)&&(!h||(CJ(l)!==CJ(b)&&CJ(r)!==CJ(b))))v=Math.max(+l||0,+r||0);
- else v=m3v(l,b,r,h);if(v!==undefined)o[k]=v}
+const blankish=v=>v===undefined||v===null||v===''||v===0;
+function m3v(l,b,r,c){if(c.h){if(CJ(l)!==CJ(b))return l;if(r===undefined&&c.keep)return l;return r}
+ if(c.lw&&!blankish(l))return l;return r!==undefined&&!(blankish(r)&&!blankish(l))?r:l}
+function m3o(L,B,R,c){const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){const l=L[k],r=R[k],b=B[k];const v=(isO(l)&&isO(r))?m3o(l,isO(b)?b:{},r,c):m3v(l,b,r,c);if(v!==undefined)o[k]=v}return o}
+function m3a(k,L,B,R,c){const f=IDK.has(k)?(x=>x&&x.id):(x=>typeof x==='string'?x:CJ(x));const bm=new Map(B.map(x=>[f(x),x])),lm=new Map(L.map(x=>[f(x),x])),out=[],dn=new Set();
+ for(const r of R){const id=f(r);if(dn.has(id))continue;dn.add(id);
+  if(lm.has(id)){const l=lm.get(id);out.push(c.h?(CJ(l)!==CJ(bm.get(id))?l:r):(c.lw?l:r))}
+  else if(!(c.h&&bm.has(id)))out.push(r)}
+ for(const l of L){const id=f(l);if(dn.has(id))continue;dn.add(id);if(!(c.h&&bm.has(id))||c.keep)out.push(l)}return out}
+function merge3(L,B,R,keep){const h=isO(B);B=h?B:{};const bl=blank();
+ const c={h,keep:!!(h&&keep),lw:!h&&(L.seedSeen||[]).length>0&&(+L.sv||0)>(+R.sv||0)};const o={};
+ for(const k of new Set([...Object.keys(R),...Object.keys(L)])){if(k==='sv')continue;const l=L[k],r=R[k],b=B[k];let v;
+  if(l===undefined&&!(k in bl)){if(r!==undefined)o[k]=r;continue}   // a field this version doesn't know: never delete it
+  if(Array.isArray(l)||Array.isArray(r))v=m3a(k,Array.isArray(l)?l:[],Array.isArray(b)?b:[],Array.isArray(r)?r:[],c);
+  else if(isO(l)||isO(r))v=m3o(isO(l)?l:{},isO(b)?b:{},isO(r)?r:{},c);
+  else if(CNT.has(k)&&(!h||(CJ(l)!==CJ(b)&&CJ(r)!==CJ(b))))v=Math.max(+l||0,+r||0);
+  else v=m3v(l,b,r,c);if(v!==undefined)o[k]=v}
  const sv=Math.max(+L.sv||0,+R.sv||0);if(sv)o.sv=sv;return o}
 const sameSt=(a,b)=>{const x=Object.assign({},a),y=Object.assign({},b);delete x.sv;delete y.sv;return CJ(x)===CJ(y)};
-let BASE=null;try{BASE=JSON.parse(localStorage.getItem(KEY+'-base'))}catch(e){}
-const setBase=x=>{BASE=x;try{localStorage.setItem(KEY+'-base',JSON.stringify(x))}catch(e){}};
+let BASE=null,BASEID=null;try{const o=JSON.parse(localStorage.getItem(KEY+'-base'));if(isO(o)&&o.__b===1){BASE=o.st;BASEID=o.id||null}else if(isO(o))BASE=o}catch(e){}
+function setBase(x,id){BASE=x;BASEID=id||null;try{localStorage.setItem(KEY+'-base',JSON.stringify({__b:1,id:BASEID,st:x}))}catch(e){try{localStorage.removeItem(KEY+'-base')}catch(e2){}}}
+const derived=rem=>!BASE||!BASEID||rem.id===BASEID||(rem.anc||[]).includes(BASEID);
 function adopt(m){const cur=ser();if(sameSt(cur,m))return false;S=hydrate(clean(JSON.parse(JSON.stringify(m))));try{localStorage.setItem(KEY,JSON.stringify(ser()))}catch(e){}render();twPost();if(!qb&&BANK.length){qbCard();qbAuto()}return true}
 window.__m3=merge3;
 function twPost(){const f=$('#twf');if(f&&f.contentWindow&&f.src)f.contentWindow.postMessage({type:'tw-state',tw:S.tw||{}},'*')}
 addEventListener('message',e=>{const f=$('#twf');if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
  if(d.type==='tw-get')twPost();
  else if(d.type==='tw-ans'&&typeof d.id==='string'&&/^(tw|q):[\w-]+$/.test(d.id)){S.tw=S.tw||{};if(d.clear)delete S.tw[d.id];else S.tw[d.id]=[d.ok?1:0,String(d.pick||'').slice(0,1),Date.now()];save()}});
-let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device';
+let db=null,ref=null,dirty=false,writing=false,again=false,tmr=null,mode='device',synced=false,rtry=null;
 const setSave=t=>{{const el=$('#savebar');if(el){const bad=/^Not saved|Couldn|full|saved on this device/i.test(t)&&!/^Saved on this device only/.test(t);el.textContent=bad?'⚠ NOT SAVED TO YOUR ACCOUNT: '+t+' Don\'t close this page; it keeps retrying. Tell Claude if this stays red.':'';el.classList.toggle('on',bad)}}if(lsFail&&!ref&&!/^Not saved/.test(t))t='Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).';$('#save').textContent=t;$('#where').textContent=t;$('#save').classList.toggle('down',/^Not saved/.test(t));const fn=$('#savenote');if(fn&&/device only|^Not saved/.test(t))fn.textContent='Your data is kept in this browser on this device only. Use History & backup to copy a backup.'};
 let lsFail=false;function save(){dirty=true;S.sv=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ser()));lsFail=false}catch(e){lsFail=true;if(!ref)setSave('Not saved: this browser is blocking storage or it is full. Copy a backup now (History & backup).')}clearTimeout(tmr);tmr=setTimeout(flush,600);render()}
-async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;setSave('Saving…');
- try{let R=null;try{const g=await ref.get();if(g&&g.exists)R=await getZ(UPATH,g.data())}catch(e){}
-  let out=ser();if(R){out=merge3(out,BASE,R);adopt(out)}
-  const zz=typeof CompressionStream==='function'?await zipS(out):null;if(zz)await putZ(UPATH,zz);else await ref.set({state:out,v:2});setBase(out);setSave('Saved to your Claude account');
-  if(zz)backup(zz,out)}catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');setTimeout(()=>{if(!writing){dirty=true;flush()}},20000)}
- writing=false;if(again){again=false;flush()}else dirty=false}
-(async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');settle();return}
- const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');settle();return}
- const id=await u.id();if(!id){setSave('Saved on this device only');settle();return}
+// Seed content is only added once this device has read the account copy (or has no account), so a failed read can't create duplicates.
+function ready(){synced=true;settle()}
+// flush = sync: read the account copy, merge, and write only if something changed. A failed read never writes.
+async function flush(){if(!ref){dirty=false;return}if(writing){again=true;return}writing=true;clearTimeout(rtry);let ok=false;
+ try{for(let t=0;;t++){
+   const rem=await readRemote();let out=ser();
+   if(rem){out=merge3(out,BASE,rem.st,!derived(rem));adopt(out)}
+   if(!synced)ready();
+   if(rem&&sameSt(out,rem.st)){setBase(rem.st,rem.id);break}
+   setSave('Saving…');const zz=await zipS(out);
+   const chk=await ref.get();const cid=chk&&chk.exists?(chk.data().id||null):null;
+   if(cid!==(rem?rem.id:null)){if(t<5)continue;throw new Error('busy')}   // another device saved meanwhile: merge again
+   const id=newId(),anc=rem?[...rem.anc,rem.id].filter(Boolean).slice(-30):[];
+   await putZ(UPATH,zz,{anc},id);setBase(out,id);backup(zz,out);break}
+  ok=true;setSave('Saved to your Claude account')}
+ catch(e){setSave(e&&e.code==='quota_exceeded'?'Account storage is full; saved on this device only':'Couldn\'t reach your account; saved on this device');rtry=setTimeout(()=>{dirty=true;flush()},20000)}
+ writing=false;if(again){again=false;flush()}else if(ok)dirty=false}
+(async()=>{try{if(typeof claude==='undefined'){setSave('Saved on this device only');ready();return}
+ if(typeof CompressionStream!=='function'||typeof DecompressionStream!=='function'){setSave('Saved on this device only');ready();return}
+ const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){setSave('Saved on this device only');ready();return}
+ const id=await u.id();if(!id){setSave('Saved on this device only');ready();return}
  db=d;UPATH='data/users/'+id+'/galaxy';ref=db.doc(UPATH);
- const to=setTimeout(()=>setSave('Can\'t reach your account yet; saving on this device'),10000);
- ref.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(writing)return;
-  if(s.exists){const dd=s.data();getZ(UPATH,dd).then(st=>{if(writing||!st)return;const m=merge3(ser(),BASE,st);adopt(m);if(!s.metadata.fromCache)setBase(st);if(!sameSt(m,st)){if(!s.metadata.fromCache){dirty=true;setSave('Merging this device\'s progress into your account…');clearTimeout(tmr);tmr=setTimeout(flush,600);settle()}return}if(!dirty&&!s.metadata.fromCache){setSave('Saved to your Claude account');settle()}}).catch(()=>{setSave('Couldn\'t read your account copy; saved on this device');settle()})}
-  else if(!s.metadata.fromCache){if(S.topics.length||S.logs.length){dirty=true;flush()}else setSave('Saved to your Claude account');settle()}},
-  ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');settle()});
-}catch(e){setSave('Saved on this device only');settle()}})();
+ const to=setTimeout(()=>{if(!synced)setSave('Can\'t reach your account yet; saving on this device')},10000);
+ ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;clearTimeout(to);
+  if(s.exists||S.topics.length||S.logs.length){clearTimeout(tmr);tmr=setTimeout(flush,writing?0:50)}else{setSave('Saved to your Claude account');ready()}},
+  ()=>{clearTimeout(to);setSave('Couldn\'t reach your account; saving on this device');if((S.seedSeen||[]).length)settle();rtry=setTimeout(()=>{dirty=true;flush()},20000)});
+}catch(e){setSave('Saved on this device only');ready()}})();
 
 // ---- stats ----
 const tName=id=>(S.topics.find(t=>t.id===id)||{}).name||'Unknown topic';
@@ -446,10 +478,10 @@ function reviewCard(){if(rv.view!=null&&rv.view<rv.i)return reviewPast();rv.view
  if(!it){$('#rv-'+k).innerHTML=`<div class="fc"><div class="q">Done. ${rv.ok} of ${rv.ids.length} right.</div>${k==='misses'?galUpd(rv.g0,rv.tids||[],rv.fixed?`<p style="margin:8px 0 0">✅ Fixed for good this round: <b>${rv.fixed}</b> (right on 3 separate reviews)</p>`:''):''}<button data-rx="${k}">Finish</button></div>`;return}
  const mc=missMCQ(it);
  if(mc){const {p,a}=mc,an=rv.ans&&rv.ans.i===rv.i?rv.ans:null;
-  $('#rv-'+k).innerHTML=`<div class="fc"><div class="row" style="justify-content:flex-start;margin:0 0 6px"><button class="sm ghost" data-rx="${k}" style="min-height:32px;padding:0 10px">← Back (answers so far are saved)</button></div><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}${mc.fq?' · <span class="note">Claude question (board-checked)</span>':''}</div>${k==='misses'?`<div class="meta" style="margin-top:2px">🔥 ${run} in a row · ${S.dim?'🌌 Dimension '+(S.dim+1):'🏠 Home galaxy'} · next jump in ${5-run%5} right</div>`:''}<div class="q" style="text-align:left">${fmtQ(p.stem)}</div>${ecgFig(it)}<div class="opts" role="group" aria-label="Options">${p.opts.map(([L,tx])=>{let c='opt';if(an){if(p.keys.includes(L))c+=' right';else if(an.pick===L)c+=' wrong'}return`<button class="${c}" data-rmo="${L}" ${an?'disabled':''} aria-label="${L}: ${esc(tx)}"><b>${L}</b><span>${esc(tx)}</span></button>`}).join('')}</div>${an?`<div class="a ${an.ok?'okc':'nok'}" style="text-align:left"><b>${an.ok?'Correct.':'Not quite. Answer:'}</b> ${annot(a)}${mc.fq?whyOpts(mc.fq):ecgSee(it)}</div><div class="row mark" style="justify-content:center">${prevBtn()}<button class="pri" data-rg="${an.ok?1:0}">Next</button></div>`:`<div class="row mark" style="justify-content:center">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo last</button>':''}</div>`}${k==='hooks'?sayRow(k):''}${flagBtn(it.sid||it.id,it.q)}</div>`;if(k==='hooks')autoSay();return}
+  $('#rv-'+k).innerHTML=`<div class="fc"><div class="row" style="justify-content:flex-start;margin:0 0 6px"><button class="sm ghost" data-rx="${k}" style="min-height:32px;padding:0 10px">← Back (answers so far are saved)</button></div><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}${mc.fq?' · <span class="note">Claude question (board-checked)</span>':''}</div>${k==='misses'?`<div class="meta" style="margin-top:2px">🔥 ${run} in a row · ${S.dim?'🌌 Dimension '+(S.dim+1):'🏠 Home galaxy'} · next jump in ${5-run%5} right</div>`:''}<div class="q" style="text-align:left">${fmtQ(p.stem)}</div>${ecgFig(it)}<div class="opts" role="group" aria-label="Options">${p.opts.map(([L,tx])=>{let c='opt';if(an){if(p.keys.includes(L))c+=' right';else if(an.pick===L)c+=' wrong'}return`<button class="${c}" data-rmo="${L}" ${an?'disabled':''} aria-label="${L}: ${esc(tx)}"><b>${L}</b><span>${esc(tx)}</span></button>`}).join('')}</div>${an?`<div class="a ${an.ok?'okc':'nok'}" style="text-align:left"><b>${an.ok?'Correct.':'Not quite. Answer:'}</b> ${annot(a)}${mc.fq?whyOpts(mc.fq):ecgSee(it)}</div><div class="row mark" style="justify-content:center">${prevBtn()}<button class="pri" data-rg="${an.ok?1:0}">Next</button></div>`:`<div class="row mark" style="justify-content:center">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo last</button>':''}</div>`}${k==='hooks'?sayRow(k):''}${flagBtn(it.qid||it.sid||it.id,it.q)}</div>`;if(k==='hooks')autoSay();return}
  const ans=(k==='hooks'?`<div class="hook a">${esc(it.a)}</div>`:`<div class="a">${annot(it.a)}</div>`)+ecgSee(it);
- $('#rv-'+k).innerHTML=`<div class="fc"><div class="row" style="justify-content:flex-start;margin:0 0 6px"><button class="sm ghost" data-rx="${k}" style="min-height:32px;padding:0 10px">← Back (answers so far are saved)</button></div><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}</div><div class="q">${fmtQ(it.q)}</div>${ecgFig(it)}${rv.shown?ans+`<div class="row mark">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo</button>':''}<button class="danger" data-rg="0">Missed it</button><button class="pri" data-rg="1">Got it</button></div>`:`<div class="row mark" style="justify-content:center">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo last</button>':''}<button class="pri" data-rr>Show answer</button></div>`}${k==='hooks'?sayRow(k):''}${k==='misses'?flagBtn(it.sid||it.id,it.q):''}</div>`;if(k==='hooks')autoSay();const fb=$('#rv-'+k+' [data-rr]')||$('#rv-'+k+' [data-rg="1"]');if(fb&&(document.activeElement===document.body||!document.contains(document.activeElement)))fb.focus({preventScroll:true})}
-function grade(ok){reward(ok);const k=rv.kind,it=pool(k).find(x=>x.id===rv.ids[rv.i]);rv.past=rv.past||{};rv.past[rv.i]={ans:rv.ans&&rv.ans.i===rv.i?rv.ans:null,ok};rv.view=null;const td=today();S.rd=Array.isArray(S.rd)?S.rd:[];if(!S.rd.includes(td)){S.rd.push(td);S.rd=S.rd.slice(-400)}rv.prev=it?{i:rv.i,id:it.id,box:it.box,due:it.due,resolved:it.resolved,ok:rv.ok}:null;if(it){if(ok){rv.ok++;if(it.due<=today()){it.box=Math.min((it.box||0)+1,INT.length);it.due=addDays(today(),INT[it.box-1]);if(k==='misses'&&it.box>=3){it.resolved=true;rv.fixed=(rv.fixed||0)+1}}}else{it.box=0;it.due=addDays(today(),1)}}
+ $('#rv-'+k).innerHTML=`<div class="fc"><div class="row" style="justify-content:flex-start;margin:0 0 6px"><button class="sm ghost" data-rx="${k}" style="min-height:32px;padding:0 10px">← Back (answers so far are saved)</button></div><div class="meta">${esc(tName(it.topicId))} · ${rv.i+1} of ${rv.ids.length}</div><div class="q">${fmtQ(it.q)}</div>${ecgFig(it)}${rv.shown?ans+`<div class="row mark">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo</button>':''}<button class="danger" data-rg="0">Missed it</button><button class="pri" data-rg="1">Got it</button></div>`:`<div class="row mark" style="justify-content:center">${prevBtn()}${rv.prev&&rv.prev.i===rv.i-1?'<button data-ru>Undo last</button>':''}<button class="pri" data-rr>Show answer</button></div>`}${k==='hooks'?sayRow(k):''}${k==='misses'?flagBtn(it.qid||it.sid||it.id,it.q):''}</div>`;if(k==='hooks')autoSay();const fb=$('#rv-'+k+' [data-rr]')||$('#rv-'+k+' [data-rg="1"]');if(fb&&(document.activeElement===document.body||!document.contains(document.activeElement)))fb.focus({preventScroll:true})}
+function grade(ok){const snap={xp:S.xp,best:S.best,bonusDay:S.bonusDay,run,dim:S.dim,qz:S.qz,dimBest:S.dimBest};reward(ok);const k=rv.kind,it=pool(k).find(x=>x.id===rv.ids[rv.i]);rv.past=rv.past||{};rv.past[rv.i]={ans:rv.ans&&rv.ans.i===rv.i?rv.ans:null,ok};rv.view=null;const td=today();S.rd=Array.isArray(S.rd)?S.rd:[];if(!S.rd.includes(td)){S.rd.push(td);S.rd=S.rd.slice(-400)}rv.prev=it?{i:rv.i,id:it.id,box:it.box,due:it.due,resolved:it.resolved,ok:rv.ok,snap}:null;if(it){if(ok){rv.ok++;if(it.due<=today()){it.box=Math.min((it.box||0)+1,INT.length);it.due=addDays(today(),INT[it.box-1]);if(k==='misses'&&it.box>=3){it.resolved=true;rv.fixed=(rv.fixed||0)+1}}}else{it.box=0;it.due=addDays(today(),1)}}
  if(it&&k==='misses'&&it.topicId){if(!rv.g0)rv.g0=gSnap();rv.logs=rv.logs||{};rv.tids=rv.tids||[];const key=it.topicId+'|'+td;let L=S.logs.find(l=>l.id===rv.logs[key]);if(!L){L={id:uid(),ts:Date.now(),topicId:it.topicId,date:td,done:0,correct:0,conf:3,note:'Quiz misses'};S.logs.push(L);rv.logs[key]=L.id}L.done++;if(ok)L.correct++;rv.tids.push(it.topicId);if(rv.prev)rv.prev.lg={id:L.id,ok,fx:it.resolved&&!rv.prev.resolved}}
  rv.i++;rv.shown=false;reviewCard();save()}
 
@@ -487,7 +519,7 @@ let armedAt=0;const confirm2=(b,key,fn)=>{if(armed===key){if(Date.now()-armedAt<
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.rvf;if(k){rvF[k]=e.target.value;reviewHome(k)}const kp=e.target.dataset&&e.target.dataset.rvp;if(kp){rvP[kp]=e.target.value;reviewHome(kp)}});
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){localStorage.setItem('akp-voice',e.target.value);sayText('This is the voice you picked.')}});document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if('rx' in D&&'speechSynthesis' in window)speechSynthesis.cancel();if(D.say){sayCur(D.say);return}if('sayauto' in D){const on=localStorage.getItem('akp-auto')==='1';localStorage.setItem('akp-auto',on?'0':'1');if(on)speechSynthesis.cancel();lastSaid='';reviewCard();return}if(D.ecg){ecgOpen(D.ecg);return}
  if(D.t){go(D.t);return}
- if(D.qt){go('quiz');renderQB();$('#qb-topic').value=D.qt;$('#qb-n').value='10';qb=null;qbStart();return}
+ if(D.qt){go('quiz');renderQB();$('#qb-topic').value=D.qt;$('#qb-n').value='10';{const pe=$('#qb-paper');if(pe)pe.value=''}qb=null;qbStart();return}
  if(D.more){if(D.more==='m'){mLim+=25;renderMisses()}else{hLim+=25;renderHooks()}return}
  if(D.flag){S.flags=Array.isArray(S.flags)?S.flags:[];const i=S.flags.findIndex(f=>f.id===D.flag);if(i>=0)S.flags.splice(i,1);else S.flags.push({id:D.flag,q:D.flagq||'',ts:Date.now()});save();const on=i<0;b.setAttribute('aria-pressed',on);b.textContent=on?'⚑ Marked unsure / guessed (tap to undo)':'⚐ Not sure / guessed? Flag it';return}
  if(D.doubt){S.doubts=Array.isArray(S.doubts)?S.doubts:[];const i=S.doubts.findIndex(f=>f.id===D.doubt);if(i>=0){S.doubts.splice(i,1);save();b.setAttribute('aria-pressed','false');b.textContent='⚠ Doubt this question or answer';renderReports();return}
@@ -520,7 +552,7 @@ document.addEventListener('change',e=>{if(e.target.id==='vsel'){localStorage.set
  if(D.rg){grade(D.rg==='1')}
  if(D.rpv!==undefined&&rv){rv.view=Math.max(0,(rv.view!=null?rv.view:rv.i)-1);reviewCard();$('#rv-'+rv.kind).scrollIntoView({block:'start'});return}
  if(D.rnx!==undefined&&rv){rv.view=rv.view+1;if(rv.view>=rv.i)rv.view=null;reviewCard();$('#rv-'+rv.kind).scrollIntoView({block:'start'});return}
- if(D.ru!==undefined&&rv&&rv.prev){rv.view=null;const p=rv.prev,it=pool(rv.kind).find(x=>x.id===p.id);if(p.lg){const L=S.logs.find(l=>l.id===p.lg.id);if(L){L.done=Math.max(0,L.done-1);if(p.lg.ok)L.correct=Math.max(0,L.correct-1)}if(rv.tids)rv.tids.pop();if(p.lg.fx)rv.fixed=Math.max(0,(rv.fixed||1)-1)}if(it){it.box=p.box;it.due=p.due;it.resolved=p.resolved}rv.ok=p.ok;rv.i=p.i;rv.shown=true;rv.prev=null;clearBanners();save();reviewCard()}
+ if(D.ru!==undefined&&rv&&rv.prev){rv.view=null;const p=rv.prev,it=pool(rv.kind).find(x=>x.id===p.id);if(p.lg){const L=S.logs.find(l=>l.id===p.lg.id);if(L){L.done=Math.max(0,L.done-1);if(p.lg.ok)L.correct=Math.max(0,L.correct-1)}if(rv.tids)rv.tids.pop();if(p.lg.fx)rv.fixed=Math.max(0,(rv.fixed||1)-1)}if(it){it.box=p.box;it.due=p.due;it.resolved=p.resolved}if(p.snap){const q=p.snap;S.xp=q.xp;S.best=q.best;S.bonusDay=q.bonusDay;S.dim=q.dim;S.qz=q.qz;S.dimBest=q.dimBest;run=q.run}rv.ans=null;rv.ok=p.ok;rv.i=p.i;rv.shown=true;rv.prev=null;clearBanners();save();reviewCard()}
  if(D.rx){const k=D.rx;rv=null;reviewHome(k)}
 });
 $('#copyb').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#copyb').textContent='Copied'}catch(e){$('#imp').value=JSON.stringify(S);$('#imp').select();$('#copyb').textContent='Copy the text below'}setTimeout(()=>$('#copyb').textContent='Copy backup',2500)};
@@ -569,15 +601,16 @@ function parseMCQ(it){const q=String(it.q||''),m0=[...q.matchAll(optRx(q))],m=[]
  return{stem,opts,key:k[1],keys:ks.length>1?ks:[k[1]]}}
 const fullQ=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const normQ=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,90);
-function qbClear(){try{localStorage.removeItem(QKEY)}catch(e){}if(S.cq&&S.cq.length){S.cq=[];save()}}
-function qbPersist(){if(!qb||qb.i>=qb.items.length){qbClear();return}const o={ids:qb.items.map(x=>x.id),i:qb.i,res:qb.res.map(r=>({id:r.it.id,ok:r.ok,pick:r.pick||''})),logs:qb.logs,day:qb.day,ts:Date.now()};try{localStorage.setItem(QKEY,JSON.stringify(o))}catch(e){}S.cq=[o];save()}
-function qbSaved(){const ok=o=>o&&Array.isArray(o.ids)&&o.i<o.ids.length&&Date.now()-o.ts<7*864e5;let a=null;try{a=JSON.parse(localStorage.getItem(QKEY))}catch(e){}const b=(S.cq||[])[0];if(!ok(a))a=null;if(!ok(b))return a;return a&&a.ts>=b.ts?a:b}
+function qbClear(){let a=null;try{a=JSON.parse(localStorage.getItem(QKEY));localStorage.removeItem(QKEY)}catch(e){}const ids=[qb&&qb.qid,a&&a.qid,...(S.cq||[]).map(o=>o&&o.qid)].filter(Boolean);const D=new Set(S.cqDone||[]);const nw=ids.filter(x=>!D.has(x));if(nw.length)S.cqDone=[...(S.cqDone||[]),...nw].slice(-60);if((S.cq&&S.cq.length)||nw.length){S.cq=[];save()}}
+function qbPersist(){if(!qb||qb.i>=qb.items.length){qbClear();return}qb.qid=qb.qid||uid();const o={qid:qb.qid,ids:qb.items.map(x=>x.id),i:qb.i,kind:qb.kind||'',paper:qb.paper||'',res:qb.res.map(r=>({id:r.it.id,ok:r.ok,pick:r.pick||''})),logs:qb.logs,day:qb.day,ts:Date.now()};try{localStorage.setItem(QKEY,JSON.stringify(o))}catch(e){}S.cq=[o];save()}
+function qbSaved(){const ok=o=>o&&Array.isArray(o.ids)&&o.i<o.ids.length&&Date.now()-o.ts<7*864e5&&!(o.qid&&(S.cqDone||[]).includes(o.qid));let a=null;try{a=JSON.parse(localStorage.getItem(QKEY))}catch(e){}const b=(S.cq||[])[0];if(!ok(a))a=null;if(!ok(b))return a;return a&&a.ts>=b.ts?a:b}
 let autoRes=false;function qbAuto(){if(autoRes||qb||!BANK.length)return;const o=qbSaved();if(!o)return;autoRes=true;if(Date.now()-o.ts<2*3600e3){go('quiz');qbResume()}else qbCard()}
 function qbResume(){const o=qbSaved();if(!o)return;const by=Object.fromEntries(BANK.map(x=>[x.id,x]));const items=o.ids.map(id=>by[id]).filter(Boolean);if(!items.length)return;
- qb={items,i:Math.min(o.i,items.length),shown:false,ans:null,res:o.res.filter(r=>by[r.id]).map(r=>({it:by[r.id],ok:r.ok,pick:r.pick})),logs:o.logs||{},day:o.day||today(),hist:[]};qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
+ const res=o.res.filter(r=>by[r.id]).map(r=>({it:by[r.id],ok:r.ok,pick:r.pick}));let pp=o.paper||'';if(!pp&&!o.kind){const ks=new Set(items.map(paperKey));const k=[...ks][0];if(ks.size===1&&k&&items.length===BANK.filter(q=>paperKey(q)===k).length)pp=k}
+ qb={items,i:Math.min(Math.max(o.i,res.length),items.length),shown:false,ans:null,res,logs:o.logs||{},day:o.day||today(),hist:[]};if(o.kind)qb.kind=o.kind;if(pp)qb.paper=pp;if(o.qid)qb.qid=o.qid;qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 function paperKey(q){return String(q.paper||'').split(' part')[0]}
 function isClaudeQ(q){return /^Claude question|^Board-checked new question/.test(q.source||'')}
-function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const pp=$('#qb-paper')&&$('#qb-paper').value;if(pp){const L=BANK.filter(q=>paperKey(q)===pp).sort((a,b)=>String(a.paper).localeCompare(String(b.paper))||(a.n||0)-(b.n||0));if(L.length){qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'});return}}const BK=$('#realonly').checked?BANK.filter(q=>!isClaudeQ(q)):BANK;let P=BK,groups=null;
+function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const pp=$('#qb-paper')&&$('#qb-paper').value;if(pp){const L=BANK.filter(q=>paperKey(q)===pp).sort((a,b)=>String(a.paper).localeCompare(String(b.paper))||(a.n||0)-(b.n||0));if(L.length){qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[],paper:pp};qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'});return}}const BK=$('#realonly').checked?BANK.filter(q=>!isClaudeQ(q)):BANK;let P=BK,groups=null;
  if(t==='__weak'){const st=S.topics.map(x=>({n:x.name,s:tStats(x.id)})).filter(x=>BK.some(q=>q.topic===x.n));
   // weakest = lowest recent score, and topics with too little practice count as weak too
   const w=st.sort((a,b)=>((a.s.recent??-1)-(b.s.recent??-1))||(a.s.done-b.s.done)).slice(0,4).map(x=>x.n);groups=w.map(n=>BK.filter(q=>q.topic===n));if(!groups.some(g=>g.length))groups=null}
@@ -585,11 +618,11 @@ function qbStart(){const t=$('#qb-topic').value,n=+$('#qb-n').value;const pp=$('
  else if(t)P=BK.filter(q=>q.topic===t);
  const seen=new Set(S.qSeen||[]),order=A=>{const a=shuffle([...A]);return[...a.filter(x=>!seen.has(x.id)),...a.filter(x=>seen.has(x.id))]};
  let pick=[];if(groups){const G=groups.map(order);for(let r=0;pick.length<n&&G.some(g=>g.length);r++)for(const g of G)if(g.length&&pick.length<n)pick.push(g.shift())}else pick=order(P);
- const used=new Set(),items=[];for(const x of pick){const k=normQ(x.q);if(used.has(k))continue;used.add(k);items.push(x);if(items.length>=n)break}
+ const used=new Set(),items=[];for(const x of pick){const k=fullQ(x.q);if(used.has(k))continue;used.add(k);items.push(x);if(items.length>=n)break}
  qb={items:shuffle(items),i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 const AKPMAP={'Cardiology':['Cardiology','mid'],'ECGs':['Cardiology','mid'],'Respiratory':['Respiratory & ENT','high'],'ENT & audiology':['Respiratory & ENT','high'],'Gastroenterology & hepatology':['Gastroenterology & hepatology','mid'],'Nephrology & urology':['Nephro-urology','mid'],'Neurology':['Neurology','mid'],'EEG':['Neurology','mid'],'UVC, UAC & line X-rays':['Neonatology','high'],'Neonatology':['Neonatology','high'],'Endocrinology & diabetes':['Diabetes & endocrinology','mid'],'Metabolic & electrolytes':['Metabolic medicine','mid'],'Haematology & oncology':['Haematology & oncology','mid'],'Infection & immunology':['Infection, immunology & allergy','high'],'Allergy':['Infection, immunology & allergy','high'],'Genetics & syndromes':['Genetics & dysmorphology','low'],'Musculoskeletal':['Musculoskeletal','low'],'Dermatology':['Dermatology','low'],'Ophthalmology':['Ophthalmology','low'],'Pharmacology':['Clinical pharmacology & therapeutics','mid'],'Statistics & research':['Science of practice (research & statistics)','low'],'Ethics, law & safeguarding':['Safeguarding, ethics & law','mid'],'Child development':['Neurodevelopment & neurodisability','mid'],'Emergency & critical care':['Emergency medicine','mid'],'Patient safety & quality':['Patient safety & quality','low'],'Community & public health':['Community & public health','low'],'Adolescent & mental health':['Adolescent health & psychiatry','low'],'Nutrition':['Nutrition','low'],'Palliative care':['Palliative care','low'],'Radiology':['Imaging (across systems)','x'],'Other':['Other','x']};
 const AKPB=[['high','Infection, immunology & allergy; neonatology; respiratory & ENT','38–50%'],['mid','Cardiology, gastro, renal, neurology, endocrine, haem-onc, metabolic, emergency, pharmacology, safeguarding, neurodevelopment','25–33%'],['low','Adolescent & psychiatry, dermatology, ethics, genetics, MSK, nutrition, ophthalmology, palliative care, patient safety, science of practice','8–17%'],['x','Not tied to one curriculum area (imaging, other)','']];
-const isFullPaper=()=>qb&&!qb.kind&&qb.res.length>=20&&qb.res.every(x=>x.it&&x.it.paper);
+const isFullPaper=()=>!!(qb&&qb.paper&&qb.res.length>=20);
 function akpReport(res){const A={},P=[],F=new Set((S.flags||[]).map(f=>f.id)),U=[];let uok=0;res.forEach(({it,ok})=>{const m=AKPMAP[it.topic]||['Other','x'];const a=A[m[0]]||(A[m[0]]={area:m[0],band:m[1],n:0,ok:0});a.n++;if(ok)a.ok++;if(F.has(it.id)){a.u=(a.u||0)+1;U.push(it.id);if(ok)uok++}const k=paperKey(it);if(!P.includes(k))P.push(k)});
  return{d:today(),papers:P,n:res.length,ok:res.filter(x=>x.ok).length,areas:Object.values(A),u:U.length,uok}}
 const pc=(a,b)=>b?Math.round(100*a/b):0;
@@ -605,7 +638,7 @@ function repHTML(r){const tot=pc(r.ok,r.n),g=rag(tot),bar=(p,c)=>`<div style="ba
  <h3 style="margin:12px 0 6px">By curriculum weighting</h3><ul class="list">${bands}</ul>
  <h3 style="margin:12px 0 6px">By curriculum area (weakest first)</h3><ul class="list">${rows}</ul></div>`}
 function doubtHTML(){const D=(S.doubts||[]).slice().reverse();if(!D.length)return'';const by=Object.fromEntries(BANK.map(x=>[x.id,x]));
- return`<h2 style="margin-top:18px">Questions you doubt (${D.length})</h2><p class="note">Questions where you think the question or its answer may be wrong. Ask Claude to check them against current UK guidance and fix the bank.</p><ul class="list">${D.map(d=>{const it=by[d.id];if(!it)return'';const p=parseMCQ(it);return`<li><div style="width:100%"><div class="meta">${esc(it.topic)}${it.source?' · '+esc(it.source):''}</div><div>${esc((p?p.stem:it.q).slice(0,220))}${(p?p.stem:it.q).length>220?' …':''}</div><div class="meta">Answer in the bank: ${esc(String(it.a).slice(0,200))}</div>${d.note?`<div class="meta"><b>Your note:</b> ${esc(d.note)}</div>`:''}<button class="sm ghost" data-undoubt="${esc(d.id)}" style="margin-top:6px">Remove from list</button></div></li>`}).join('')}</ul>`}
+ return`<h2 style="margin-top:18px">Questions you doubt (${D.length})</h2><p class="note">Questions where you think the question or its answer may be wrong. Ask Claude to check them against current UK guidance and fix the bank.</p><ul class="list">${D.map(d=>{const it=by[d.id]||(S.misses||[]).find(m=>m.id===d.id||m.sid===d.id);if(!it)return'';const p=parseMCQ(it);return`<li><div style="width:100%"><div class="meta">${esc(it.topic)}${it.source?' · '+esc(it.source):''}</div><div>${esc((p?p.stem:it.q).slice(0,220))}${(p?p.stem:it.q).length>220?' …':''}</div><div class="meta">Answer in the bank: ${esc(String(it.a).slice(0,200))}</div>${d.note?`<div class="meta"><b>Your note:</b> ${esc(d.note)}</div>`:''}<button class="sm ghost" data-undoubt="${esc(d.id)}" style="margin-top:6px">Remove from list</button></div></li>`}).join('')}</ul>`}
 function renderReports(){const el=$('#yrreps');if(!el)return;const R=(S.reports||[]).slice().reverse();el.innerHTML=R.length?`<h2>Your paper reports</h2><p class="note">A report is saved each time you finish a full recall paper or a yearly set.</p>${(S.flags||[]).length?`<button class="sm" data-qbunsure="1">Re-test all unsure \/ guessed questions (${S.flags.length})</button>`:''}${R.map(r=>`<details style="margin:8px 0"><summary style="cursor:pointer;padding:6px 0">${esc(r.papers.join(', '))} · ${esc(r.d)} · ${r.ok} of ${r.n} (${pc(r.ok,r.n)}%)</summary>${repHTML(r)}</details>`).join('')}`:`<h2>Your paper reports</h2><p class="note">Finish a full recall paper (Quiz bank, Past paper) or a yearly set and your AKP curriculum report will appear here.</p>`;el.innerHTML+=doubtHTML()}
 function qbEnd(el){const ok=qb.res.filter(x=>x.ok).length,W=qb.res.filter(x=>!x.ok);const rp=isFullPaper()?akpReport(qb.res):null;if(rp&&qb.of)rp.of=qb.of;if(rp){rp.wrong=qb.res.filter(x=>!x.ok).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);save()}
  el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Every answer was saved as you went. Wrong answers are in your quiz misses for review.</p>${galUpd(qb.g0,qb.res.map(r=>topicId(r.it.topic)))}${rp?repHTML(rp):''}${W.length?`<div style="text-align:left"><h3 style="margin:12px 0 6px">Review these</h3><ul class="list">${W.map(({it})=>{const p=parseMCQ(it);return`<li><div><div class="meta">${esc(it.topic)}</div><div>${esc((p?p.stem:it.q).slice(0,160))}${(p?p.stem:it.q).length>160?' …':''}</div><div class="meta">Answer: ${esc(String(it.a).slice(0,200))}</div></div></li>`}).join('')}</ul></div>`:''}<div class="row" style="justify-content:center">${(S.flags||[]).length?'<button data-qbunsure="1">Re-test unsure questions</button>':''}<button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;
@@ -631,16 +664,16 @@ function qbCard(){const el=$('#qbrun');if(!qb){const o=qbSaved();el.innerHTML=o?
  const nx=$('#qbnext');if(nx)nx.onclick=qbNext;
  const sh=$('#qbshow');if(sh)sh.onclick=()=>{qb.shown=true;qbCard();const y=$('#qbyes');if(y)y.scrollIntoView({behavior:'smooth',block:'nearest'})};
  const y=$('#qbyes'),no=$('#qbno');if(y){y.onclick=()=>{qbAnswer(true);qbNext()};no.onclick=()=>{qbAnswer(false);qbNext()}}}
-function qbAnswer(ok,pick){const it=qb.items[qb.i],h={i:qb.i,xp:S.xp,best:S.best,bonusDay:S.bonusDay,run,miss:null,log:null,seen:(S.qSeen||[]).includes(it.id)};
+function qbAnswer(ok,pick){const it=qb.items[qb.i],h={i:qb.i,xp:S.xp,best:S.best,bonusDay:S.bonusDay,run,miss:null,log:null,seen:(S.qSeen||[]).includes(it.id),dim:S.dim,qz:S.qz,dimBest:S.dimBest,al:!!it.paper};
  if(!qb.g0)qb.g0=gSnap();reward(ok,isRec(it)&&recQuiz());recAnswer(it,ok,h);qb.res.push({it,ok,pick});if(it.paper){(S.al=S.al||[]).push([it.id,ok?1:0,pick||'',Date.now()])}
  const td=today(),key=it.topic+'|'+td;let L=S.logs.find(l=>l.id===qb.logs[key]);
  if(!L){L={id:uid(),ts:Date.now(),topicId:topicId(it.topic),date:td,done:0,correct:0,conf:3,note:'Quiz bank'};S.logs.push(L);qb.logs[key]=L.id}
  L.done++;if(ok)L.correct++;h.log=L.id;h.key=key;
  if(!h.seen){S.qSeen=[...(S.qSeen||[]),it.id]}
- if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:it.source?'Quiz · '+it.source:'Quiz bank'};S.misses.push(m);h.miss=m.id}
- qb.hist.push(h);save()}
+ if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:it.source?'Quiz · '+it.source:'Quiz bank',qid:it.id};S.misses.push(m);h.miss=m.id}
+ qb.hist.push(h);qbPersist();save()}
 function qbNext(){qb.i++;qb.shown=false;qb.ans=null;qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
-function qbUndo(){const h=qb&&qb.hist.pop();if(!h)return;const r=qb.res.pop();qb.i=h.i;qb.ans=null;qb.shown=!parseMCQ(qb.items[qb.i]);S.xp=h.xp;S.best=h.best;S.bonusDay=h.bonusDay;run=h.run;clearBanners();recUndo(h);
+function qbUndo(){const h=qb&&qb.hist.pop();if(!h)return;const r=qb.res.pop();qb.i=h.i;qb.ans=null;qb.shown=!parseMCQ(qb.items[qb.i]);S.xp=h.xp;S.best=h.best;S.bonusDay=h.bonusDay;run=h.run;if(h.dim!==undefined){S.dim=h.dim;S.qz=h.qz;S.dimBest=h.dimBest}if(h.al&&S.al&&S.al.length)S.al.pop();clearBanners();recUndo(h);
  const L=S.logs.find(l=>l.id===h.log);if(L){L.done--;if(r&&r.ok)L.correct--;if(L.done<=0){S.logs=S.logs.filter(l=>l.id!==L.id);delete qb.logs[h.key]}}
  if(!h.seen)S.qSeen=(S.qSeen||[]).filter(x=>x!==qb.items[qb.i].id);
  if(h.miss)S.misses=S.misses.filter(m=>m.id!==h.miss);qbPersist();save();qbCard()}
@@ -690,7 +723,7 @@ function renderRSum(st){const el=$('#rsum');if(!el)return;if(!st.n){el.innerHTML
  const W={high:3,mid:2,low:1,x:1},tot=pc(st.ok,st.n),g=rag(tot);
  const weak=st.areas.filter(a=>a.n>=2&&pc(a.ok,a.n)<70).sort((a,b)=>W[b.band]*(1-b.ok/b.n)*Math.sqrt(b.n)-W[a.band]*(1-a.ok/a.n)*Math.sqrt(a.n)).slice(0,5);
  const strong=st.areas.filter(a=>a.n>=3&&pc(a.ok,a.n)>=70).sort((a,b)=>pc(b.ok,b.n)-pc(a.ok,a.n)).slice(0,3);
- const M={MAY:1,SEPT:2,SEP:2,JAN:3},mo=k=>M[k.split("'")[0]]||0,ps=st.papers.sort((a,b)=>a.y-b.y||mo(a.k)-mo(b.k));
+ const M={JAN:1,MAY:2,SEPT:3,SEP:3},mo=k=>M[k.split("'")[0]]||0,ps=st.papers.sort((a,b)=>a.y-b.y||mo(a.k)-mo(b.k));
  const bar=(p,c)=>`<div style="background:rgba(255,255,255,.08);border-radius:6px;height:8px;margin-top:4px"><div style="width:${p}%;background:${c};height:8px;border-radius:6px"></div></div>`;
  el.innerHTML=`<h2>Your recall scores</h2><p style="font-size:18px;margin:4px 0"><b style="font-size:26px">${tot}%</b> · ${st.ok} of ${st.n} recall questions right · <b style="color:${g[1]}">${g[0]}</b></p><p class="note">Recall papers only, from your 10 December attempt onwards (your latest answer to each question). Quiz bank, notes quizzes and drills are not counted here.</p>`+
  (weak.length?`<h3 style="margin:14px 0 6px">Weakest first</h3><ol style="margin:0;padding-left:22px">${weak.map(a=>`<li style="margin:4px 0">${esc(a.area)}: ${a.ok} of ${a.n} (${pc(a.ok,a.n)}%)${a.band==='high'?' · high-weight area':''}</li>`).join('')}</ol>`:'')+
@@ -711,7 +744,7 @@ function dimChip(it){if(!isRec(it)||!recQuiz())return'';const D=dimInfo(S.dim||0
 // ---- rewards: rockets, starbursts, quasars, points ----
 const RANKS=['Stargazer','Cadet','Pilot','Navigator','Commander','Captain','Commodore','Admiral','Supernova'];
 const rank=()=>RANKS[Math.min(RANKS.length-1,Math.floor(S.xp/500))];
-let run=0;const fx=$('#fx');let QUIET=false;try{QUIET=localStorage.getItem('akp-quiet')==='1'}catch(e){}let RM=QUIET||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let run=0;const fx=$('#fx');let QUIET=false;try{QUIET=localStorage.getItem('akp-quiet')==='1'}catch(e){}window.__QUIET=QUIET;let RM=QUIET||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fxAdd=(h,ms)=>{if(QUIET)return;const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;fx.appendChild(n);setTimeout(()=>n.remove(),ms)};
 const say=t=>{$('#sr').textContent=t};
 function rocket(){fxAdd('<div class="trail"></div>',1400);fxAdd(`<svg class="rk" viewBox="0 0 56 120"><g class="fl"><path d="M20 88 Q28 120 36 88Z" fill="#ffd27a"/><path d="M24 88 Q28 108 32 88Z" fill="#fff"/></g><path d="M28 2 C42 18 44 48 40 86 L16 86 C12 48 14 18 28 2Z" fill="#e8ecf7"/><path d="M28 2 C35 10 39 20 41 30 L15 30 C17 20 21 10 28 2Z" fill="#ff6b5b"/><circle cx="28" cy="48" r="7" fill="#1b2650" stroke="#a8d8ff" stroke-width="3"/><path d="M16 66 L4 90 L16 84Z M40 66 L52 90 L40 84Z" fill="#ff6b5b"/></svg>`,1400)}
@@ -735,17 +768,17 @@ function yearOf(q){const m=/'(\d\d)/.exec(paperKey(q));return m?'20'+m[1]:''}
 function sitName(k){const m=/^([A-Z]+)'(\d\d)/.exec(k);return m?({JAN:'January',MAY:'May',SEPT:'September',SEP:'September'}[m[1]]||m[1])+' 20'+m[2]:k}
 function renderYears(){const el=$('#yrlist');if(!el||!BANK.length)return;const seen=new Set(S.qSeen||[]),P={};
  BANK.forEach(q=>{const y=yearOf(q);if(!y)return;const k=paperKey(q);const o=P[k]=P[k]||{y,n:0,seen:0};o.n++;if(seen.has(q.id))o.seen++});
- const M={MAY:1,SEPT:2,SEP:2,JAN:3},mo=k=>M[k.split("'")[0]]||0;
+ const M={JAN:1,MAY:2,SEPT:3,SEP:3},mo=k=>M[k.split("'")[0]]||0;
  const ks=Object.keys(P).sort((a,b)=>P[a].y-P[b].y||mo(a)-mo(b));if(!ks.length){el.innerHTML='<p class="note">No dated recall papers found.</p>';return}if(!P[ySel])ySel=ks[0];
  const ys=[...new Set(ks.map(k=>P[k].y))];
  el.innerHTML=mkCards()+ys.map(y=>`<h3 style="grid-column:1/-1;margin:8px 0 0">${y}</h3>`+ks.filter(k=>P[k].y===y).map(k=>{const o=P[k],on=k===ySel;return`<button type="button" class="ycard${on?' on':''}" data-yr="${esc(k)}" aria-pressed="${on}"><b style="font-size:20px">${esc(sitName(k))}</b><span>${o.n} questions</span><span>Done ${o.seen} of ${o.n}</span><span>${o.n-o.seen?(o.n-o.seen)+' left':'Finished'}</span>${repLine(k,o.seen)}</button>`}).join('')).join('');
  $('#yrgo').textContent='Start '+sitName(ySel)}
 function yrStart(){const ord=$('#yr-ord').value,nv=$('#yr-n').value,seen=new Set(S.qSeen||[]);let L=BANK.filter(q=>paperKey(q)===ySel);if(!L.length)return;
- const M={MAY:1,SEPT:2,SEP:2,JAN:3},po=q=>{const m=/^([A-Z]+)/.exec(paperKey(q));return(m&&M[m[1]])||0};
+ const M={JAN:1,MAY:2,SEPT:3,SEP:3},po=q=>{const m=/^([A-Z]+)/.exec(paperKey(q));return(m&&M[m[1]])||0};
  if(ord==='exam')L.sort((a,b)=>po(a)-po(b)||String(a.paper).localeCompare(String(b.paper))||(a.n||0)-(b.n||0));else for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
  const mg=$('#yrmsg');mg.textContent='';if($('#yr-unseen').checked){L=L.filter(q=>!seen.has(q.id));if(!L.length){mg.textContent='You have done every question in '+sitName(ySel)+'. Untick the box above to do it again.';return}}
  if(nv!=='all')L=L.slice(0,+nv);
- qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
+ qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};if(nv==='all')qb.paper=ySel;qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
 $('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;ySel=b.dataset.yr;renderYears();const nb=$(`[data-yr="${ySel}"]`);if(nb)nb.focus()});
 $('#yrgo').onclick=yrStart;
 // ---- mock papers (e.g. Dr Fatima's): answers recorded only; no key or marking shown ----
@@ -758,7 +791,7 @@ function mkImport(){if(!settled||!BANK.length)return;let ch=false;mkList().forEa
  m.items.forEach(x=>{const q=by[x.id];if(!q)return;const ok=A[x.n]===x.ck;res.push({it:q,ok});S.rans[q.id]=ok?1:0;(S.al=S.al||[]).push([q.id,ok?1:0,A[x.n]||'',Date.now()]);seen.add(q.id);
   if(!ok&&!S.misses.some(z=>z.q===q.q))S.misses.push({id:uid(),topicId:topicId(q.topic),q:q.q,a:q.a+' Your answer: '+A[x.n]+'.',box:0,due:today(),created:Date.now(),resolved:false,source:'Quiz · '+m.name})});
  if(!res.length)return;mkLog(m,res);const rp=akpReport(res);rp.of=m.items.length;rp.wrong=res.filter(x=>!x.ok).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);S.qSeen=[...seen];st.imported=Date.now();st.score=rp.ok;ch=true});if(ch)save()}
-function mkCards(){mkImport();const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),d=Object.keys(st.ans).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span>${repLine(m.name,d)}<span>${m.live?'Right or wrong shown after each answer · streaks on':st.imported?'Marked: '+st.score+' of '+n+' (provisional key)':'No answers shown'}</span></button>`}).join('')}
+function mkCards(){mkImport();const L=mkList();if(!L.length)return'';return`<h3 style="grid-column:1/-1;margin:8px 0 0">Mocks</h3>`+L.map((m,i)=>{const st=mkSt(m),sn=new Set(S.qSeen||[]),d=m.live?m.items.filter(x=>sn.has(x.id)).length:Object.keys(Object.assign({},m.yours||{},st.ans)).length,n=m.items.length;return`<button type="button" class="ycard" data-mk="${i}"><b style="font-size:20px">${esc(m.name)}</b><span>${n} questions</span><span>Answered ${d} of ${n}</span>${repLine(m.name,d)}<span>${m.live?'Right or wrong shown after each answer · streaks on':st.imported?'Marked: '+st.score+' of '+n+' (provisional key)':'No answers shown'}</span></button>`}).join('')}
 let mkI=-1,mkEnd=false;
 function mkBox(){let b=$('#mkrun');if(!b){const y=$('#yrlist');b=document.createElement('div');b.id='mkrun';(y.closest('.card')||y).insertAdjacentElement('afterend',b)}return b}
 function mkLine(m,st){return m.name+' – my answers\n'+m.items.map(x=>x.n+' '+(st.ans[x.n]||'-')).join('\n')}
@@ -772,7 +805,7 @@ function mkShow(){const m=mkList()[mkI];if(!m)return;const st=mkSt(m),b=mkBox(),
  b.querySelectorAll('[data-mkg]').forEach(e=>e.onclick=()=>{mkSt(m).i=i+ +e.dataset.mkg;save();mkShow();mkBox().scrollIntoView({block:'start'})});
  b.querySelectorAll('[data-mkj]').forEach(e=>e.onclick=()=>{mkSt(m).i=+e.dataset.mkj;save();mkShow();mkBox().scrollIntoView({block:'start'})});
  b.querySelector('[data-mkfin]').onclick=()=>{mkEnd=true;mkShow()}}
-$('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;{const lm=mkList()[+b.dataset.mk];if(lm&&lm.live){go('quiz');const pe=$('#qb-paper');if(pe&&[...pe.options].some(o=>o.value===lm.name)){pe.value=lm.name;qbStart()}return}}mkI=+b.dataset.mk;mkEnd=false;mkShow();mkBox().scrollIntoView({block:'start'})});
+$('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;{const lm=mkList()[+b.dataset.mk];if(lm&&lm.live){go('quiz');const pe=$('#qb-paper');if(pe&&[...pe.options].some(o=>o.value===lm.name)){pe.value=lm.name;qbStart();pe.value=''}return}}mkI=+b.dataset.mk;mkEnd=false;mkShow();mkBox().scrollIntoView({block:'start'})});
 
 function go(t){tab=t;if(t==='years'){renderYears();renderReports();requestAnimationFrame(drawRGal)}$$('#tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(t==='book'){const f=$('#bookf');if(!f.src)f.src='book.html'}if(t==='look'){const f=$('#lookf');if(!f.src)f.src='lookalike.html'}if(t==='twist'){const f=$('#twf');if(!f.src)f.src='twist.html';else twPost()}$$('#v-vids video').forEach(x=>{if(t!=='vids'&&!x.paused)x.pause()});['galaxy','quiz','years','log','misses','hooks','look','twist','book','vids','data'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==t));try{if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t)}catch(e){}if(t==='log')drawChart()}
 $('#skipmap').onclick=()=>{const h=$('#weakh');if(h){h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}};
@@ -782,7 +815,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-swipe]');i
 {let sx=null,sy=0;const M=$('#main');M.addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('input,select,textarea,svg,#ecgv')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});M.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.5)return;if(dx<0&&tab==='galaxy')swipeTo('years');else if(dx>0&&tab==='years')swipeTo('galaxy')},{passive:true});let acc=0,lock=0;M.addEventListener('wheel',e=>{if(tab!=='galaxy'&&tab!=='years')return;if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*2)return;const now=Date.now();if(now<lock)return;acc+=e.deltaX;if(acc>120&&tab==='galaxy'){acc=0;lock=now+800;swipeTo('years')}else if(acc<-120&&tab==='years'){acc=0;lock=now+800;swipeTo('galaxy')}clearTimeout(M._wt);M._wt=setTimeout(()=>acc=0,200)},{passive:true})}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['galaxy','quiz','years','log','misses','hooks','data'].includes(h)&&h!==tab)go(h)});
 $('#exd').value=S.exam||'';$('#exs').onclick=()=>{const v=$('#exd').value;S.exam=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';save();$('#exs').textContent='Saved';setTimeout(()=>$('#exs').textContent='Save date',1500)};
-$('#quiet').checked=QUIET;$('#quiet').onchange=e=>{QUIET=e.target.checked;RM=QUIET||matchMedia('(prefers-reduced-motion: reduce)').matches;try{localStorage.setItem('akp-quiet',QUIET?'1':'0')}catch(x){}if(QUIET)clearBanners()};
+$('#quiet').checked=QUIET;$('#quiet').onchange=e=>{QUIET=e.target.checked;window.__QUIET=QUIET;RM=QUIET||matchMedia('(prefers-reduced-motion: reduce)').matches;try{localStorage.setItem('akp-quiet',QUIET?'1':'0')}catch(x){}if(QUIET)clearBanners()};
 render();
 }
 </script>
@@ -811,7 +844,7 @@ render();
 const IDLE=120000;let last=Date.now(),on=false;
 const bump=()=>{last=Date.now()};
 ['pointermove','pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true,capture:true}));
-function active(){try{const {qb,rv}=(window.__qs&&window.__qs())||{};if(qb&&qb.items&&qb.items.length&&qb.res&&qb.res.length<qb.items.length)return true;if(rv&&rv.ids&&rv.i<rv.ids.length)return true}catch(e){}return false}
+function active(){try{const {qb,rv}=(window.__qs&&window.__qs())||{};if(qb&&qb.items&&qb.items.length&&qb.i<qb.items.length&&qb.res&&qb.res.length<qb.items.length)return true;if(rv&&rv.ids&&rv.i<rv.ids.length)return true}catch(e){}return false}
 function chime(){try{const C=new (window.AudioContext||window.webkitAudioContext)();[659.25,830.6,987.8,1318.5].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f;const t=C.currentTime+i*.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(C.destination);o.start(t);o.stop(t+1.3)});setTimeout(()=>C.close(),3000)}catch(e){}}
 function where(){try{const {qb,rv}=(window.__qs&&window.__qs())||{};if(qb&&qb.items)return 'Question '+(qb.res.length+1)+' of '+qb.items.length+' · '+(qb.items.length-qb.res.length)+' to go 🚀';if(rv&&rv.ids)return 'Question '+(rv.i+1)+' of '+rv.ids.length+' 🚀'}catch(e){}return 'Your galaxy is waiting 🚀'}
 const SVG=`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="umn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".2" stop-color="#ffb347"/><stop offset=".4" stop-color="#fff275"/><stop offset=".6" stop-color="#7dff9a"/><stop offset=".8" stop-color="#6ec8ff"/><stop offset="1" stop-color="#b28dff"/></linearGradient><linearGradient id="ubd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e6ff"/></linearGradient><linearGradient id="uhn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#f0b400"/></linearGradient></defs>
@@ -833,7 +866,7 @@ const SVG=`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><
 function show(){if(on||document.getElementById('uni'))return;on=true;const d=document.createElement('div');d.id='uni';let sp='';for(let i=0;i<24;i++)sp+=`<i class="sp" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*2).toFixed(2)}s;transform:scale(${(.4+Math.random()).toFixed(2)})"></i>`;
 d.innerHTML=`<div class="uport"></div><div class="uport2"></div><div class="rb"></div>${sp}${SVG}<div class="umsg">Shiv, please come back to the quiz 🌈</div><div class="usub">${where()} · tap anywhere to return</div>`;
 d.onclick=()=>{d.remove();on=false;bump();try{speechSynthesis.cancel()}catch(e){}};document.body.appendChild(d);chime();
-try{if('speechSynthesis' in window&&!(typeof QUIET!=='undefined'&&QUIET)){const u=new SpeechSynthesisUtterance('Shiv, please come back to the quiz');u.rate=.95;u.pitch=1.3;setTimeout(()=>speechSynthesis.speak(u),1500)}}catch(e){}}
+try{if('speechSynthesis' in window&&!window.__QUIET){const u=new SpeechSynthesisUtterance('Shiv, please come back to the quiz');u.rate=.95;u.pitch=1.3;setTimeout(()=>speechSynthesis.speak(u),1500)}}catch(e){}}
 window.__uni=show;window.__uniOff=()=>{on=false;bump()};
 setInterval(()=>{if(!on&&active()&&Date.now()-last>IDLE)show()},5000);
 })();
@@ -866,7 +899,7 @@ function tone(f,t0,dur,vol){const C=ac();if(!C)return;const o=C.createOscillator
 function staticN(t0,dur,vol){const C=ac();if(!C)return;const b=C.createBuffer(1,C.sampleRate*dur,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=C.createBufferSource();n.buffer=b;const f=C.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=C.createGain();g.gain.value=vol;n.connect(f).connect(g).connect(C.destination);n.start(C.currentTime+t0)}
 function quindar(){tone(2525,0,.25,.12)}
 function whoosh(){const C=ac();if(!C)return;const L=1.8,b=C.createBuffer(1,C.sampleRate*L,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=C.createBufferSource();n.buffer=b;const f=C.createBiquadFilter();f.type='bandpass';f.Q.value=5;const t=C.currentTime;f.frequency.setValueAtTime(150,t);f.frequency.exponentialRampToValueAtTime(2400,t+.6);f.frequency.exponentialRampToValueAtTime(220,t+L);const g=C.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.8,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+L);n.connect(f).connect(g).connect(C.destination);n.start();const o=C.createOscillator(),og=C.createGain();o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(30,t+1.6);og.gain.setValueAtTime(.35,t);og.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(og).connect(C.destination);o.start();o.stop(t+1.7)}
-function speak(txt,pitch,rate,end){try{if(!('speechSynthesis' in window)||(typeof QUIET!=='undefined'&&QUIET)){end&&end();return}speechSynthesis.cancel();const V=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const m=V.find(v=>/en-US/i.test(v.lang)&&/male|alex|aaron|fred|guy|david|mark/i.test(v.name))||V.find(v=>/en-US/i.test(v.lang))||V[0];const u=new SpeechSynthesisUtterance(txt);if(m)u.voice=m;u.pitch=pitch;u.rate=rate;u.onend=()=>end&&end();speechSynthesis.speak(u)}catch(e){end&&end()}}
+function speak(txt,pitch,rate,end){try{if(!('speechSynthesis' in window)||window.__QUIET){end&&end();return}speechSynthesis.cancel();const V=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const m=V.find(v=>/en-US/i.test(v.lang)&&/male|alex|aaron|fred|guy|david|mark/i.test(v.name))||V.find(v=>/en-US/i.test(v.lang))||V[0];const u=new SpeechSynthesisUtterance(txt);if(m)u.voice=m;u.pitch=pitch;u.rate=rate;u.onend=()=>end&&end();speechSynthesis.speak(u)}catch(e){end&&end()}}
 function where(){try{const {qb,rv}=(window.__qs&&window.__qs())||{};if(qb&&qb.items)return{n:qb.res.length+1,of:qb.items.length};if(rv&&rv.ids)return{n:rv.i+1,of:rv.ids.length}}catch(e){}return null}
 function type(el,txt){let i=0;el.innerHTML='<span></span><i class="cur"></i>';const s=el.firstChild;const iv=setInterval(()=>{if(!el.isConnected){clearInterval(iv);return}s.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(iv)},38)}
 function close(d){d.remove();try{speechSynthesis.cancel()}catch(e){};try{window.__uniOff&&window.__uniOff()}catch(e){};lastAct=Date.now()}
