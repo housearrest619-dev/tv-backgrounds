@@ -1,0 +1,1100 @@
+[
+ {
+  "miss_id": "q:c589b6ee5b",
+  "miss_q_short": "A 7-year-old boy with sickle cell disease is subject to a full care order and lives with his aunt as a kinship foster ca",
+  "rule": "Consent comes from whoever holds parental responsibility: under a care order the local authority shares it; a kinship/foster carer does not unless a court order (e.g. special guardianship) gives it; true emergencies are treated in best interests.",
+  "real_twins": [
+   "q:e1f231b9ef",
+   "q:c3069e3ed9"
+  ],
+  "twists": [
+   {
+    "id": "tw:c589b6ee5b-1",
+    "q": "A 7-year-old boy with sickle cell disease lives with his aunt, who was granted a special guardianship order for him 2 years ago. His parents' whereabouts are unknown. He needs a blood transfusion within the next 24 hours; it is not an emergency. From whom should consent be sought?",
+    "opts": {
+     "A": "The local authority, via an allocated social worker",
+     "B": "His aunt, as his special guardian",
+     "C": "The consultant haematologist, in his best interests",
+     "D": "An urgent application to the High Court",
+     "E": "The boy himself"
+    },
+    "key": "B",
+    "a": "Changed detail: the aunt now holds a special guardianship order rather than being a kinship foster carer under a care order. A special guardian has parental responsibility and can exercise it to the exclusion of the birth parents, so she consents. The local authority has no parental responsibility unless there is a care order.",
+    "w": {
+     "A": "Not this: with a special guardianship order and no care order, the local authority does not hold parental responsibility.",
+     "B": "Correct: a special guardian holds parental responsibility and can consent to his treatment.",
+     "C": "Not this: this is not an emergency, and someone with parental responsibility is available.",
+     "D": "Not this: court is only needed if there is a dispute or no one with parental responsibility can consent.",
+     "E": "Not this: a 7-year-old is unlikely to be Gillick competent for this decision."
+    },
+    "src": "Children Act 1989 s14A-14C (special guardianship); GMC 0-18 years: guidance for all doctors"
+   },
+   {
+    "id": "tw:c589b6ee5b-2",
+    "q": "A 7-year-old boy with sickle cell disease is subject to a full care order and lives with his aunt as a kinship foster carer. He arrives in the emergency department with acute splenic sequestration: haemoglobin 38 g/L, capillary refill 5 seconds, heart rate 190/min. His social worker cannot be reached and his parents' whereabouts are unknown. What is the most appropriate action regarding consent for an immediate blood transfusion?",
+    "opts": {
+     "A": "Wait until the allocated social worker can be contacted",
+     "B": "Accept the aunt's consent as his foster carer",
+     "C": "Give the transfusion now in his best interests",
+     "D": "Apply urgently to the High Court before transfusing",
+     "E": "Ask the boy for his consent"
+    },
+    "key": "C",
+    "a": "Changed detail: the transfusion is now needed immediately to save his life. In an emergency, when no one with parental responsibility can be reached in time, doctors may give treatment that is immediately necessary in the child's best interests. The local authority should be informed as soon as possible.",
+    "w": {
+     "A": "Not this: delaying life-saving treatment to obtain consent is not acceptable.",
+     "B": "Not this: a kinship foster carer has no parental responsibility, so cannot give valid consent; emergency treatment is given in his best interests and does not depend on her agreement.",
+     "C": "Correct: in an emergency, immediately necessary treatment can be given in the child's best interests without consent.",
+     "D": "Not this: there is no time for a court application, and none is needed for emergency treatment.",
+     "E": "Not this: a 7-year-old in shock is not able to give valid consent."
+    },
+    "src": "GMC 0-18 years: guidance for all doctors (emergencies); Children Act 1989 s33"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:94006fdf44",
+  "miss_q_short": "A 6-year-old boy who recently moved to the UK is seen with an upper respiratory tract infection and found to have a soft",
+  "rule": "rSR' in V1 = RV volume load: normal/right axis means secundum ASD; superior (left) axis means partial AVSD (primum ASD); RVH with right axis and an ejection click means pulmonary stenosis.",
+  "real_twins": [
+   "q:e9d45d10e3",
+   "q:92aff845b2"
+  ],
+  "twists": [
+   {
+    "id": "tw:94006fdf44-1",
+    "q": "A 6-year-old boy who recently moved to the UK is found to have a soft ejection systolic murmur at the upper left sternal edge and a fixed, widely split second heart sound. His ECG shows sinus rhythm, a superior (left) QRS axis of -60 degrees, a prolonged PR interval and an rSR' pattern in V1. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Partial atrioventricular septal defect (primum ASD)",
+     "B": "Tetralogy of Fallot",
+     "C": "Aortic valve stenosis",
+     "D": "Muscular ventricular septal defect",
+     "E": "Secundum atrial septal defect"
+    },
+    "key": "A",
+    "a": "Changed detail: the QRS axis is now superior (left) instead of normal. An rSR' with a superior axis (and often a long PR) points to an atrioventricular septal defect, because the conducting system is displaced; a secundum ASD gives a normal or right axis.",
+    "w": {
+     "A": "Correct: rSR' with a superior axis and long PR is typical of a partial AVSD (primum ASD).",
+     "B": "Not this: tetralogy is cyanotic, with right ventricular hypertrophy and right axis deviation.",
+     "C": "Not this: aortic stenosis gives left ventricular hypertrophy, not an rSR'.",
+     "D": "Not this: a muscular VSD gives a pansystolic murmur and often a normal ECG.",
+     "E": "Not this: secundum ASD gives rSR' with a normal or right axis, not a superior axis."
+    },
+    "src": "Park's Pediatric Cardiology for Practitioners; Illustrated Textbook of Paediatrics (Lissauer)"
+   },
+   {
+    "id": "tw:94006fdf44-2",
+    "q": "A 6-year-old boy who recently moved to the UK has an ejection systolic murmur at the upper left sternal edge, preceded by an ejection click that is louder in expiration. The second heart sound is widely split but moves with respiration. His ECG shows right axis deviation and right ventricular hypertrophy (dominant R wave in V1). What is the most likely diagnosis?",
+    "opts": {
+     "A": "Secundum atrial septal defect",
+     "B": "Partial atrioventricular septal defect",
+     "C": "Pulmonary valve stenosis",
+     "D": "Aortic valve stenosis",
+     "E": "Innocent (Still's) murmur"
+    },
+    "key": "C",
+    "a": "Changed details: an ejection click that varies with respiration, a split S2 that moves normally, and a dominant R wave (RVH) instead of rSR'. These indicate right ventricular pressure load from pulmonary valve stenosis; an ASD gives volume load (rSR') and fixed splitting.",
+    "w": {
+     "A": "Not this: secundum ASD gives fixed splitting and rSR', without an ejection click.",
+     "B": "Not this: partial AVSD gives a superior axis, not right axis deviation.",
+     "C": "Correct: ejection click varying with respiration plus RVH with right axis is pulmonary valve stenosis.",
+     "D": "Not this: aortic stenosis gives a click at the apex and left ventricular hypertrophy.",
+     "E": "Not this: innocent murmurs have no click and a normal ECG."
+    },
+    "src": "Park's Pediatric Cardiology for Practitioners; Illustrated Textbook of Paediatrics (Lissauer)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:b49cb87ed8",
+  "miss_q_short": "A 4-year-old girl has had four urinary tract infections (UTIs) in a year, treated with trimethoprim. The latest, a febri",
+  "rule": "Recurrent UTI despite hygiene measures (especially with a solitary kidney): specialist-advised antibiotic prophylaxis using an agent the organism is sensitive to; no prophylaxis after a single uncomplicated UTI; cranberry has no supporting evidence in children.",
+  "real_twins": [],
+  "twists": [
+   {
+    "id": "tw:b49cb87ed8-1",
+    "q": "A 4-year-old girl has had four urinary tract infections in a year. The latest, a febrile UTI, grew an organism sensitive to trimethoprim and has been treated. Renal ultrasound shows a single (solitary) kidney with no pelvic dilatation. Hygiene and toileting advice has been given. After discussion with the paediatric nephrologist, what is the most appropriate next step to prevent further infection?",
+    "opts": {
+     "A": "Start low-dose trimethoprim prophylaxis",
+     "B": "No prophylaxis; treat further infections as they occur",
+     "C": "Repeat ultrasound and start prophylaxis only if pelvic dilatation develops",
+     "D": "Start cranberry juice daily",
+     "E": "Start low-dose ciprofloxacin prophylaxis"
+    },
+    "key": "A",
+    "a": "Changed detail: the organism is now sensitive to trimethoprim. Prophylaxis is still indicated (recurrent UTI not prevented by hygiene measures, solitary kidney, specialist advice), and trimethoprim is a NICE first-choice prophylactic agent in children when resistance is unlikely.",
+    "w": {
+     "A": "Correct: recurrent UTI with a solitary kidney warrants specialist-advised prophylaxis, and trimethoprim (like nitrofurantoin) is a NICE first-choice agent when the organism is sensitive.",
+     "B": "Not this: recurrent infection in a solitary kidney risks scarring, so prophylaxis should be considered.",
+     "C": "Not this: waiting for dilatation delays protection of the only kidney.",
+     "D": "Not this: there is no good evidence for cranberry products in children.",
+     "E": "Not this: ciprofloxacin is not a recommended prophylactic agent in children."
+    },
+    "src": "NICE NG112 Urinary tract infection (recurrent): antimicrobial prescribing; BNFc"
+   },
+   {
+    "id": "tw:b49cb87ed8-2",
+    "q": "A 4-year-old girl has her first urinary tract infection: dysuria and frequency without fever. Urine culture grows E. coli sensitive to trimethoprim and she responds within 48 hours of treatment. She is growing well and there is no family history of renal disease. What is the most appropriate next step?",
+    "opts": {
+     "A": "Start low-dose trimethoprim prophylaxis",
+     "B": "Start low-dose cefalexin prophylaxis",
+     "C": "No prophylaxis or routine imaging; advise to seek review for future symptoms",
+     "D": "Micturating cystourethrogram",
+     "E": "DMSA scan in 4 to 6 months"
+    },
+    "key": "C",
+    "a": "Changed detail: this is a single, typical lower UTI with a good response, not recurrent infection with a solitary kidney. NICE does not recommend routine antibiotic prophylaxis after a first UTI, and a child over 3 years with a first typical UTI responding within 48 hours needs no routine imaging.",
+    "w": {
+     "A": "Not this: prophylaxis is not routinely recommended after a first UTI.",
+     "B": "Not this: prophylaxis is not routinely recommended after a first UTI.",
+     "C": "Correct: a first typical UTI responding to treatment in a child over 3 needs no prophylaxis or routine imaging.",
+     "D": "Not this: MCUG is not indicated for a first typical UTI in a child over 3.",
+     "E": "Not this: in a child over 3, DMSA at 4 to 6 months is only for recurrent UTI; a first typical UTI that responds needs no imaging."
+    },
+    "src": "NICE NG224 Urinary tract infection in under 16s: diagnosis and management"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:1d44fd0c29",
+  "miss_q_short": "A 4-year-old has had watery, non-bloody diarrhoea for 48 hours without vomiting or fever. He is mildly lethargic; the ab",
+  "rule": "Match the exposure to the gut pathogen: reptiles (turtles) = non-typhoidal Salmonella; lambs/calves at petting farms = Cryptosporidium (prolonged watery diarrhoea); undercooked poultry = Campylobacter (bloody diarrhoea, pain, fever).",
+  "real_twins": [],
+  "twists": [
+   {
+    "id": "tw:1d44fd0c29-1",
+    "q": "A 4-year-old has had watery, non-bloody diarrhoea for 10 days with crampy abdominal pain but no fever. He bottle-fed lambs at a petting farm 5 days before the illness began. Two other children from his nursery trip are also unwell. Which organism is most likely?",
+    "opts": {
+     "A": "Salmonella species",
+     "B": "Campylobacter jejuni",
+     "C": "Cryptosporidium parvum",
+     "D": "Entamoeba histolytica",
+     "E": "Shiga toxin-producing Escherichia coli"
+    },
+    "key": "C",
+    "a": "Changed detail: the exposure is now young farm animals (lambs) rather than a pet reptile, and the watery diarrhoea is prolonged. Cryptosporidium is classically acquired from lambs and calves at petting farms (and swimming pools) and causes prolonged watery diarrhoea.",
+    "w": {
+     "A": "Not this: Salmonella is linked to reptiles and poultry, and illness is usually shorter.",
+     "B": "Not this: Campylobacter usually follows poultry and causes fever and often bloody diarrhoea.",
+     "C": "Correct: prolonged watery diarrhoea after contact with lambs at a petting farm is typical of Cryptosporidium.",
+     "D": "Not this: amoebiasis is travel-related and causes bloody diarrhoea.",
+     "E": "Not this: STEC is also a petting-farm risk but usually causes bloody diarrhoea."
+    },
+    "src": "UKHSA: Cryptosporidiosis: guidance, data and analysis (GOV.UK); NICE CKS Gastroenteritis"
+   },
+   {
+    "id": "tw:1d44fd0c29-2",
+    "q": "A 4-year-old has had 3 days of fever, severe crampy abdominal pain and diarrhoea that has become bloody. Two days before the illness he ate chicken from a family barbecue that was pink in the middle. Nobody has travelled abroad. Which organism is most likely?",
+    "opts": {
+     "A": "Salmonella Typhi",
+     "B": "Campylobacter jejuni",
+     "C": "Cryptosporidium parvum",
+     "D": "Rotavirus",
+     "E": "Giardia lamblia"
+    },
+    "key": "B",
+    "a": "Changed detail: the exposure is now undercooked poultry and the diarrhoea is bloody with fever and pain. Campylobacter is the commonest bacterial cause of gastroenteritis in the UK and is mainly acquired from undercooked chicken.",
+    "w": {
+     "A": "Not this: typhoid follows travel to endemic areas and causes a systemic febrile illness.",
+     "B": "Correct: fever, cramping pain and bloody diarrhoea after undercooked chicken is typical of Campylobacter.",
+     "C": "Not this: Cryptosporidium gives watery, not bloody, diarrhoea.",
+     "D": "Not this: rotavirus causes watery diarrhoea with vomiting and is uncommon since vaccination.",
+     "E": "Not this: Giardia gives prolonged non-bloody diarrhoea and bloating."
+    },
+    "src": "NICE CKS Gastroenteritis; UKHSA: Campylobacter: guidance, data and analysis (GOV.UK)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:6859c9a048",
+  "miss_q_short": "A 6-week-old baby has cyanosis. There is a harsh ejection systolic murmur at the left sternal edge and a single second h",
+  "rule": "Cyanosis + oligaemic lungs + RVOT ejection murmur + single S2 = tetralogy of Fallot; cyanosis + plethoric lungs in the first days with no murmur = TGA; acyanotic + plethoric lungs + pansystolic murmur = VSD.",
+  "real_twins": [
+   "q:e01e5a7916",
+   "q:a61f9ad683"
+  ],
+  "twists": [
+   {
+    "id": "tw:6859c9a048-1",
+    "q": "A 2-day-old baby is found to be centrally cyanosed with oxygen saturations of 70% that do not improve in oxygen. There is no murmur and the second heart sound is single and loud. Chest X-ray shows increased pulmonary vascular markings and a narrow upper mediastinum. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Transposition of the great arteries",
+     "B": "Ventricular septal defect",
+     "C": "Atrial septal defect",
+     "D": "Tetralogy of Fallot",
+     "E": "Coarctation of the aorta"
+    },
+    "key": "A",
+    "a": "Changed details: presentation in the first days, profound cyanosis, no murmur and plethoric (not oligaemic) lungs. This is transposition of the great arteries, whose X-ray shows an 'egg on a string' with a narrow pedicle; tetralogy has oligaemic lungs and an outflow murmur.",
+    "w": {
+     "A": "Correct: profound early cyanosis without a murmur and with plethoric lungs is transposition.",
+     "B": "Not this: VSD is acyanotic and has a pansystolic murmur.",
+     "C": "Not this: ASD is acyanotic and rarely presents in the neonatal period.",
+     "D": "Not this: tetralogy has an ejection murmur and oligaemic lungs.",
+     "E": "Not this: coarctation presents with poor femoral pulses or shock, not profound cyanosis with plethoric lungs."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   },
+   {
+    "id": "tw:6859c9a048-2",
+    "q": "A 6-week-old baby is pink with oxygen saturations of 99% in air. He is sweaty and slow with feeds and has a loud pansystolic murmur at the lower left sternal edge. Chest X-ray shows cardiomegaly with increased (plethoric) pulmonary vascular markings. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Transposition of the great arteries",
+     "B": "Large ventricular septal defect",
+     "C": "Pulmonary valve stenosis",
+     "D": "Tetralogy of Fallot",
+     "E": "Total anomalous pulmonary venous drainage"
+    },
+    "key": "B",
+    "a": "Changed details: the baby is now pink, the murmur is pansystolic at the lower left sternal edge, and the lungs are plethoric. Pink with full lungs means a left-to-right shunt; a large VSD presents with heart failure at around 4 to 6 weeks as pulmonary vascular resistance falls.",
+    "w": {
+     "A": "Not this: transposition causes severe cyanosis in the first days.",
+     "B": "Correct: acyanotic heart failure at 6 weeks with a pansystolic LLSE murmur and plethoric lungs is a large VSD.",
+     "C": "Not this: pulmonary stenosis gives an ejection murmur with normal or reduced lung markings.",
+     "D": "Not this: tetralogy causes cyanosis and oligaemic lungs.",
+     "E": "Not this: TAPVD causes cyanosis."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:d220aba5e4",
+  "miss_q_short": "A 14-year-old girl with Hashimoto thyroiditis and hypothyroidism has had 1 month of left groin pain, worse on weight bea",
+  "rule": "Hip/groin/knee pain in an early adolescent with loss of internal rotation and obligatory external rotation on flexion = SCFE (risk: obesity, hypothyroidism); age 4-8 with limp and restricted rotation = Perthes; night pain relieved by NSAIDs = osteoid osteoma.",
+  "real_twins": [
+   "q:d20df196fb",
+   "q:5782093c84"
+  ],
+  "twists": [
+   {
+    "id": "tw:d220aba5e4-1",
+    "q": "A 6-year-old boy has had a limp and intermittent left groin and knee pain for 6 weeks. He is afebrile and well, with a normal BMI. The left hip has restricted internal rotation and abduction. Blood tests are normal. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Slipped capital femoral epiphysis",
+     "B": "Perthes disease",
+     "C": "Septic arthritis",
+     "D": "Osteoid osteoma of the femoral neck",
+     "E": "Transient synovitis"
+    },
+    "key": "B",
+    "a": "Changed detail: the child is now 6 years old instead of 14. A subacute limp with restricted internal rotation and abduction at 4 to 8 years is Perthes disease (avascular necrosis of the femoral head); SCFE occurs around puberty.",
+    "w": {
+     "A": "Not this: SCFE occurs in early adolescence, not at 6 years.",
+     "B": "Correct: a 6-week limp with restricted rotation and abduction in a well 6-year-old is Perthes disease.",
+     "C": "Not this: septic arthritis is acute with fever and a very irritable hip.",
+     "D": "Not this: osteoid osteoma gives night pain relieved by NSAIDs.",
+     "E": "Not this: transient synovitis settles within about 2 weeks."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); NICE CKS Acute childhood limp"
+   },
+   {
+    "id": "tw:d220aba5e4-2",
+    "q": "A 14-year-old boy has had 3 months of dull right thigh pain that wakes him at night and is reliably relieved by ibuprofen. He is afebrile and well, BMI 20 kg/m2. Hip movements are full and painless, with no limp. X-ray shows a small lucent area in the proximal femoral cortex surrounded by dense sclerosis. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Slipped capital femoral epiphysis",
+     "B": "Perthes disease",
+     "C": "Osteosarcoma",
+     "D": "Osteoid osteoma",
+     "E": "Chronic recurrent multifocal osteomyelitis"
+    },
+    "key": "D",
+    "a": "Changed details: night pain relieved by NSAIDs, full hip movement and a small lucent nidus with surrounding sclerosis. This is osteoid osteoma; SCFE causes restricted internal rotation with external rotation on flexion.",
+    "w": {
+     "A": "Not this: SCFE restricts internal rotation and does not give a sclerotic nidus.",
+     "B": "Not this: Perthes affects younger children and restricts hip movement.",
+     "C": "Not this: osteosarcoma pain is not reliably relieved by NSAIDs and shows destructive bone change.",
+     "D": "Correct: night pain relieved by NSAIDs with a lucent nidus and surrounding sclerosis is osteoid osteoma.",
+     "E": "Not this: CRMO usually affects several sites, with inflammatory markers sometimes raised."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:6a6358855f",
+  "miss_q_short": "A 5-year-old boy has cola-coloured urine and reduced urine output since yesterday, and a sore throat 1 week ago. Heart r",
+  "rule": "Post-streptococcal GN: fluid overload with pulmonary oedema = furosemide + fluid restriction; hypertensive encephalopathy = controlled IV antihypertensive; C3 should normalise by about 8 weeks, so persistently low C3 needs biopsy.",
+  "real_twins": [
+   "q:c23f9047ac",
+   "q:d2426f187d"
+  ],
+  "twists": [
+   {
+    "id": "tw:6a6358855f-1",
+    "q": "A 10-year-old boy has cola-coloured urine and periorbital oedema 2 weeks after a sore throat. Today he has had a severe headache and vomiting, then a generalised tonic-clonic seizure that stopped with buccal midazolam. Blood pressure is 175/115 mmHg (well above the 99th centile). There are no crackles. He is drowsy, GCS 13, with normal pupils. Which treatment is most appropriate to control his blood pressure?",
+    "opts": {
+     "A": "Intravenous labetalol infusion, reducing blood pressure gradually",
+     "B": "Oral amlodipine with review the next day",
+     "C": "Intravenous methylprednisolone",
+     "D": "0.9% sodium chloride bolus 10 mL/kg",
+     "E": "Reduce blood pressure to the 50th centile within 1 hour"
+    },
+    "key": "A",
+    "a": "Changed details: severe hypertension with headache, seizure and drowsiness (hypertensive encephalopathy) rather than pulmonary oedema. This is a hypertensive emergency needing a titratable intravenous antihypertensive such as labetalol, lowering pressure gradually (no more than about 25% of the planned reduction in the first 8 hours) to avoid cerebral ischaemia.",
+    "w": {
+     "A": "Correct: hypertensive encephalopathy needs a titratable IV antihypertensive with gradual reduction.",
+     "B": "Not this: oral amlodipine is too slow and not titratable for an emergency.",
+     "C": "Not this: steroids are for rapidly progressive GN, not post-streptococcal GN.",
+     "D": "Not this: a fluid bolus would worsen salt and water overload.",
+     "E": "Not this: rapid reduction risks cerebral and optic nerve ischaemia."
+    },
+    "src": "Flynn JT et al, Clinical practice guideline for screening and management of high blood pressure in children and adolescents, Pediatrics 2017 (AAP); APLS (ALSG); BNFc labetalol"
+   },
+   {
+    "id": "tw:6a6358855f-2",
+    "q": "A 7-year-old girl had post-streptococcal glomerulonephritis diagnosed 10 weeks ago (raised ASO titre, low C3). Her oedema and hypertension have resolved, but she still has blood 3+ and protein 2+ on dipstick. Repeat C3 is still low; creatinine is normal. What is the most appropriate next step?",
+    "opts": {
+     "A": "Reassure; C3 can remain low for 6 months",
+     "B": "Start penicillin prophylaxis",
+     "C": "Refer to paediatric nephrology for renal biopsy",
+     "D": "Start oral prednisolone",
+     "E": "Repeat urinalysis in 1 year"
+    },
+    "key": "C",
+    "a": "Changed detail: the timing. In post-streptococcal GN the C3 normalises within about 6 to 8 weeks; a C3 that is still low after 8 weeks, with persisting haematuria and proteinuria, suggests another diagnosis such as C3 glomerulopathy, membranoproliferative GN or lupus nephritis, so biopsy is needed.",
+    "w": {
+     "A": "Not this: C3 in post-streptococcal GN normally recovers by about 8 weeks.",
+     "B": "Not this: penicillin prophylaxis is for rheumatic fever, not glomerulonephritis.",
+     "C": "Correct: persistently low C3 beyond 8 weeks needs nephrology referral and biopsy.",
+     "D": "Not this: steroids should not be started without a tissue diagnosis.",
+     "E": "Not this: waiting a year risks missing progressive disease."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:9ae51991a4",
+  "miss_q_short": "A 2-month-old girl has had three episodes in which she suddenly becomes pale and floppy after feeds, recovering within a",
+  "rule": "Recurrent unexplained pallor, floppiness or collapse needs a 12-lead ECG to exclude arrhythmia (long QT, WPW); clusters of spasms need an EEG; a captured narrow-complex SVT in a stable infant is treated first with a vagal manoeuvre.",
+  "real_twins": [
+   "q:453c1bfcd5",
+   "q:fa42b5277c"
+  ],
+  "twists": [
+   {
+    "id": "tw:9ae51991a4-1",
+    "q": "A 5-month-old girl has had 2 weeks of clusters of sudden, brief flexion of the trunk and arms with head nodding, occurring mainly on waking. She has stopped smiling and is less interested in toys. Examination shows several ash-leaf shaped hypopigmented macules. What is the most appropriate next investigation?",
+    "opts": {
+     "A": "Electroencephalogram",
+     "B": "12-lead ECG",
+     "C": "24-hour oesophageal pH study",
+     "D": "CT head",
+     "E": "Skeletal survey"
+    },
+    "key": "A",
+    "a": "Changed details: the events are now clusters of flexion spasms on waking with developmental regression, rather than pallor and floppiness after feeds. This suggests infantile spasms (here possibly with tuberous sclerosis), and the next investigation is an urgent EEG looking for hypsarrhythmia.",
+    "w": {
+     "A": "Correct: clustered flexion spasms with regression need an urgent EEG for hypsarrhythmia.",
+     "B": "Not this: ECG is for collapse with pallor, not clustered spasms.",
+     "C": "Not this: reflux does not cause clustered spasms with regression.",
+     "D": "Not this: MRI brain, not CT, is used to look for a cause after EEG.",
+     "E": "Not this: there are no features suggesting abuse."
+    },
+    "src": "NICE NG217 Epilepsies in children, young people and adults; Illustrated Textbook of Paediatrics (Lissauer)"
+   },
+   {
+    "id": "tw:9ae51991a4-2",
+    "q": "A 6-week-old girl becomes pale and irritable during a feed. Heart rate is 280/min and regular; ECG shows a narrow-complex tachycardia with no visible P waves. Blood pressure is normal, capillary refill is 2 seconds and she is alert. What is the most appropriate first treatment?",
+    "opts": {
+     "A": "Intravenous adenosine",
+     "B": "Synchronised DC cardioversion",
+     "C": "Intravenous verapamil",
+     "D": "Vagal manoeuvre, such as applying an ice-cold wet flannel or bag of iced water to the face",
+     "E": "Oral propranolol"
+    },
+    "key": "D",
+    "a": "Changed detail: the episode is now captured, showing supraventricular tachycardia in a baby who is not in shock. In stable SVT the first step is a vagal manoeuvre (in infants, ice-cold water to the face); adenosine follows if it fails, and cardioversion is for shock. Verapamil is contraindicated in infants.",
+    "w": {
+     "A": "Not this: adenosine is the next step if vagal manoeuvres fail.",
+     "B": "Not this: synchronised cardioversion is for SVT with shock.",
+     "C": "Not this: verapamil can cause cardiovascular collapse in infants.",
+     "D": "Correct: in stable SVT try a vagal manoeuvre first, in infants by applying ice-cold water to the face.",
+     "E": "Not this: propranolol is not used to terminate acute SVT."
+    },
+    "src": "Resuscitation Council UK Guidelines: Paediatric advanced life support (Paediatric cardiac arrhythmias algorithm); APLS"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:950b296cdf",
+  "miss_q_short": "A 2-year-old is brought in by his grandmother, who found an empty medicine container. She takes paracetamol, amitriptyli",
+  "rule": "Respiratory alkalosis (then metabolic acidosis) with fever and agitation = salicylate; anticholinergic signs, seizures and a broad QRS = tricyclic, treated with IV sodium bicarbonate.",
+  "real_twins": [
+   "q:7cddb03a8d"
+  ],
+  "twists": [
+   {
+    "id": "tw:950b296cdf-1",
+    "q": "A 2-year-old is brought in by his grandmother, who found an empty medicine container. She takes paracetamol, amitriptyline, aspirin, clopidogrel and lamotrigine. He is drowsy with dilated pupils, dry flushed skin and urinary retention, and has a generalised seizure. Heart rate is 170/min and the ECG shows a QRS duration of 140 ms. Blood gas: pH 7.25, pCO2 4.5 kPa, bicarbonate 15 mmol/L. Which drug is most likely responsible?",
+    "opts": {
+     "A": "Amitriptyline",
+     "B": "Aspirin",
+     "C": "Clopidogrel",
+     "D": "Lamotrigine",
+     "E": "Paracetamol"
+    },
+    "key": "A",
+    "a": "Changed details: anticholinergic signs, a seizure, a broad QRS and metabolic acidosis without respiratory alkalosis. This is tricyclic antidepressant (amitriptyline) poisoning, which blocks sodium channels and widens the QRS; salicylate poisoning starts with respiratory alkalosis.",
+    "w": {
+     "A": "Correct: anticholinergic signs, seizures and a broad QRS are typical of tricyclic poisoning.",
+     "B": "Not this: salicylate causes hyperventilation with respiratory alkalosis, not a broad QRS.",
+     "C": "Not this: clopidogrel overdose causes bleeding.",
+     "D": "Not this: lamotrigine overdose can cause seizures and QRS widening, but not this anticholinergic picture.",
+     "E": "Not this: paracetamol is usually silent early."
+    },
+    "src": "TOXBASE: Tricyclic antidepressants; NPIS"
+   },
+   {
+    "id": "tw:950b296cdf-2",
+    "q": "A 2-year-old has taken his grandmother's amitriptyline. He is drowsy with dilated pupils and dry skin. Heart rate is 180/min, blood pressure is low for age and the ECG shows a broad QRS of 150 ms. Airway and breathing are supported. What is the most appropriate specific treatment?",
+    "opts": {
+     "A": "Intravenous sodium bicarbonate",
+     "B": "Intravenous flumazenil",
+     "C": "Intravenous amiodarone",
+     "D": "Intravenous physostigmine",
+     "E": "Oral activated charcoal only"
+    },
+    "key": "A",
+    "a": "Changed question: from which drug to how to treat it. In tricyclic poisoning with a broad QRS, arrhythmia or hypotension, intravenous sodium bicarbonate is given (alkalinisation and sodium load), even if the child is not acidotic.",
+    "w": {
+     "A": "Correct: sodium bicarbonate reverses the sodium-channel block and narrows the QRS.",
+     "B": "Not this: flumazenil can provoke seizures and is contraindicated in tricyclic poisoning.",
+     "C": "Not this: amiodarone prolongs the QT and is avoided here.",
+     "D": "Not this: physostigmine can cause asystole in tricyclic poisoning.",
+     "E": "Not this: charcoal does not treat established cardiotoxicity and is unsafe with reduced consciousness unless the airway is protected."
+    },
+    "src": "TOXBASE: Tricyclic antidepressants; NPIS; APLS"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:302d68c5d5",
+  "miss_q_short": "A baby born at 35 weeks is ventilated for respiratory distress on PIP 18 cmH2O, PEEP 5 cmH2O, rate 40/min, inspiratory t",
+  "rule": "CO2 = ventilation (tidal volume x rate); O2 = FiO2 and mean airway pressure. High CO2 with poor chest movement: raise PIP; high CO2 with good chest movement: raise rate; low CO2 with an over-expanded chest: lower PIP.",
+  "real_twins": [
+   "q:4ecd94c897",
+   "q:d5f7ee8f2b"
+  ],
+  "twists": [
+   {
+    "id": "tw:302d68c5d5-1",
+    "q": "A baby born at 35 weeks is ventilated for respiratory distress on PIP 18 cmH2O, PEEP 5 cmH2O, rate 40/min, inspiratory time 0.35 s, FiO2 0.30. Chest movement is good and air entry is equal. Blood gas: pH 7.22, PaCO2 8.0 kPa, PaO2 9.0 kPa, bicarbonate 25 mmol/L. Which single ventilator change is most appropriate?",
+    "opts": {
+     "A": "Increase the ventilator rate to 60 per minute",
+     "B": "Increase FiO2",
+     "C": "Increase the PEEP",
+     "D": "Increase the peak inspiratory pressure",
+     "E": "Increase the inspiratory time"
+    },
+    "key": "A",
+    "a": "Changed details: chest movement is now good and oxygenation is adequate. The tidal volume is enough, so the high CO2 is best corrected by increasing the rate (minute ventilation); raising PIP risks over-distension.",
+    "w": {
+     "A": "Correct: good chest movement with high CO2 and adequate O2 means increase the rate.",
+     "B": "Not this: oxygenation is already adequate and FiO2 does not lower CO2.",
+     "C": "Not this: higher PEEP improves oxygenation but may reduce tidal volume and raise CO2.",
+     "D": "Not this: tidal volume is already adequate, so more pressure risks volutrauma.",
+     "E": "Not this: longer inspiration shortens expiration and may trap gas."
+    },
+    "src": "Oxford Handbook of Neonatology; Rennie & Roberton's Textbook of Neonatology"
+   },
+   {
+    "id": "tw:302d68c5d5-2",
+    "q": "A baby born at 35 weeks is ventilated for respiratory distress on PIP 24 cmH2O, PEEP 5 cmH2O, rate 40/min, inspiratory time 0.35 s, FiO2 0.25. The chest is moving vigorously and looks over-expanded. Blood gas: pH 7.52, PaCO2 3.4 kPa, PaO2 11 kPa. Which single ventilator change is most appropriate?",
+    "opts": {
+     "A": "Increase the ventilator rate",
+     "B": "Reduce the peak inspiratory pressure",
+     "C": "Increase the peak inspiratory pressure",
+     "D": "Increase the PEEP",
+     "E": "Increase FiO2"
+    },
+    "key": "B",
+    "a": "Changed details: the chest is now over-expanded and the gas shows low CO2 (respiratory alkalosis). Tidal volume is too big, so reduce PIP; hypocapnia lowers cerebral blood flow and is linked with brain injury in preterm babies.",
+    "w": {
+     "A": "Not this: a higher rate would lower CO2 further.",
+     "B": "Correct: low CO2 with an over-expanded chest means too much tidal volume, so reduce PIP.",
+     "C": "Not this: more pressure would worsen over-ventilation and volutrauma.",
+     "D": "Not this: oxygenation is fine and the chest is already over-expanded, so more PEEP would worsen over-inflation.",
+     "E": "Not this: oxygenation is already adequate."
+    },
+    "src": "Oxford Handbook of Neonatology; Rennie & Roberton's Textbook of Neonatology"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:8f7a640491",
+  "miss_q_short": "An 8-year-old boy who lives on a farm has 5 days of high fever, cough and chest tightness. Chest X-ray shows a large rig",
+  "rule": "Parapneumonic effusion/empyema in UK children is most often Streptococcus pneumoniae (farm exposure is a distractor); pneumatoceles point to Staphylococcus aureus; a subacute illness with a TB contact points to Mycobacterium tuberculosis.",
+  "real_twins": [],
+  "twists": [
+   {
+    "id": "tw:8f7a640491-1",
+    "q": "A 4-month-old has had 3 days of fever and rapidly worsening breathing. Chest X-ray shows right-sided consolidation with several thin-walled air-filled cysts (pneumatoceles) and a pleural effusion. Which organism is the most likely cause?",
+    "opts": {
+     "A": "Staphylococcus aureus",
+     "B": "Mycoplasma pneumoniae",
+     "C": "Chlamydia psittaci",
+     "D": "Respiratory syncytial virus",
+     "E": "Coxiella burnetii"
+    },
+    "key": "A",
+    "a": "Changed details: the X-ray now shows pneumatoceles in a rapidly progressive pneumonia in a young infant. Pneumatoceles are the classic sign of Staphylococcus aureus pneumonia, which can also cause empyema and pyopneumothorax.",
+    "w": {
+     "A": "Correct: rapidly progressive pneumonia with pneumatoceles in an infant suggests Staphylococcus aureus.",
+     "B": "Not this: Mycoplasma affects older children and rarely forms pneumatoceles.",
+     "C": "Not this: psittacosis follows bird contact and does not cause pneumatoceles.",
+     "D": "Not this: RSV causes bronchiolitis, not pneumatoceles with effusion.",
+     "E": "Not this: Q fever is rare in infants and does not cause pneumatoceles."
+    },
+    "src": "BTS Guidelines for the management of community acquired pneumonia in children (2011); Illustrated Textbook of Paediatrics (Lissauer)"
+   },
+   {
+    "id": "tw:8f7a640491-2",
+    "q": "An 8-year-old boy has had 6 weeks of cough, evening fevers, night sweats and weight loss. His grandfather, who lives with the family, was recently diagnosed with pulmonary tuberculosis. Chest X-ray shows a moderate right pleural effusion and right hilar lymphadenopathy. Which organism is the most likely cause?",
+    "opts": {
+     "A": "Streptococcus pneumoniae",
+     "B": "Mycobacterium tuberculosis",
+     "C": "Mycoplasma pneumoniae",
+     "D": "Coxiella burnetii",
+     "E": "Staphylococcus aureus"
+    },
+    "key": "B",
+    "a": "Changed details: a subacute 6-week illness with systemic symptoms, hilar lymphadenopathy and a household TB contact. These point to tuberculous pleural effusion; Streptococcus pneumoniae causes acute pneumonia with effusion over days.",
+    "w": {
+     "A": "Not this: pneumococcal effusion follows an acute pneumonia, not a 6-week illness with night sweats.",
+     "B": "Correct: subacute illness, hilar nodes, effusion and a household TB contact point to tuberculosis.",
+     "C": "Not this: Mycoplasma causes an acute illness, without hilar nodes and weight loss.",
+     "D": "Not this: Q fever needs animal exposure and rarely causes effusion.",
+     "E": "Not this: Staphylococcus aureus causes an acute, severe illness."
+    },
+    "src": "NICE NG33 Tuberculosis; Illustrated Textbook of Paediatrics (Lissauer)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:7b6aee283d",
+  "miss_q_short": "A 9-month-old with an open fontanelle has a focal seizure that stops with diazepam. Two hours later he is still drowsy, ",
+  "rule": "Reduced consciousness or focal signs after a seizure need urgent CT head; cranial ultrasound cannot exclude subdural or peripheral lesions; lumbar puncture is done only when there are no signs of raised intracranial pressure.",
+  "real_twins": [
+   "q:5fbf8fc247"
+  ],
+  "twists": [
+   {
+    "id": "tw:7b6aee283d-1",
+    "q": "A 4-month-old is brought in after an episode of apnoea at home. He is pale and unresponsive with a full anterior fontanelle, and fundoscopy shows multiple retinal haemorrhages. He is intubated and stabilised. A bedside cranial ultrasound is reported as normal. What is the most appropriate next investigation?",
+    "opts": {
+     "A": "MRI brain",
+     "B": "Skeletal survey",
+     "C": "CT head",
+     "D": "Repeat cranial ultrasound in 24 hours",
+     "E": "Lumbar puncture"
+    },
+    "key": "C",
+    "a": "Changed detail: suspected abusive head trauma rather than a seizure, but the answer stays the same. A normal cranial ultrasound does not exclude subdural haemorrhage, so an unresponsive infant needs an urgent CT head; skeletal survey and MRI follow.",
+    "w": {
+     "A": "Not this: MRI is useful later but CT is quicker and safer in an unstable child.",
+     "B": "Not this: skeletal survey is needed but is not the most urgent test.",
+     "C": "Correct: an unresponsive infant with suspected head injury needs an urgent CT head, as ultrasound can miss subdurals.",
+     "D": "Not this: waiting delays diagnosis of a treatable bleed.",
+     "E": "Not this: LP is contraindicated with reduced consciousness."
+    },
+    "src": "RCR/RCPCH: The radiological investigation of suspected physical abuse in children (2017); NICE NG232 Head injury"
+   },
+   {
+    "id": "tw:7b6aee283d-2",
+    "q": "A 9-month-old has a temperature of 39.5 C. She is irritable and inconsolable, crying more when she is handled, but she is fully conscious. There is no seizure, no focal neurological sign, no rash, and her blood pressure and heart rate are normal for age. There is no obvious source of fever. CRP is 110 mg/L, urine dipstick and microscopy are negative, and blood cultures have been taken. What is the most appropriate next investigation?",
+    "opts": {
+     "A": "Electroencephalogram",
+     "B": "Lumbar puncture",
+     "C": "CT head",
+     "D": "Skeletal survey",
+     "E": "Cranial ultrasound"
+    },
+    "key": "B",
+    "a": "Changed details: no seizure, and normal consciousness without focal signs. A febrile infant with no source, a high CRP and irritability when handled may have meningitis, so lumbar puncture is indicated. It is safe because there are no signs of raised intracranial pressure, so imaging is not needed first.",
+    "w": {
+     "A": "Not this: there has been no seizure.",
+     "B": "Correct: a febrile infant with no source and features suggesting meningitis, with no contraindication, needs lumbar puncture.",
+     "C": "Not this: imaging is needed before LP only if there are signs of raised pressure or focal signs.",
+     "D": "Not this: there are no features of abuse.",
+     "E": "Not this: ultrasound does not exclude meningitis."
+    },
+    "src": "NICE NG143 Fever in under 5s; NICE NG240 Bacterial meningitis and meningococcal disease"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:cb415f5b5c",
+  "miss_q_short": "A 4-month-old infant had a fever of 38.5-39 °C and poor feeding for 3 days but remained alert. When the fever settled, a",
+  "rule": "High fever for days then rash as the fever settles in an infant = roseola (HHV-6); slapped cheek then lacy limb rash = parvovirus B19; prodrome of cough, coryza, conjunctivitis with rash at fever peak = measles.",
+  "real_twins": [
+   "q:b7533cc807"
+  ],
+  "twists": [
+   {
+    "id": "tw:cb415f5b5c-1",
+    "q": "A 6-year-old has had a mild cold for a few days. She now has bright red cheeks, and 2 days later a lacy, reticular rash appears on her arms and thighs. She is well and afebrile. What is the most likely causative organism?",
+    "opts": {
+     "A": "Parvovirus B19",
+     "B": "Measles virus",
+     "C": "Human herpesvirus 6",
+     "D": "Rubella virus",
+     "E": "Enterovirus (coxsackievirus A16)"
+    },
+    "key": "A",
+    "a": "Changed details: an older child with slapped cheeks followed by a lacy limb rash, with no high fever. This is erythema infectiosum (fifth disease) from parvovirus B19; roseola is a disease of infants with high fever before the rash.",
+    "w": {
+     "A": "Correct: slapped cheeks followed by a lacy rash on the limbs is parvovirus B19.",
+     "B": "Not this: measles has high fever, cough, coryza and conjunctivitis.",
+     "C": "Not this: HHV-6 causes roseola in infants, with high fever before the rash.",
+     "D": "Not this: rubella causes a fine rash with lymphadenopathy, and is rare after MMR.",
+     "E": "Not this: coxsackievirus A16 causes oral ulcers and vesicles on hands and feet."
+    },
+    "src": "NICE CKS Parvovirus B19 infection; Illustrated Textbook of Paediatrics (Lissauer)"
+   },
+   {
+    "id": "tw:cb415f5b5c-2",
+    "q": "An unimmunised 15-month-old has had 4 days of high fever, cough, runny nose and red eyes. Today a maculopapular rash appeared behind the ears and is spreading down the body, while the fever remains high. Small white spots are seen on the buccal mucosa. What is the most likely causative organism?",
+    "opts": {
+     "A": "Parvovirus B19",
+     "B": "Measles virus",
+     "C": "Human herpesvirus 6",
+     "D": "Rubella virus",
+     "E": "Enterovirus (coxsackievirus A16)"
+    },
+    "key": "B",
+    "a": "Changed details: a prodrome of cough, coryza and conjunctivitis, and the rash appears while the fever is still high (not as it settles). With Koplik spots in an unimmunised child this is measles, which is a notifiable disease.",
+    "w": {
+     "A": "Not this: parvovirus gives slapped cheeks with little fever.",
+     "B": "Correct: cough, coryza, conjunctivitis, Koplik spots and a rash spreading from behind the ears at peak fever is measles.",
+     "C": "Not this: in roseola the rash appears as the fever settles.",
+     "D": "Not this: rubella is milder, with lymphadenopathy and no Koplik spots.",
+     "E": "Not this: coxsackievirus causes vesicles on hands, feet and mouth."
+    },
+    "src": "UKHSA Green Book chapter 21 (Measles); NICE CKS Measles"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:97c6bdac28",
+  "miss_q_short": "A term baby, after a pregnancy complicated by polyhydramnios, had Apgar scores of 1 at 5 minutes and 4 at 10 minutes and",
+  "rule": "Neonatal hypotonia: look at the mother. Grip myotonia/learning difficulty = congenital myotonic dystrophy (maternal transmission); maternal fatigable ptosis/diplopia = transient neonatal myasthenia; reflexes present + hypogonadism with no maternal signs = Prader-Willi.",
+  "real_twins": [
+   "q:94b520ac0e",
+   "q:011d404a65"
+  ],
+  "twists": [
+   {
+    "id": "tw:97c6bdac28-1",
+    "q": "A term baby is floppy with a weak suck, poor feeding and a weak cry from a few hours after birth, and needs nasogastric feeds. His mother has had drooping eyelids and double vision that worsen through the day for the past year. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Spinal muscular atrophy type 1",
+     "B": "Hypoxic-ischaemic encephalopathy",
+     "C": "Transient neonatal myasthenia gravis",
+     "D": "Prader-Willi syndrome",
+     "E": "Congenital myotonic dystrophy"
+    },
+    "key": "C",
+    "a": "Changed detail: the mother now has fatigable ptosis and diplopia (myasthenia gravis) rather than grip myotonia. Maternal acetylcholine receptor antibodies cross the placenta and cause transient neonatal myasthenia, which usually resolves over weeks.",
+    "w": {
+     "A": "Not this: SMA has tongue fasciculations and is not linked to maternal symptoms.",
+     "B": "Not this: there is no history of perinatal asphyxia.",
+     "C": "Correct: a floppy baby of a mother with fatigable ptosis and diplopia has transient neonatal myasthenia.",
+     "D": "Not this: Prader-Willi is not linked to maternal neuromuscular symptoms.",
+     "E": "Not this: myotonic dystrophy mothers have grip myotonia, not fatigable ptosis and diplopia."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   },
+   {
+    "id": "tw:97c6bdac28-2",
+    "q": "A term baby boy is very floppy from birth with a weak suck needing nasogastric feeds. Tendon reflexes are present and there are no tongue fasciculations. He has bilateral undescended testes and a small scrotum. Pregnancy had reduced fetal movements. His mother is well with normal grip release. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Spinal muscular atrophy type 1",
+     "B": "Prader-Willi syndrome",
+     "C": "Congenital myasthenic syndrome",
+     "D": "Transient neonatal myasthenia gravis",
+     "E": "Congenital myotonic dystrophy"
+    },
+    "key": "B",
+    "a": "Changed details: the mother is unaffected and the baby has hypogonadism with reflexes present. Severe central hypotonia, poor suck and undescended testes suggest Prader-Willi syndrome (15q11-q13, confirmed by methylation testing).",
+    "w": {
+     "A": "Not this: SMA gives areflexia and tongue fasciculations.",
+     "B": "Correct: severe neonatal hypotonia, poor suck, reflexes present and undescended testes suggest Prader-Willi.",
+     "C": "Not this: congenital myasthenic syndrome gives fatigable weakness, often with ptosis, not hypogonadism.",
+     "D": "Not this: the mother has no myasthenia.",
+     "E": "Not this: congenital myotonic dystrophy almost always comes from an affected mother."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:a60202da2e",
+  "miss_q_short": "A 3-year-old boy suddenly collapsed while running and regained consciousness within 2 minutes. He is now well with a nor",
+  "rule": "Exertional syncope: read the ECG. Long QTc with abnormal T waves = long QT syndrome; short PR + delta wave = WPW; coved ST elevation in V1-V2 = Brugada (worse with fever).",
+  "real_twins": [
+   "q:32fed05421"
+  ],
+  "twists": [
+   {
+    "id": "tw:a60202da2e-1",
+    "q": "A 10-year-old girl has had several episodes of sudden palpitations, and fainted once while playing football. She is now well with a normal examination. Her ECG shows sinus rhythm, a PR interval of 80 ms, a slurred upstroke to the QRS (delta wave), a QRS of 120 ms and a normal QTc. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Congenital long QT syndrome",
+     "B": "Mobitz type II second-degree heart block",
+     "C": "Hypertrophic cardiomyopathy",
+     "D": "Wolff-Parkinson-White syndrome",
+     "E": "Brugada syndrome"
+    },
+    "key": "D",
+    "a": "Changed details: the ECG now shows a short PR and delta wave with a normal QTc. This is ventricular pre-excitation through an accessory pathway (Wolff-Parkinson-White), which causes re-entrant tachycardia and needs cardiology referral.",
+    "w": {
+     "A": "Not this: the QTc is normal.",
+     "B": "Not this: Mobitz II shows dropped QRS complexes, not a short PR.",
+     "C": "Not this: HCM shows large voltages and repolarisation changes, not a delta wave.",
+     "D": "Correct: short PR, delta wave and broad QRS is Wolff-Parkinson-White.",
+     "E": "Not this: Brugada shows coved ST elevation in V1-V2."
+    },
+    "src": "ESC 2019 Guidelines for the management of supraventricular tachycardia; Illustrated Textbook of Paediatrics (Lissauer)"
+   },
+   {
+    "id": "tw:a60202da2e-2",
+    "q": "A 12-year-old boy fainted while febrile with influenza. His uncle died suddenly in his sleep aged 30. He is now well with a normal examination and normal electrolytes. His ECG shows a QTc of 420 ms and coved ST elevation of more than 2 mm with T-wave inversion in V1 and V2. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Congenital long QT syndrome",
+     "B": "Mobitz type II second-degree heart block",
+     "C": "Hypertrophic cardiomyopathy",
+     "D": "Wolff-Parkinson-White syndrome",
+     "E": "Brugada syndrome"
+    },
+    "key": "E",
+    "a": "Changed details: syncope with fever, a family history of sudden death at rest or sleep, and coved ST elevation in V1-V2 with a normal QTc. This is Brugada syndrome; fever unmasks the ECG pattern and triggers arrhythmia, so fever should be treated promptly.",
+    "w": {
+     "A": "Not this: the QTc is normal.",
+     "B": "Not this: there are no dropped beats.",
+     "C": "Not this: HCM causes exertional symptoms and large voltages.",
+     "D": "Not this: there is no short PR or delta wave.",
+     "E": "Correct: coved ST elevation in V1-V2 with syncope during fever and family sudden death is Brugada syndrome."
+    },
+    "src": "European Society of Cardiology 2022 guidelines for ventricular arrhythmias and prevention of sudden cardiac death"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:e89b01db4e",
+  "miss_q_short": "An 8-month-old Afro-Caribbean boy presents with facial twitching and stiffness of the arms. He has been exclusively brea",
+  "rule": "Hypocalcaemia: check phosphate and PTH. Low phosphate + high ALP = vitamin D deficiency (secondary hyperparathyroidism); high phosphate + low PTH = hypoparathyroidism (think 22q11.2 deletion); high phosphate + high PTH = pseudohypoparathyroidism.",
+  "real_twins": [
+   "q:93f35a5dff",
+   "q:d6478585fd"
+  ],
+  "twists": [
+   {
+    "id": "tw:e89b01db4e-1",
+    "q": "An 8-month-old boy has a generalised seizure. He had surgery for truncus arteriosus as a neonate and has a cleft palate. He takes vitamin D supplements. Calcium 1.6 mmol/L, phosphate high, alkaline phosphatase normal, parathyroid hormone low. What is the most likely underlying diagnosis?",
+    "opts": {
+     "A": "Vitamin D deficiency",
+     "B": "22q11.2 deletion syndrome",
+     "C": "Pseudohypoparathyroidism",
+     "D": "Williams syndrome",
+     "E": "Hypomagnesaemia"
+    },
+    "key": "B",
+    "a": "Changed details: phosphate is now high with a low PTH, and he has a conotruncal heart defect and cleft palate. This is hypoparathyroidism due to 22q11.2 deletion (DiGeorge) syndrome; vitamin D deficiency gives low phosphate, raised ALP and raised PTH.",
+    "w": {
+     "A": "Not this: vitamin D deficiency gives low phosphate, high ALP and high PTH.",
+     "B": "Correct: hypocalcaemia with high phosphate and low PTH, plus a conotruncal defect and cleft palate, is 22q11.2 deletion.",
+     "C": "Not this: pseudohypoparathyroidism has a high PTH.",
+     "D": "Not this: Williams syndrome causes hypercalcaemia.",
+     "E": "Not this: hypomagnesaemia does not explain the heart defect and cleft palate."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   },
+   {
+    "id": "tw:e89b01db4e-2",
+    "q": "A 7-year-old girl has had tingling and muscle cramps. She is short and has a round face, and her fourth and fifth metacarpals are short. Calcium 1.8 mmol/L, phosphate high, alkaline phosphatase normal, parathyroid hormone high, 25-hydroxyvitamin D normal, renal function normal. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Hypoparathyroidism",
+     "B": "22q11.2 deletion syndrome",
+     "C": "Pseudohypoparathyroidism",
+     "D": "Vitamin D deficiency",
+     "E": "Hypomagnesaemia"
+    },
+    "key": "C",
+    "a": "Changed details: phosphate is high but PTH is also high, with normal vitamin D and renal function, plus short fourth and fifth metacarpals. This is end-organ resistance to PTH: pseudohypoparathyroidism with Albright hereditary osteodystrophy.",
+    "w": {
+     "A": "Not this: hypoparathyroidism has a low PTH.",
+     "B": "Not this: 22q11.2 deletion causes hypoparathyroidism with a low PTH.",
+     "C": "Correct: low calcium, high phosphate and high PTH with short metacarpals is pseudohypoparathyroidism.",
+     "D": "Not this: vitamin D deficiency gives low phosphate and a normal 25-hydroxyvitamin D is against it.",
+     "E": "Not this: hypomagnesaemia gives low or inappropriately normal PTH."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:60680ed98a",
+  "miss_q_short": "In a randomised controlled trial, pregnant women from 36 weeks and their infants until 6 months received a daily probiot",
+  "rule": "Judge each outcome by its own 95% CI: an odds ratio CI that includes 1 means no significant effect; wholly below 1 means reduced odds, wholly above 1 means increased odds. A significant secondary outcome does not rescue a negative primary outcome.",
+  "real_twins": [
+   "q:54203e4aa9"
+  ],
+  "twists": [
+   {
+    "id": "tw:60680ed98a-1",
+    "q": "In a randomised controlled trial, pregnant women from 36 weeks and their infants until 6 months received a daily probiotic or placebo. Primary outcome: eczema diagnosed by 2 years (odds ratio 0.60, 95% confidence interval 0.42 to 0.86). Secondary outcome: skin prick sensitisation by 2 years (odds ratio 0.95, 95% CI 0.65 to 1.38). Which conclusion is supported?",
+    "opts": {
+     "A": "The probiotic reduced the odds of eczema by 2 years",
+     "B": "The probiotic reduced skin prick sensitisation",
+     "C": "The probiotic increased the odds of eczema",
+     "D": "Neither outcome was affected",
+     "E": "The probiotic prevented eczema by reducing sensitisation"
+    },
+    "key": "A",
+    "a": "Changed detail: the primary outcome confidence interval now lies wholly below 1, and the secondary outcome interval crosses 1. So the probiotic significantly reduced the odds of eczema, but there was no evidence of an effect on sensitisation.",
+    "w": {
+     "A": "Correct: OR 0.60 with a CI wholly below 1 shows significantly reduced odds of eczema.",
+     "B": "Not this: the sensitisation CI (0.65 to 1.38) includes 1.",
+     "C": "Not this: an odds ratio below 1 means reduced, not increased, odds.",
+     "D": "Not this: the primary outcome CI excludes 1.",
+     "E": "Not this: sensitisation was not reduced, so it cannot explain the effect."
+    },
+    "src": "Petrie A, Sabin C. Medical Statistics at a Glance (confidence intervals and odds ratios); RCPCH MRCPCH AKP syllabus (research and statistics)"
+   },
+   {
+    "id": "tw:60680ed98a-2",
+    "q": "In a randomised controlled trial, pregnant women from 36 weeks and their infants until 6 months received a daily probiotic or placebo. Primary outcome: eczema diagnosed by 2 years (odds ratio 1.45, 95% confidence interval 1.05 to 2.00). Secondary outcome: skin prick sensitisation by 2 years (odds ratio 0.52, 95% CI 0.30 to 0.89). Which conclusion is supported?",
+    "opts": {
+     "A": "The probiotic did not affect eczema by 2 years",
+     "B": "The probiotic increased the odds of eczema by 2 years",
+     "C": "The probiotic reduced eczema by 2 years",
+     "D": "Probiotic infants were more likely to be sensitised",
+     "E": "Reduced sensitisation shows the probiotic is beneficial overall"
+    },
+    "key": "B",
+    "a": "Changed detail: the primary outcome confidence interval now lies wholly above 1. This means significantly increased odds of eczema in the probiotic group, despite the reduced sensitisation (a secondary outcome).",
+    "w": {
+     "A": "Not this: the primary CI (1.05 to 2.00) excludes 1, so there is a significant effect.",
+     "B": "Correct: an odds ratio CI wholly above 1 shows significantly increased odds of eczema.",
+     "C": "Not this: an odds ratio above 1 means increased, not reduced, odds.",
+     "D": "Not this: sensitisation odds were reduced (OR 0.52).",
+     "E": "Not this: a secondary outcome cannot outweigh harm on the primary outcome."
+    },
+    "src": "Petrie A, Sabin C. Medical Statistics at a Glance (confidence intervals and odds ratios); RCPCH MRCPCH AKP syllabus (research and statistics)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:13ad1a061a",
+  "miss_q_short": "A 6-week-old boy has prolonged conjugated jaundice and is sleepy. He does not fix on or follow faces and has a roving ny",
+  "rule": "Prolonged conjugated jaundice + hypoglycaemia + micropenis = hypopituitarism; add poor fixation/roving nystagmus = septo-optic dysplasia. Cataracts + E. coli sepsis = galactosaemia; unconjugated jaundice + constipation + large tongue = hypothyroidism.",
+  "real_twins": [
+   "q:27e2b1d1a5",
+   "q:726552e0e7"
+  ],
+  "twists": [
+   {
+    "id": "tw:13ad1a061a-1",
+    "q": "A 3-week-old girl has prolonged conjugated jaundice, vomiting and poor weight gain since milk feeds began, and is now drowsy with E. coli grown from blood culture. The red reflexes are absent in both eyes. The liver is enlarged and urine is positive for reducing substances. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Galactosaemia",
+     "B": "Congenital hypothyroidism",
+     "C": "Kernicterus",
+     "D": "Congenital toxoplasmosis",
+     "E": "Septo-optic dysplasia"
+    },
+    "key": "A",
+    "a": "Changed details: absent red reflexes (cataracts), E. coli sepsis, hepatomegaly and urinary reducing substances, with no micropenis or nystagmus. This is classical galactosaemia (GALT deficiency); galactose must be stopped immediately while confirming the diagnosis.",
+    "w": {
+     "A": "Correct: cataracts, E. coli sepsis, liver disease and reducing substances after milk feeds suggest galactosaemia.",
+     "B": "Not this: hypothyroidism gives unconjugated jaundice and does not cause cataracts or sepsis.",
+     "C": "Not this: kernicterus follows severe unconjugated jaundice.",
+     "D": "Not this: toxoplasmosis causes chorioretinitis and intracranial calcification.",
+     "E": "Not this: septo-optic dysplasia has normal red reflexes with poor fixation."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   },
+   {
+    "id": "tw:13ad1a061a-2",
+    "q": "A 6-week-old boy has prolonged jaundice and is sleepy and slow to feed. His parents declined newborn bloodspot screening. He is constipated, has a large tongue, a hoarse cry and an umbilical hernia. He fixes and follows faces, the red reflexes are normal and the genitalia are normal. Split bilirubin shows a mainly unconjugated hyperbilirubinaemia. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Galactosaemia",
+     "B": "Congenital hypothyroidism",
+     "C": "Kernicterus",
+     "D": "Congenital toxoplasmosis",
+     "E": "Septo-optic dysplasia"
+    },
+    "key": "B",
+    "a": "Changed details: normal vision and genitalia, unconjugated jaundice, constipation, macroglossia and umbilical hernia. This is congenital hypothyroidism; most cases are now detected by newborn bloodspot screening, but a missed or late case still presents like this.",
+    "w": {
+     "A": "Not this: galactosaemia gives conjugated jaundice, cataracts and sepsis.",
+     "B": "Correct: prolonged unconjugated jaundice with constipation, large tongue and umbilical hernia is congenital hypothyroidism.",
+     "C": "Not this: kernicterus causes abnormal tone and posture after severe neonatal jaundice.",
+     "D": "Not this: toxoplasmosis causes chorioretinitis and calcification.",
+     "E": "Not this: septo-optic dysplasia causes poor fixation and conjugated jaundice."
+    },
+    "src": "UKHSA/NHS England: Newborn blood spot screening programme handbook; Illustrated Textbook of Paediatrics (Lissauer)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:3b68ec19da",
+  "miss_q_short": "A 3-month-old girl has had floppiness and poor feeding since birth. She has an alert facial expression, frog-leg posture",
+  "rule": "Floppy infant: alert face + areflexia + tongue fasciculations + bell-shaped chest = SMA type 1 (anterior horn cell). Facial weakness + tented lip + affected mother = congenital myotonic dystrophy. Acute descending weakness with constipation and dilated pupils = infant botulism.",
+  "real_twins": [
+   "q:092a2c564a"
+  ],
+  "twists": [
+   {
+    "id": "tw:3b68ec19da-1",
+    "q": "A 3-month-old girl has had floppiness and poor feeding since birth and needed ventilation for 3 weeks after delivery. She has bilateral facial weakness with a tented, inverted V-shaped upper lip, hypotonia and bilateral talipes. Reflexes are reduced and there are no tongue fasciculations. Her mother has difficulty letting go after a handshake. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Prader-Willi syndrome",
+     "B": "Congenital myotonic dystrophy type 1",
+     "C": "Infant botulism",
+     "D": "Duchenne muscular dystrophy",
+     "E": "Spinal muscular atrophy type 1"
+    },
+    "key": "B",
+    "a": "Changed details: facial weakness with a tented upper lip, talipes, no fasciculations and a mother with grip myotonia. This is congenital myotonic dystrophy, inherited from an affected mother; SMA type 1 has a bright, alert face and tongue fasciculations.",
+    "w": {
+     "A": "Not this: Prader-Willi does not cause facial weakness, talipes or maternal myotonia.",
+     "B": "Correct: facial weakness, tented lip, talipes and maternal grip myotonia point to congenital myotonic dystrophy.",
+     "C": "Not this: botulism is acute, not present from birth.",
+     "D": "Not this: Duchenne does not cause neonatal floppiness.",
+     "E": "Not this: SMA type 1 spares the face and has tongue fasciculations."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics"
+   },
+   {
+    "id": "tw:3b68ec19da-2",
+    "q": "A previously well 4-month-old boy has had 3 days of constipation, then a weak cry, poor suck and drooling. He is floppy with ptosis, dilated sluggishly reactive pupils and reduced reflexes; weakness is spreading down from his face. He is afebrile and alert. His parents have been dipping his dummy in honey. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Prader-Willi syndrome",
+     "B": "Congenital myotonic dystrophy type 1",
+     "C": "Infant botulism",
+     "D": "Guillain-Barre syndrome",
+     "E": "Spinal muscular atrophy type 1"
+    },
+    "key": "C",
+    "a": "Changed details: acute onset in a previously well baby, starting with constipation, with bulbar weakness, ptosis, dilated pupils and descending weakness after honey exposure. This is infant botulism; SMA type 1 is present from early infancy and spares the pupils and face.",
+    "w": {
+     "A": "Not this: Prader-Willi hypotonia is present from birth.",
+     "B": "Not this: congenital myotonic dystrophy is present from birth.",
+     "C": "Correct: acute descending weakness with constipation, ptosis and dilated pupils after honey is infant botulism.",
+     "D": "Not this: Guillain-Barre causes ascending weakness and spares the pupils.",
+     "E": "Not this: SMA does not cause ptosis, dilated pupils or constipation."
+    },
+    "src": "UKHSA: Botulism: clinical and public health management (GOV.UK); Illustrated Textbook of Paediatrics (Lissauer)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:1f8ededa4a",
+  "miss_q_short": "A 5-year-old boy is found drowsy and sweaty in the morning, having refused his evening meal. Blood glucose is 2.4 mmol/L",
+  "rule": "Hypoglycaemia: check ketones (and liver). High ketones + well + normal liver = ketotic hypoglycaemia; low ketones with high free fatty acids = fatty acid oxidation defect (MCAD); low ketones with low free fatty acids = hyperinsulinism; big liver + lactic acidosis = glycogen storage disease type 1.",
+  "real_twins": [
+   "q:4976265b59",
+   "q:263577e3db"
+  ],
+  "twists": [
+   {
+    "id": "tw:1f8ededa4a-1",
+    "q": "A 14-month-old boy, born abroad without newborn screening, becomes drowsy after 18 hours of poor intake during a viral illness. Blood glucose is 2.1 mmol/L and blood ketones are 0.2 mmol/L. Free fatty acids are raised, and insulin is undetectable. There is mild hepatomegaly. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Hyperinsulinism",
+     "B": "Exogenous insulin administration",
+     "C": "Ketotic hypoglycaemia",
+     "D": "Medium-chain acyl-CoA dehydrogenase deficiency",
+     "E": "Glycogen storage disease type 1"
+    },
+    "key": "D",
+    "a": "Changed details: ketones are now inappropriately low after fasting, with high free fatty acids and suppressed insulin. Fat is released but cannot be turned into ketones, which points to a fatty acid oxidation defect such as MCAD deficiency; hyperinsulinism also gives low ketones but suppresses free fatty acids.",
+    "w": {
+     "A": "Not this: hyperinsulinism suppresses free fatty acids and insulin would be detectable.",
+     "B": "Not this: exogenous insulin gives detectable insulin and low free fatty acids.",
+     "C": "Not this: ketotic hypoglycaemia has high ketones.",
+     "D": "Correct: hypoketotic hypoglycaemia with high free fatty acids after fasting suggests MCAD deficiency.",
+     "E": "Not this: GSD type 1 causes hypoglycaemia after short fasts with marked hepatomegaly and lactic acidosis."
+    },
+    "src": "BIMDG emergency guidelines (MCAD deficiency); Ghosh A et al, Arch Dis Child 2016 (hypoglycaemia in children)"
+   },
+   {
+    "id": "tw:1f8ededa4a-2",
+    "q": "A 6-month-old girl becomes sweaty and irritable 3 to 4 hours after each feed. She has a round 'doll-like' face and a large liver felt 6 cm below the costal margin, without splenomegaly. Blood glucose 2.0 mmol/L, lactate 6.5 mmol/L, triglycerides and urate raised. What is the most likely diagnosis?",
+    "opts": {
+     "A": "Hyperinsulinism",
+     "B": "Exogenous insulin administration",
+     "C": "Ketotic hypoglycaemia",
+     "D": "Medium-chain acyl-CoA dehydrogenase deficiency",
+     "E": "Glycogen storage disease type 1"
+    },
+    "key": "E",
+    "a": "Changed details: hypoglycaemia after only a short fast, a big liver, lactic acidosis, high triglycerides and urate. This is glycogen storage disease type 1 (glucose-6-phosphatase deficiency), which cannot release glucose from glycogen; ketotic hypoglycaemia occurs in well toddlers with a normal liver.",
+    "w": {
+     "A": "Not this: hyperinsulinism does not cause a big liver or lactic acidosis.",
+     "B": "Not this: exogenous insulin does not cause hepatomegaly.",
+     "C": "Not this: ketotic hypoglycaemia occurs after longer fasts with a normal liver.",
+     "D": "Not this: MCAD presents after prolonged fasting, without lactic acidosis and gross hepatomegaly.",
+     "E": "Correct: short-fast hypoglycaemia with big liver, lactic acidosis, hyperlipidaemia and high urate is GSD type 1."
+    },
+    "src": "Illustrated Textbook of Paediatrics (Lissauer); Ghosh A et al, Arch Dis Child 2016 (hypoglycaemia in children)"
+   }
+  ]
+ },
+ {
+  "miss_id": "q:86e80959a2",
+  "miss_q_short": "A 15-year-old girl has had 4 weeks of bilateral frontal headache, worse lying down and at night. Her BMI is above the 98",
+  "rule": "Papilloedema: first urgent MRI with MR venography to exclude mass and venous sinus thrombosis; if normal, lumbar puncture with opening pressure confirms IIH; then treat with weight management and acetazolamide.",
+  "real_twins": [
+   "q:d14b9f790c",
+   "q:076a77a7b0"
+  ],
+  "twists": [
+   {
+    "id": "tw:86e80959a2-1",
+    "q": "A 15-year-old girl has had 4 weeks of bilateral frontal headache, worse lying down and at night. She takes the combined oral contraceptive pill. Her BMI is above the 98th centile. Fundoscopy shows bilateral papilloedema; visual acuity and fields are normal, and neurological examination is otherwise normal. No imaging has been done. What is the most appropriate next investigation?",
+    "opts": {
+     "A": "Start acetazolamide without further investigation",
+     "B": "Urgent MRI brain with MR venography",
+     "C": "Lumbar puncture with opening pressure measurement",
+     "D": "Stop the pill and review in 4 weeks",
+     "E": "Electroencephalogram"
+    },
+    "key": "B",
+    "a": "Changed detail: no imaging has been done yet. Papilloedema needs urgent neuroimaging with venography first to exclude a mass, hydrocephalus and venous sinus thrombosis (a risk with the combined pill); lumbar puncture comes only after normal imaging.",
+    "w": {
+     "A": "Not this: treatment before diagnosis could miss a tumour or venous thrombosis.",
+     "B": "Correct: papilloedema needs urgent MRI with MR venography before any lumbar puncture.",
+     "C": "Not this: LP before imaging is unsafe if there is a mass lesion.",
+     "D": "Not this: papilloedema needs urgent investigation, not a wait.",
+     "E": "Not this: EEG does not help with headache and papilloedema."
+    },
+    "src": "Mollan SP et al, Idiopathic intracranial hypertension: consensus guidelines, J Neurol Neurosurg Psychiatry 2018; NICE NG127 Suspected neurological conditions"
+   },
+   {
+    "id": "tw:86e80959a2-2",
+    "q": "A 15-year-old girl with a BMI above the 98th centile has headaches and bilateral papilloedema. MRI brain with MR venography is normal. Lumbar puncture, lying on her side, shows an opening pressure of 35 cmH2O with normal CSF constituents. Visual acuity and fields are normal. What is the most appropriate next step?",
+    "opts": {
+     "A": "Urgent ventriculoperitoneal shunt",
+     "B": "Start acetazolamide with a weight management programme",
+     "C": "Start oral prednisolone",
+     "D": "Repeat lumbar puncture every week as the main treatment",
+     "E": "Reassure; no treatment needed as vision is normal"
+    },
+    "key": "B",
+    "a": "Changed detail: the diagnosis of idiopathic intracranial hypertension is now confirmed, so the question becomes treatment. With vision not threatened, first-line care is weight management plus acetazolamide, with regular visual monitoring; surgery is for vision-threatening disease.",
+    "w": {
+     "A": "Not this: CSF diversion is for vision-threatening or treatment-resistant IIH.",
+     "B": "Correct: confirmed IIH without visual threat is treated with weight management and acetazolamide.",
+     "C": "Not this: steroids are not recommended for IIH treatment.",
+     "D": "Not this: repeated lumbar punctures are not a recommended treatment.",
+     "E": "Not this: untreated IIH can cause permanent visual loss, so it needs treatment and monitoring."
+    },
+    "src": "Mollan SP et al, Idiopathic intracranial hypertension: consensus guidelines, J Neurol Neurosurg Psychiatry 2018"
+   }
+  ]
+ }
+]

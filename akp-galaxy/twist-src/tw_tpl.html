@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twist check</title>
+<style>
+:root{color-scheme:dark;--bg:#060a17;--panel:#0e1426;--line:#1f2a44;--ink:#e8ecf7;--mut:#93a0bd;--hi:#ffd27a;--ok:#7be0a8;--bad:#ff9a85;--blue:#a8d8ff;--tw:#c9a2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button.pri{background:var(--hi);color:#1a1300;border-color:var(--hi);font-weight:700}
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.sc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.sc b{font-size:19px}.sc.real b{color:var(--ok)}.sc.tw b{color:var(--tw)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--hi)}
+.lab{display:inline-block;font-size:13px;border-radius:6px;padding:2px 8px;margin-bottom:8px;font-weight:600}
+.lab.real{background:#12341f;color:var(--ok)}.lab.twist{background:#2a1a40;color:var(--tw)}
+.rule{background:#1b2440;border-left:4px solid var(--hi);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-size:18px;margin:4px 0 12px}.opt{display:block;width:100%;text-align:left;margin:6px 0;border-radius:10px}
+.opt.ok{border-color:var(--ok);background:#12341f}.opt.bad{border-color:var(--bad);background:#3a1712}
+.why{font-size:14px;color:var(--mut);margin:2px 0 0 4px}.ans{margin-top:12px;background:#0b1020;border-radius:10px;padding:10px 12px;font-size:15px}
+.src{font-size:12px;color:var(--mut);margin-top:6px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button.on{background:var(--hi);color:#1a1300}
+.ml{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:15px}
+.hint{font-size:14px;color:var(--mut)}
+</style></head><body><div class="wrap">
+<div class="tabs"><button id="tq" class="on">Twist check: SEPT'25</button><button id="tm">Twist misses <span id="mc"></span></button></div>
+<div class="scores"><div class="sc real">Real twins <b id="sr">0/0</b></div><div class="sc tw">Claude twists <b id="st">0/0</b></div><div class="sc">Never counted in your paper reports</div></div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="main"></div></div>
+<script>
+const G=__DATA__;const L=[];G.forEach((g,gi)=>g.items.forEach(it=>L.push(Object.assign({gi},it))));
+let A={},i=0,view='q';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);const send=m=>{try{parent.postMessage(m,'*')}catch(e){}};
+addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};if(d.type==='tw-state'){A=d.tw||{};if(view==='q'&&!shown){const f=L.findIndex(x=>!A[x.id]);if(f>=0&&i===0)i=f}draw()}});
+let shown=false;
+function score(){const r=L.filter(x=>x.kind==='real'),t=L.filter(x=>x.kind==='twist');const c=a=>a.filter(x=>A[x.id]&&A[x.id][0]===1).length,d=a=>a.filter(x=>A[x.id]).length;
+ $('#sr').textContent=c(r)+'/'+d(r);$('#st').textContent=c(t)+'/'+d(t);$('#pb').style.width=(100*L.filter(x=>A[x.id]).length/L.length)+'%';const m=L.filter(x=>A[x.id]&&A[x.id][0]===0).length;$('#mc').textContent=m?'('+m+')':''}
+function card(it,pick){const g=G[it.gi];const done=pick!=null;
+ return`<div class="card"><span class="lab ${it.kind}">${esc(it.lab)}</span><div class="hint">Question ${L.indexOf(it)+1} of ${L.length} · set ${it.gi+1} of ${G.length}: ${esc(g.miss)}</div>
+ <div class="q">${esc(it.q)}</div>${Object.entries(it.o).map(([k,v])=>`<button class="opt ${done?(k===it.k?'ok':(k===pick?'bad':'')):''}" data-k="${k}" ${done?'disabled':''}><b>${k})</b> ${esc(v)}</button>${done&&it.w&&it.w[k]?`<div class="why">${esc(it.w[k])}</div>`:''}`).join('')}
+ ${done?`<div class="ans"><b>${pick===it.k?'✓ Right':'✗ Answer: '+it.k}</b> ${esc(it.a)}<div class="rule"><b>Rule:</b> ${esc(g.rule)}</div><div class="src">Source: ${esc(it.src)}</div></div>`:''}
+ <div class="row"><button id="prev">← Back</button>${done?`<button class="pri" id="next">Next →</button>`:''}</div></div>`}
+function draw(){score();const el=$('#main');
+ if(view==='m'){const M=L.filter(x=>A[x.id]&&A[x.id][0]===0);el.innerHTML=M.length?`<p class="hint">Questions you got wrong in Twist check. Tap one to try it again.</p>`+M.map(x=>`<div class="ml"><span class="lab ${x.kind}">${esc(x.kind==='real'?'Real twin':'Claude twist')}</span> ${esc(x.q.slice(0,160))}… <div class="row"><button data-re="${esc(x.id)}">Try again</button></div></div>`).join(''):'<p>No twist misses yet.</p>';
+  el.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{i=L.findIndex(x=>x.id===b.dataset.re);view='q';$('#tq').classList.add('on');$('#tm').classList.remove('on');shown=false;send({type:'tw-ans',id:L[i].id,clear:1});delete A[L[i].id];draw()});return}
+ if(i>=L.length){el.innerHTML=`<div class="card"><h2>Twist check finished</h2><p>Real twins ${$('#sr').textContent} · Claude twists ${$('#st').textContent}</p><div class="row"><button class="pri" id="gm">See twist misses</button><button id="again">Start again from 1</button></div></div>`;$('#gm').onclick=()=>$('#tm').click();$('#again').onclick=()=>{i=0;draw()};return}
+ const it=L[i],a=A[it.id];el.innerHTML=card(it,shown&&a?a[1]:null);
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,ok=k===it.k?1:0;A[it.id]=[ok,k,Date.now()];send({type:'tw-ans',id:it.id,ok,pick:k});shown=true;draw()});
+ $('#prev').onclick=()=>{if(i>0){i--;shown=!!A[L[i].id];draw()}};const n=$('#next');if(n){n.onclick=()=>{i++;shown=false;while(i<L.length&&A[L[i].id]&&A[L[i].id][0]===1)i++;draw()};n.focus()}}
+$('#tq').onclick=()=>{view='q';$('#tq').classList.add('on');$('#tm').classList.remove('on');draw()};$('#tm').onclick=()=>{view='m';$('#tm').classList.add('on');$('#tq').classList.remove('on');draw()};
+draw();send({type:'tw-get'});
+</script></body></html>
