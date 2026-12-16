@@ -584,5 +584,95 @@
   ],
   "trap": "Common beats exotic. A farm child with a large pleural effusion still has Streptococcus pneumoniae, not Q fever. A pool trip does not make bloody diarrhoea Cryptosporidium.",
   "src": "UKHSA (reptile salmonellosis, STEC, exclusion guidance); NICE CKS Gastroenteritis; NICE NG95 Lyme disease; BTS pleural infection in children; RCPCH AKP curriculum"
+ },
+ {
+  "id": "la13",
+  "title": "Sick baby after milk feeds: read the bloods",
+  "topic": "Metabolic & endocrinology",
+  "rule": "Well at birth, sick after feeds start = inborn error until proven otherwise. Ammonia VERY high + respiratory alkalosis, no ketones = urea cycle (OTC). High anion gap acidosis + heavy ketones, ammonia raised = organic acidaemia. Low sugar with NO ketones = MCAD. Liver fails (jaundice, clotting) + E. coli sepsis after milk, ammonia normal = galactosaemia. Big liver + lactic acidosis, liver still works = GSD type I.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Urea cycle defect (OTC deficiency, X-linked)",
+    "Ammonia very high (often >500 µmol/L), fast breathing with respiratory alkalosis; no acidosis, no ketones, glucose usually normal",
+    "Plasma amino acids (low citrulline), urine orotic acid (high in OTC); stop protein, IV 10% glucose, ammonia scavengers; dialysis/haemofiltration if very high"
+   ],
+   [
+    "Organic acidaemia (methylmalonic, propionic, isovaleric)",
+    "High anion gap metabolic acidosis + heavy ketosis; ammonia raised (usually less than urea cycle); low neutrophils/platelets; isovaleric smells of sweaty feet",
+    "Urine organic acids + blood acylcarnitines; stop feeds, IV 10% glucose, metabolic team"
+   ],
+   [
+    "MCAD deficiency",
+    "Low glucose with no (or low) ketones after a fast or illness; no big acidosis",
+    "On UK newborn blood spot screen; acylcarnitines; avoid fasting, emergency regimen"
+   ],
+   [
+    "Classical galactosaemia (GALT)",
+    "After milk: jaundice, big liver, coagulopathy, low glucose, E. coli sepsis, cataracts; ammonia normal",
+    "Urine reducing substances + red cell GALT (invalid after transfusion); stop lactose at once, soya formula; not on UK screen"
+   ],
+   [
+    "Glycogen storage disease type I",
+    "Low glucose after a short fast + lactic acidosis, high lipids and urate, huge liver, often 3–6 months; no jaundice, normal clotting and ammonia",
+    "Frequent daytime + continuous overnight feeds; uncooked cornstarch from about 6–12 months"
+   ],
+   [
+    "Hypoxic-ischaemic encephalopathy (the trap)",
+    "Unwell from birth after a hypoxic event (low Apgars needing resuscitation), not well-then-sick after feeds",
+    "Cord or first gas (pH <7.0 or base deficit ≥16 within 60 min), Apgar ≤5 at 10 min or still being resuscitated at 10 min, plus moderate/severe encephalopathy, ≥36 weeks: start cooling within 6 hours (NICE/BAPM)"
+   ]
+  ],
+  "trap": "Ketones: mild ketosis can be normal in the first days, but HEAVY ketones in a newborn point to an organic acidaemia. Ammonia sample must be free-flowing, on ice and in the lab within 30 minutes or it is falsely high. Treat first in all: stop feeds, IV 10% glucose, call the metabolic team. Video: 'Sick baby after milk feeds: read the bloods'.",
+  "src": "RCPCH AKP curriculum (metabolic medicine); BIMDG emergency guidelines; UK newborn blood spot screening (NHS); JAN'25 recall"
+ },
+ {
+  "id": "la14",
+  "title": "Early puberty in a boy: testes, then BP",
+  "topic": "Metabolic & endocrinology",
+  "rule": "Ask two questions. Testes 4 mL+ on both sides = usually central precocious puberty (if LH is suppressed, think testotoxicosis or an hCG-secreting tumour). Small (prepubertal) testes + virilised = adrenal; one big testis = suggests Leydig cell tumour. Then the BP: adrenal + normal BP = 21-hydroxylase (simple virilising or non-classical). Adrenal + HIGH BP = 11β-hydroxylase (DOC excess). High BP with NO virilisation = 17α-hydroxylase. Mild hair + normal growth + normal BP = premature adrenarche.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Central precocious puberty",
+    "Testes 4 mL or more on both sides; puberty in the right order, just early (before 9 in boys)",
+    "Basal LH/FSH (GnRH stimulation test if equivocal), bone age; MRI brain in all boys; GnRH analogue"
+   ],
+   [
+    "Premature adrenarche",
+    "Mild pubic hair and body odour only; normal growth rate, bone age only slightly advanced, normal BP, prepubertal testes",
+    "DHEAS mildly raised; reassure and monitor; exclude CAH if growth fast or bone age very advanced"
+   ],
+   [
+    "21-hydroxylase deficiency (simple virilising / non-classical)",
+    "Virilised with small testes, fast growth, advanced bone age, NORMAL BP; salt-wasting form presents as a baby in crisis",
+    "17-OH-progesterone raised (Synacthen-stimulated if borderline); hydrocortisone (+ fludrocortisone if salt-wasting)"
+   ],
+   [
+    "11β-hydroxylase deficiency",
+    "Virilised + HIGH BP (usually), low potassium; DOC builds up and acts like aldosterone; renin and aldosterone low",
+    "11-deoxycortisol high (17-OHP can be mildly raised too); hydrocortisone lowers ACTH, DOC and BP"
+   ],
+   [
+    "17α-hydroxylase deficiency",
+    "HIGH BP + low potassium but NO virilisation: low sex steroids, no puberty; 46,XY: female or ambiguous genitalia",
+    "17-OHP low, DOC high, renin low; glucocorticoid (± spironolactone for BP); sex steroids at puberty age to match gender"
+   ],
+   [
+    "Adrenal or testicular tumour",
+    "Very rapid virilisation; adrenal: very high DHEAS, abdominal mass; testis: one enlarged testis",
+    "Adrenal imaging; testicular ultrasound (Leydig cell tumour)"
+   ]
+  ],
+  "trap": "Testes are the first clue: big both sides = usually central, small = adrenal, one big = suggests tumour. Untreated 21-hydroxylase does not raise BP (salt-wasters have low BP); high BP on treatment means too much fludrocortisone or hydrocortisone. Virilised + high BP = 11β. High BP without virilisation = 17α. Video: 'Early puberty in a boy: check the testes, then the BP'.",
+  "src": "RCPCH AKP curriculum (endocrinology); BSPED; Endocrine Society CAH guideline 2018; JAN'25 recall"
  }
 ]
