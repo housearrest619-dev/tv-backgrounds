@@ -674,5 +674,115 @@
   ],
   "trap": "Testes are the first clue: big both sides = usually central, small = adrenal, one big = suggests tumour. Untreated 21-hydroxylase does not raise BP (salt-wasters have low BP); high BP on treatment means too much fludrocortisone or hydrocortisone. Virilised + high BP = 11β. High BP without virilisation = 17α. Video: 'Early puberty in a boy: check the testes, then the BP'.",
   "src": "RCPCH AKP curriculum (endocrinology); BSPED; Endocrine Society CAH guideline 2018; JAN'25 recall"
+ },
+ {
+  "id": "la15",
+  "title": "Murmurs: innocent or not? Lie the child down",
+  "topic": "Cardiology",
+  "rule": "Innocent murmurs are soft, short, systolic, in a well child, with a normal second heart sound, no thrill, no click and no symptoms. Only one innocent murmur is continuous: the venous hum. Lie the child down: Still's gets LOUDER, the venous hum GOES. Then place it: right upper sternal edge to the neck = aortic stenosis; left upper sternal edge = pulmonary stenosis, pulmonary flow murmur or ASD (fixed split S2); left lower sternal edge harsh pansystolic = VSD.",
+  "cols": [
+   "Murmur",
+   "Where and what it sounds like",
+   "The clincher"
+  ],
+  "rows": [
+   [
+    "Still's murmur (innocent)",
+    "Left lower sternal edge to apex; soft, musical, vibratory, mid-systolic; age about 2 to 7",
+    "LOUDER lying down, quieter sitting or standing"
+   ],
+   [
+    "Venous hum (innocent)",
+    "Below the clavicle, usually right; soft continuous hum",
+    "GOES lying down, or on turning the head or pressing the neck vein"
+   ],
+   [
+    "Pulmonary flow murmur (innocent)",
+    "Left upper sternal edge; soft ejection systolic; often older children or teenagers",
+    "Normal S2 split; no click, no thrill"
+   ],
+   [
+    "Patent ductus arteriosus",
+    "Below the left clavicle; continuous machinery murmur; bounding pulses if large",
+    "Does NOT change with posture or neck position"
+   ],
+   [
+    "Ventricular septal defect",
+    "Left lower sternal edge; harsh pansystolic; thrill if loud",
+    "Small VSD can be loud; big VSD may be quiet with heart failure"
+   ],
+   [
+    "Atrial septal defect (secundum)",
+    "Left upper sternal edge; soft ejection systolic (extra flow across the pulmonary valve)",
+    "Wide, FIXED split S2"
+   ],
+   [
+    "Aortic stenosis",
+    "RIGHT upper sternal edge, radiates to the NECK (carotids); ejection systolic",
+    "Ejection click; thrill in the suprasternal notch"
+   ],
+   [
+    "Pulmonary stenosis",
+    "LEFT upper sternal edge, radiates to the back; ejection systolic",
+    "Ejection click; quiet P2"
+   ],
+   [
+    "Coarctation of the aorta",
+    "Left infraclavicular area and between the shoulder blades",
+    "Weak or delayed femoral pulses; high BP in the right arm"
+   ]
+  ],
+  "trap": "Still's and venous hum flip in OPPOSITE directions when lying down: Still's louder, hum gone. A continuous murmur that changes with posture or neck position is a venous hum; one that does not is a PDA. Any diastolic murmur, thrill, abnormal S2, click or symptoms = not innocent: echo. Video: 'Murmurs nipple line map'.",
+  "src": "RCPCH AKP curriculum (cardiology); innocent murmur teaching (Still's, venous hum); recalled exam questions"
+ },
+ {
+  "id": "la16",
+  "title": "Fast heart: pulse? shock? then wide or narrow",
+  "topic": "Cardiology",
+  "rule": "Ask three questions in order. 1) Is there a pulse? No pulse (pulseless VT or VF) = cardiac arrest: CPR + UNSYNCHRONISED defibrillation 4 J/kg. 2) Pulse but SHOCKED (poor perfusion, low BP, reduced consciousness)? = SYNCHRONISED DC cardioversion, 1 J/kg then 2 J/kg; give adenosine first for SVT only if IV/IO access is already in place, but never delay the shock. 3) Pulse and NOT shocked: narrow QRS (SVT) = vagal manoeuvres, then IV adenosine; broad QRS (VT) = get paediatric cardiology advice; amiodarone is the usual drug.",
+  "cols": [
+   "Situation",
+   "The clincher",
+   "Treatment"
+  ],
+  "rows": [
+   [
+    "Pulseless VT or VF",
+    "No signs of life, no pulse; shockable rhythm",
+    "CPR; unsynchronised defibrillation 4 J/kg; adrenaline and amiodarone after the 3rd shock"
+   ],
+   [
+    "VT with a pulse AND shock",
+    "Broad complex, poor perfusion, low BP or reduced consciousness",
+    "Synchronised DC cardioversion 1 J/kg, then 2 J/kg (sedation or anaesthesia if conscious)"
+   ],
+   [
+    "VT with a pulse, NOT shocked",
+    "Broad complex, child well perfused",
+    "Expert (paediatric cardiology) advice; IV amiodarone; synchronised cardioversion if it fails"
+   ],
+   [
+    "SVT, NOT shocked",
+    "Narrow complex; infant about 220+/min, child 180+/min; no P waves; fixed rate",
+    "Vagal manoeuvres (ice to face in infants; Valsalva or blowing through a syringe in older children), then IV adenosine as a rapid bolus with flush, doses rising per BNFc"
+   ],
+   [
+    "SVT WITH shock",
+    "Narrow complex, poor perfusion, low BP",
+    "Synchronised DC cardioversion 1 J/kg then 2 J/kg; adenosine first only if IV/IO access is already in place"
+   ],
+   [
+    "Sinus tachycardia",
+    "P waves present; rate varies; cause such as fever, pain, sepsis or hypovolaemia",
+    "Treat the cause; NOT adenosine or a shock"
+   ],
+   [
+    "Torsades de pointes (polymorphic VT)",
+    "Twisting QRS; long QT",
+    "IV magnesium sulfate; defibrillate if pulseless"
+   ]
+  ],
+  "trap": "Pulse + shock = SYNCHRONISED cardioversion. No pulse = UNSYNCHRONISED defibrillation. Pulse + no shock = drugs (adenosine for narrow, amiodarone with cardiology advice for broad). Magnesium is for torsades only. Adenosine has no role in VT.",
+  "src": "Resuscitation Council UK Paediatric Advanced Life Support guidelines; BNFc (adenosine, amiodarone); RCPCH AKP curriculum (cardiology)"
  }
 ]
