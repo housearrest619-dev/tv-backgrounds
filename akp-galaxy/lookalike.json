@@ -784,5 +784,95 @@
   ],
   "trap": "Pulse + shock = SYNCHRONISED cardioversion. No pulse = UNSYNCHRONISED defibrillation. Pulse + no shock = drugs (adenosine for narrow, amiodarone with cardiology advice for broad). Magnesium is for torsades only. Adenosine has no role in VT.",
   "src": "Resuscitation Council UK Paediatric Advanced Life Support guidelines; BNFc (adenosine, amiodarone); RCPCH AKP curriculum (cardiology)"
+ },
+ {
+  "id": "la17",
+  "title": "Eczema + infections: which immune problem?",
+  "topic": "Infection & immunology",
+  "rule": "Eczema with lots of infections: look for the THIRD clue. Fractures, retained baby teeth, coarse face, very high IgE = hyper-IgE (Job) syndrome. Bleeding with SMALL platelets in a boy = Wiskott-Aldrich. Deep abscesses (liver, lymph nodes) and no eczema = chronic granulomatous disease. Infections starting after 6 months, no tonsils, no B cells = X-linked agammaglobulinaemia. Very ill in the first months with thrush, diarrhoea and faltering growth = severe combined immunodeficiency.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Hyper-IgE (Job) syndrome, autosomal dominant (STAT3)",
+    "Eczema from infancy, 'cold' staph skin abscesses, pneumonias with pneumatoceles, broad nose, coarse face, retained primary teeth, fractures after minor trauma; often a parent affected",
+    "Very high IgE, eosinophilia; STAT3 genetics"
+   ],
+   [
+    "Wiskott-Aldrich syndrome (X-linked, boys)",
+    "Eczema + infections + BLEEDING (petechiae, bloody diarrhoea); later autoimmunity and lymphoma",
+    "Low platelets that are SMALL (low mean platelet volume) on the film; WAS gene; stem cell transplant"
+   ],
+   [
+    "Chronic granulomatous disease (mostly X-linked)",
+    "Deep abscesses (liver, lymph nodes, lung) and granulomas; Staph aureus, Aspergillus, Serratia; usually NO eczema",
+    "Dihydrorhodamine (DHR) test of neutrophil function; prophylactic co-trimoxazole and itraconazole"
+   ],
+   [
+    "X-linked agammaglobulinaemia (Bruton, BTK)",
+    "Boy well until about 6 months (mother's antibodies fade), then recurrent chest, ear and sinus infections; tiny or absent tonsils and lymph nodes",
+    "All immunoglobulins very low; B cells (CD19) absent; lifelong immunoglobulin replacement"
+   ],
+   [
+    "Severe combined immunodeficiency (SCID)",
+    "First months: faltering growth, chronic diarrhoea, persistent thrush, Pneumocystis pneumonia, severe viral infections",
+    "Lymphopenia on FBC (lymphocyte subsets); NO live vaccines (BCG, rotavirus); irradiated CMV-negative blood; urgent stem cell transplant"
+   ],
+   [
+    "Atopic eczema (not an immune deficiency)",
+    "Eczema with skin infections (staph, eczema herpeticum) but normal growth, no deep abscesses, no pneumonias, no fractures",
+    "Treat the eczema; IgE can be raised but the child is otherwise well"
+   ]
+  ],
+  "trap": "Eczema + infections is NOT enough to choose. Hyper-IgE has bones, teeth and face; Wiskott-Aldrich has bleeding with SMALL platelets (ITP has normal or large platelets); chronic granulomatous disease has deep abscesses without eczema.",
+  "src": "RCPCH AKP curriculum (immunology); UK paediatric immunology teaching; SEPT'24 recall mistakes"
+ },
+ {
+  "id": "la18",
+  "title": "Hearing loss + eye signs: which syndrome?",
+  "topic": "Genetics & dysmorphology",
+  "rule": "Hearing loss with an eye problem: match the EYE sign. Early cataract + a parent with a brain tumour = neurofibromatosis type 2. Night blindness and tunnel vision = Usher syndrome. White forelock and odd-coloured or very blue eyes = Waardenburg syndrome. Blood in the urine + abnormal lens shape = Alport syndrome. Coloboma + heart defect + choanal atresia (blocked nose) = CHARGE. Lots of cafe-au-lait spots with NO hearing loss = neurofibromatosis type 1.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Neurofibromatosis type 2 (NF2-related schwannomatosis)",
+    "Sensorineural hearing loss, tinnitus, imbalance from bilateral vestibular schwannomas; juvenile posterior subcapsular cataract; FEW cafe-au-lait spots; parent with brain or spinal tumours (autosomal dominant)",
+    "MRI brain and internal auditory meati; NF2 specialist centre"
+   ],
+   [
+    "Neurofibromatosis type 1",
+    "6 or more cafe-au-lait spots, axillary or groin freckling, neurofibromas, Lisch nodules; vision loss from optic glioma; hearing usually NORMAL",
+    "Clinical diagnosis; yearly eye checks in early childhood for optic glioma"
+   ],
+   [
+    "Usher syndrome (autosomal recessive)",
+    "Congenital sensorineural deafness, then retinitis pigmentosa: night blindness and tunnel vision in childhood or teens",
+    "Ophthalmology with electroretinogram; genetics"
+   ],
+   [
+    "Waardenburg syndrome (autosomal dominant)",
+    "Congenital sensorineural deafness + white forelock, different-coloured or bright blue eyes; type 1 has widely spaced inner canthi, type 2 does not",
+    "Audiology; genetics"
+   ],
+   [
+    "Alport syndrome (mostly X-linked)",
+    "Haematuria from childhood, then proteinuria and kidney failure; progressive sensorineural hearing loss; anterior lenticonus (cone-shaped lens)",
+    "Urine dipstick, renal function; COL4A5 genetics (or renal biopsy); ACE inhibitor"
+   ],
+   [
+    "CHARGE syndrome",
+    "Coloboma, Heart defects, choanal Atresia, Restricted growth and developmental delay, Genital hypoplasia, Ear anomalies with deafness; cranial nerve problems (e.g. facial palsy, swallowing difficulty)",
+    "Echocardiogram, hearing test, CHD7 genetics"
+   ]
+  ],
+  "trap": "NF1 and NF2 are different diseases: NF1 = many cafe-au-lait spots, freckling and optic glioma; NF2 = hearing loss from vestibular schwannomas, early cataract and few cafe-au-lait spots. If a parent had a brain tumour and the child is going deaf, think NF2.",
+  "src": "RCPCH AKP curriculum (genetics, ophthalmology, audiology); NHS England NF2 service; SEPT'24 recall mistake"
  }
 ]
