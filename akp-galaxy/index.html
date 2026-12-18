@@ -678,7 +678,34 @@ function qbAnswer(ok,pick){const it=qb.items[qb.i],h={i:qb.i,xp:S.xp,best:S.best
  if(!h.seen){S.qSeen=[...(S.qSeen||[]),it.id]}
  if(!ok&&!S.misses.some(m=>m.q===it.q)){const m={id:uid(),topicId:topicId(it.topic),q:it.q,a:it.a,box:0,due:addDays(today(),1),created:Date.now(),resolved:false,source:it.source?'Quiz · '+it.source:'Quiz bank',qid:it.id};S.misses.push(m);h.miss=m.id}
  qb.hist.push(h);qbPersist();save()}
-function qbNext(){qb.i++;qb.shown=false;qb.ans=null;qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
+let SBON=false;
+function sbOffer(){const n=qb.i+1,el=document.createElement('div');el.id='sbo';el.setAttribute('role','dialog');el.setAttribute('aria-label','Star break');
+ el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,8,22,.82)';
+ el.innerHTML=`<div style="background:#0d1330;border:1px solid #2a3566;border-radius:16px;padding:22px;max-width:340px;text-align:center;color:#dfe6ff"><div style="font-size:34px">🌟</div><div style="font-size:18px;font-weight:700;margin:6px 0">Question ${n} done.</div><div style="color:#b8c2e6;margin-bottom:16px">Take a calm 60-second star break? The paper timer keeps running.</div><div class="row" style="justify-content:center;gap:10px"><button class="pri" id="sbgo">Start star break</button><button id="sbskip">Keep going</button></div></div>`;
+ document.body.appendChild(el);SBON=true;
+ const done=()=>{el.remove();SBON=false;qbNext()};$('#sbskip').onclick=done;$('#sbgo').onclick=()=>{el.remove();sbRun(n+1,()=>{SBON=false;qbNext()})}}
+function sbRun(next,cb){const st=document.createElement('div');st.id='sbr';st.style.cssText='position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 55%,#121a45 0%,#070b1c 70%);touch-action:none;opacity:0;transition:opacity 1s;color:#dfe6ff';
+ st.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div id="sbcue" style="position:absolute;left:0;right:0;bottom:16%;text-align:center;font-size:22px;opacity:.85;transition:opacity 1s"></div><div id="sbdots" style="position:absolute;left:0;right:0;bottom:10%;display:flex;justify-content:center;gap:10px"></div><div id="sbhint" style="position:absolute;left:0;right:0;top:8%;text-align:center;font-size:14px;color:#9aa6cc;transition:opacity 2s">Breathe with the star. Rest your thumb anywhere to light up the sky.</div><div id="sbend" style="position:absolute;left:0;right:0;bottom:15%;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity 1.2s;pointer-events:none;font-size:22px"></div>';
+ document.body.appendChild(st);requestAnimationFrame(()=>st.style.opacity=1);
+ const cv=st.querySelector('canvas'),cx=cv.getContext('2d'),cue=st.querySelector('#sbcue'),dots=st.querySelector('#sbdots');dots.innerHTML='<i style="width:8px;height:8px;border-radius:50%;background:#2a3566;display:block;transition:background 1s"></i>'.repeat(6);
+ let W=0,H=0;const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+ const stars=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.3}));let sp=[],tch=null,t0=performance.now(),fin=false,raf;
+ const pt=e=>({x:e.clientX,y:e.clientY});st.addEventListener('pointerdown',e=>tch=pt(e));st.addEventListener('pointermove',e=>{if(tch)tch=pt(e)});['pointerup','pointercancel','pointerleave'].forEach(k=>st.addEventListener(k,()=>tch=null));
+ setTimeout(()=>{const x=st.querySelector('#sbhint');if(x)x.style.opacity=0},8000);
+ const IN=4,OUT=6,CYC=10,TOT=60,ease=f=>.5-.5*Math.cos(Math.PI*f);
+ function fr(now){const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+  for(const s of stars){cx.fillStyle=`rgba(220,230,255,${.35+.25*Math.sin(now/2400+s.p)})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.3);cx.fill()}
+  const c=t%CYC,inn=c<IN,e=ease(inn?c/IN:1-(c-IN)/OUT),X=W/2,Y=H*.45,B=Math.min(W,H),R=B*(.06+.12*e),g=cx.createRadialGradient(X,Y,0,X,Y,R*2.4);
+  g.addColorStop(0,'rgba(255,236,170,.95)');g.addColorStop(.35,'rgba(246,196,84,.45)');g.addColorStop(1,'rgba(246,196,84,0)');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*2.4,0,6.3);cx.fill();
+  cx.strokeStyle='rgba(246,196,84,.35)';cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,B*.2,0,6.3);cx.stroke();
+  if(tch&&!fin&&Math.random()<.12)sp.push({x:tch.x+(Math.random()-.5)*60,y:tch.y+(Math.random()-.5)*60,v:(Math.random()-.5)*.2,u:-.15-Math.random()*.2,l:0});
+  sp=sp.filter(s=>s.l<1);for(const s of sp){s.l+=.004;s.x+=s.v;s.y+=s.u;cx.fillStyle=`rgba(255,236,170,${Math.sin(Math.PI*s.l)*.9})`;cx.beginPath();cx.arc(s.x,s.y,2.2,0,6.3);cx.fill()}
+  if(!fin){cue.textContent=inn?'Breathe in…':'Breathe out…';const n=Math.min(6,Math.floor(t/CYC));[...dots.children].forEach((d,i)=>d.style.background=i<n?'#f6c454':'#2a3566');
+   if(t>=TOT){fin=true;cue.style.opacity=0;const en=st.querySelector('#sbend');en.innerHTML=`<div>Back to question ${next}.</div><div style="font-size:17px;color:#f6c454">You've got this.</div>`;en.style.opacity=1;
+    setTimeout(()=>{st.style.opacity=0;setTimeout(()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);st.remove();cb()},1000)},3000)}}
+  raf=requestAnimationFrame(fr)}
+ raf=requestAnimationFrame(fr)}
+function qbNext(){if(SBON)return;if(qb&&!qb._sb&&qb.items.length>=40&&(qb.i+1)%20===0&&qb.i+1<qb.items.length){qb._sb=1;return sbOffer()}if(qb)qb._sb=0;qb.i++;qb.shown=false;qb.ans=null;qbPersist();qbCard();$('#qbrun').scrollIntoView({behavior:'smooth',block:'start'})}
 function qbUndo(){const h=qb&&qb.hist.pop();if(!h)return;const r=qb.res.pop();qb.i=h.i;qb.ans=null;qb.shown=!parseMCQ(qb.items[qb.i]);S.xp=h.xp;S.best=h.best;S.bonusDay=h.bonusDay;run=h.run;if(h.dim!==undefined){S.dim=h.dim;S.qz=h.qz;S.dimBest=h.dimBest}if(h.al&&S.al&&S.al.length)S.al.pop();clearBanners();recUndo(h);
  const L=S.logs.find(l=>l.id===h.log);if(L){L.done--;if(r&&r.ok)L.correct--;if(L.done<=0){S.logs=S.logs.filter(l=>l.id!==L.id);delete qb.logs[h.key]}}
  if(!h.seen)S.qSeen=(S.qSeen||[]).filter(x=>x!==qb.items[qb.i].id);
