@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star break: proposals</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#070b1c;color:#dfe6ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px 18px 6px}h1{font-size:20px;margin:0 0 4px}p.s{margin:0;color:#9aa6cc;font-size:14px}
+nav{display:flex;gap:8px;padding:10px 18px;flex-wrap:wrap}
+nav button{background:#141b38;color:#dfe6ff;border:1px solid #2a3566;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+nav button[aria-pressed=true]{background:#f6c454;color:#1a1400;border-color:#f6c454;font-weight:700}
+.desc{padding:0 18px 10px;color:#b8c2e6;font-size:14px;min-height:42px}
+.stage{position:relative;margin:0 18px 18px;height:min(70vh,560px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#121a45 0%,#070b1c 70%);touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.cue{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:22px;letter-spacing:.5px;opacity:.85;transition:opacity 1.2s}
+.dots{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#2a3566;transition:background 1s}.dots i.on{background:#f6c454}
+.start,.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;background:rgba(7,11,28,.55);transition:opacity 1.5s}
+.start button{background:#f6c454;color:#1a1400;border:0;border-radius:12px;padding:14px 26px;font-size:18px;font-weight:700;cursor:pointer}
+.end{opacity:0;pointer-events:none;font-size:22px}.end small{font-size:15px;color:#9aa6cc}
+.note{padding:0 18px 24px;color:#8792bb;font-size:13px}
+</style></head><body>
+<header><h1>🌟 Star break: 3 proposals</h1><p class="s">A calm 60-second break after every 20 questions. No score, no speed, nothing to lose. Try each one, then tell me A, B or C.</p></header>
+<nav><button data-m="A" aria-pressed="true">A · Breathing star</button><button data-m="B">B · Touch the night sky</button><button data-m="C">C · Slow orbit</button></nav>
+<div class="desc" id="desc"></div>
+<div class="stage" id="stage"><canvas id="cv"></canvas><div class="cue" id="cue"></div><div class="dots" id="dots"></div>
+<div class="start" id="start"><div>Question 40 done. Time for a short break.</div><button id="go">Start 60-second break</button></div>
+<div class="end" id="end"><div>Back to question 41.</div><small>You've got this.</small></div></div>
+<p class="note">Preview only: this page is not part of your app yet. In the app, the paper timer keeps running and the break closes itself after 60 seconds.</p>
+<script>
+const D={A:'One soft star grows while you breathe in (4 s) and shrinks while you breathe out (6 s). Just follow it. 6 slow breaths.',
+B:'Same breathing ring, plus: rest your thumb anywhere and small stars slowly light up around it and drift away. Something calm for your hands.',
+C:'A small moon circles a planet: half a lap as you breathe in, half a lap as you breathe out. Watching slow motion settles the mind.'};
+let mode='A',run=false,t0=0,stars=[],sparks=[],touch=null,raf;
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),st=document.getElementById('stage'),cue=document.getElementById('cue'),dots=document.getElementById('dots');
+function size(){const r=st.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
+function sky(){stars=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.28}))}
+const IN=4,OUT=6,CYC=IN+OUT,TOTAL=60;
+function phase(t){const c=t%CYC;return c<IN?{b:'in',f:c/IN}:{b:'out',f:1-(c-IN)/OUT}}
+function ease(f){return .5-.5*Math.cos(Math.PI*f)}
+function draw(now){const W=st.clientWidth,H=st.clientHeight;cx.clearRect(0,0,W,H);
+ const t=run?(now-t0)/1000:0;
+ for(const s of stars){const a=.35+.25*Math.sin(now/2400+s.p);cx.fillStyle=`rgba(220,230,255,${a})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.3);cx.fill()}
+ const ph=phase(t),e=ease(ph.f),X=W/2,Y=H*.45,base=Math.min(W,H);
+ if(mode==='A'||mode==='B'){const R=base*(.06+.12*e);
+  const g=cx.createRadialGradient(X,Y,0,X,Y,R*2.4);g.addColorStop(0,'rgba(255,236,170,.95)');g.addColorStop(.35,'rgba(246,196,84,.45)');g.addColorStop(1,'rgba(246,196,84,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*2.4,0,6.3);cx.fill();
+  if(mode==='B'){cx.strokeStyle='rgba(246,196,84,.35)';cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,base*.2,0,6.3);cx.stroke()}}
+ if(mode==='C'){const P=base*.09,Rr=base*.22,ang=(t%CYC<IN? (t%CYC)/IN*Math.PI : Math.PI+((t%CYC)-IN)/OUT*Math.PI)-Math.PI/2;
+  cx.strokeStyle='rgba(150,170,255,.25)';cx.lineWidth=2;cx.beginPath();cx.arc(X,Y,Rr,0,6.3);cx.stroke();
+  const g=cx.createRadialGradient(X-P*.3,Y-P*.3,P*.1,X,Y,P);g.addColorStop(0,'#7aa0ff');g.addColorStop(1,'#26357a');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,P,0,6.3);cx.fill();
+  const mx=X+Rr*Math.cos(ang),my=Y+Rr*Math.sin(ang),mg=cx.createRadialGradient(mx,my,0,mx,my,base*.05);mg.addColorStop(0,'rgba(255,236,170,1)');mg.addColorStop(1,'rgba(246,196,84,0)');cx.fillStyle=mg;cx.beginPath();cx.arc(mx,my,base*.05,0,6.3);cx.fill()}
+ if(mode==='B'){if(touch&&run&&Math.random()<.12)sparks.push({x:touch.x+(Math.random()-.5)*60,y:touch.y+(Math.random()-.5)*60,a:0,v:(Math.random()-.5)*.2,u:-.15-Math.random()*.2,life:0});
+  sparks=sparks.filter(s=>s.life<1);for(const s of sparks){s.life+=.004;s.x+=s.v;s.y+=s.u;const a=Math.sin(Math.PI*s.life)*.9;cx.fillStyle=`rgba(255,236,170,${a})`;cx.beginPath();cx.arc(s.x,s.y,2.2,0,6.3);cx.fill()}}
+ if(run){cue.textContent=ph.b==='in'?'Breathe in…':'Breathe out…';const n=Math.min(6,Math.floor(t/CYC));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<n));
+  if(t>=TOTAL){run=false;cue.style.opacity=0;const en=document.getElementById('end');en.style.opacity=1;setTimeout(()=>{en.style.opacity=0;reset()},4000)}}
+ raf=requestAnimationFrame(draw)}
+function reset(){run=false;sparks=[];cue.textContent='';cue.style.opacity=.85;[...dots.children].forEach(d=>d.classList.remove('on'));const s=document.getElementById('start');s.style.opacity=1;s.style.pointerEvents='auto'}
+document.getElementById('go').onclick=()=>{const s=document.getElementById('start');s.style.opacity=0;s.style.pointerEvents='none';run=true;t0=performance.now()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('desc').textContent=D[mode];reset()});
+function pt(e){const r=st.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+st.addEventListener('pointerdown',e=>touch=pt(e));st.addEventListener('pointermove',e=>{if(touch)touch=pt(e)});['pointerup','pointercancel','pointerleave'].forEach(k=>st.addEventListener(k,()=>touch=null));
+dots.innerHTML='<i></i>'.repeat(6);document.getElementById('desc').textContent=D.A;addEventListener('resize',size);size();sky();raf=requestAnimationFrame(draw);
+</script></body></html>
