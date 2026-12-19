@@ -4266,13 +4266,13 @@
 "A": "Not this: PDA gives a continuous murmur and normal ECG.",
 "B": "Not this: secundum ASD shows RBBB with right axis deviation.",
 "C": "Not this: pulmonary stenosis gives right ventricular hypertrophy.",
-"D": "Correct: RBBB with left axis deviation (lead I up, III down) means ostium primum ASD.",
+"D": "Correct: RBBB with left axis deviation (lead I up, II down) means ostium primum ASD.",
 "E": "Not this: VSD gives biventricular hypertrophy, not RBBB with left axis."
 },
 "q:0077b6dc85": {
-"A": "Not this: primum shows RBBB with left axis deviation; here lead I is down and III up, which is right axis.",
+"A": "Not this: primum shows RBBB with left axis deviation; here lead I is down and II up, which is right axis.",
 "B": "Not this: coarctation gives left ventricular hypertrophy and no RBBB with right axis.",
-"C": "Correct: RBBB with right axis deviation (lead I down, III up) indicates ostium secundum ASD.",
+"C": "Correct: RBBB with right axis deviation (lead I down, II up) indicates ostium secundum ASD.",
 "D": "Not this: a PDA gives a continuous murmur, and the ECG is normal or shows left ventricular hypertrophy.",
 "E": "Not this: aortic stenosis gives left ventricular hypertrophy, not RBBB."
 },
@@ -4285,7 +4285,7 @@
 },
 "q:8099806781": {
 "A": "Correct: fixed wide splitting with RBBB and right axis deviation is ostium secundum ASD.",
-"B": "Not this: primum has left axis deviation, but lead I down and III up is right axis.",
+"B": "Not this: primum has left axis deviation, but lead I down and II up is right axis.",
 "C": "Not this: a VSD gives a pansystolic murmur, not a fixed split second sound.",
 "D": "Not this: PDA gives a continuous murmur.",
 "E": "Not this: Tetralogy gives cyanosis, a single second sound and right ventricular hypertrophy."
