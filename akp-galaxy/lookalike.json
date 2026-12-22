@@ -954,5 +954,45 @@
   ],
   "trap": "Aspirin is the one that makes a child BREATHE FAST with a low CO2 (older children are alkalotic first; young children are often acidotic). Tricyclic is the one that WIDENS THE QRS and causes seizures. A grandparent's 'antidepressant' and 'painkillers' are both in the stem on purpose, so read the breathing, the gas and the ECG.",
   "src": "RCPCH AKP curriculum (pharmacology, emergency); TOXBASE (NPIS); NICE CKS; SEPT'23 recall mistake"
+ },
+ {
+  "id": "la21",
+  "title": "Drug levels: trough high, peak high, or a dosing error?",
+  "topic": "Clinical pharmacology & therapeutics",
+  "rule": "Ask WHICH level is wrong. Trough (just before the next dose) too HIGH = the drug has not cleared: keep the dose, LENGTHEN the interval (e.g. every 24 h to every 36 h) and recheck. Peak (after the dose) too high = LOWER the dose. Vancomycin trough too LOW = raise the dose (a low gentamicin trough is the aim, not a problem). Wrong dose given or level taken during the infusion = check a proper trough level and kidney function before the next dose. This comes up again and again in recalls.",
+  "cols": [
+   "Drug",
+   "Level and when to take it",
+   "What the exam wants"
+  ],
+  "rows": [
+   [
+    "Gentamicin",
+    "Trough just before the next dose (neonates: before the 2nd dose). Neonates: under 2 mg/L (NICE NG195); if the course is longer than 3 doses, under 1 mg/L. Once-daily dosing in older children: under 1 mg/L",
+    "Trough high: withhold, recheck, LENGTHEN the interval; check creatinine; risk to kidneys and hearing. Dose given for the wrong weight: check a level and kidney function before any further dose, tell the consultant, report it"
+   ],
+   [
+    "Vancomycin",
+    "Trough just before the next dose; target per local or BNFc range (usually 10 to 15 mg/L, higher for severe or resistant infection); a level taken during or just after the infusion is useless",
+    "Trough high, kidneys normal: lengthen the interval and recheck. Kidneys getting worse: hold and recheck. Trough low: raise the dose"
+   ],
+   [
+    "Phenytoin",
+    "10 to 20 mg/L (BNFc: 6 to 15 mg/L in the first 3 months of life), taken just before a dose; correct for low albumin (more free drug)",
+    "Saturable (zero-order) kinetics: a small dose increase can cause a big jump in level. Toxic: nystagmus, ataxia, drowsiness"
+   ],
+   [
+    "Digoxin",
+    "Take at least 6 hours after a dose",
+    "Toxicity is worse with LOW potassium or magnesium, or high calcium (diuretics, vomiting): nausea, yellow vision, slow pulse, arrhythmias. Life-threatening arrhythmia, haemodynamic compromise or high potassium: digoxin-specific antibody fragments"
+   ],
+   [
+    "Theophylline or aminophylline",
+    "Usually 10 to 20 mg/L",
+    "Toxic: vomiting, fast pulse, low potassium, seizures. Erythromycin and clarithromycin raise the level"
+   ]
+  ],
+  "trap": "A HIGH TROUGH does not mean 'lower the dose'. It means the gap between doses is too short, so make the gap longer (often every 36 hours) and recheck. Only a high PEAK means 'lower the dose'. After a medication error, the first answer is about the patient: check the level and kidneys before giving more.",
+  "src": "RCPCH AKP curriculum (pharmacology, neonatology); NICE NG195 neonatal infection; BNFc; recalls MAY'22, MAY'25, JAN'23, JAN'24, SEPT'22, SEPT'24, JAN'26"
  }
 ]
