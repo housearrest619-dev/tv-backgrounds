@@ -874,5 +874,85 @@
   ],
   "trap": "NF1 and NF2 are different diseases: NF1 = many cafe-au-lait spots, freckling and optic glioma; NF2 = hearing loss from vestibular schwannomas, early cataract and few cafe-au-lait spots. If a parent had a brain tumour and the child is going deaf, think NF2.",
   "src": "RCPCH AKP curriculum (genetics, ophthalmology, audiology); NHS England NF2 service; SEPT'24 recall mistake"
+ },
+ {
+  "id": "la19",
+  "title": "Peeling skin or sore mouth: SSSS, SJS/TEN, Mycoplasma or erythema multiforme?",
+  "topic": "Dermatology",
+  "rule": "Look at the MOUTH first. Mouth and lips spared, skin wrinkles and peels like a scald = staphylococcal scalded skin syndrome (SSSS). Two or more raw mucosal sites (lips, eyes, genitals) with little skin rash after a chest infection = Mycoplasma-induced rash and mucositis. Mucosa raw AND skin peeling after a new drug = Stevens-Johnson syndrome / toxic epidermal necrolysis. Target lesions on the hands and feet after cold sores = erythema multiforme.",
+  "cols": [
+   "Condition",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Staphylococcal scalded skin syndrome (SSSS)",
+    "Under 5s (often babies); fever, irritable, tender red skin that wrinkles and peels in sheets; crusting AROUND the mouth and eyes but the INSIDE of the mouth is spared; positive Nikolsky sign (also positive in SJS/TEN, so it does not separate them)",
+    "Swab the source (nose, umbilicus, conjunctiva); blood culture is often negative in children; IV flucloxacillin, plus clindamycin to cut toxin production; fluids and pain relief"
+   ],
+   [
+    "Stevens-Johnson syndrome / toxic epidermal necrolysis",
+    "New drug 4 days to 8 weeks before (usually 1 to 4 weeks): carbamazepine, lamotrigine, phenytoin, phenobarbital, sulfonamides, NSAIDs (Mycoplasma can also trigger it); fever, then dusky target-like spots that blister and peel; 2 or more mucosal sites raw (mouth, eyes, genitals); skin detached: SJS under 10%, overlap 10 to 30%, TEN over 30%",
+    "Stop the drug; burns unit or intensive care if over 10% detached; eye review within 24 hours"
+   ],
+   [
+    "Mycoplasma-induced rash and mucositis",
+    "Cough and fever for days (atypical pneumonia, patchy chest X-ray), then severe sore lips, eyes and genitals with FEW or no skin lesions",
+    "Mycoplasma test; macrolide; eye review; supportive care"
+   ],
+   [
+    "Erythema multiforme",
+    "Target lesions (3 rings) on hands, feet and limbs, under 10% of skin; EM minor: mouth not or barely involved; EM major: mucosa involved, usually the mouth only; often after herpes simplex (cold sores); child fairly well",
+    "Clinical; treat or prevent herpes simplex if it keeps coming back"
+   ],
+   [
+    "Bullous impetigo",
+    "Well child; a few flaccid blisters that burst to leave golden crusts; no mucosal involvement",
+    "Swab; oral flucloxacillin"
+   ]
+  ],
+  "trap": "SSSS and SJS both peel, but SSSS SPARES the inside of the mouth: the toxin cuts desmoglein-1, which holds the top layer of skin together, while the mouth lining relies on desmoglein-3. If the lips, eyes or genitals are raw, it is not SSSS. If the mucosa is raw after a chest infection with little rash, think Mycoplasma, not a drug.",
+  "src": "RCPCH AKP curriculum (dermatology, infection); British Association of Dermatologists SJS/TEN guideline; SEPT'23 recall mistake"
+ },
+ {
+  "id": "la20",
+  "title": "Poisoned child: aspirin, tricyclic, paracetamol, iron or opioid?",
+  "topic": "Clinical pharmacology & therapeutics",
+  "rule": "Read the BREATHING and the GAS. Fast deep breathing with respiratory alkalosis (then acidosis), fever, sweating and tinnitus = aspirin. Wide QRS, seizures, dry hot skin, big pupils and fast pulse = tricyclic. Well at first, liver tests rise from 24 hours and liver damage peaks at 3 to 4 days = paracetamol. Vomiting (may be bloody) and diarrhoea, then shock and acidosis = iron. Slow breathing, pinpoint pupils, drowsy = opioid.",
+  "cols": [
+   "Poison",
+   "The clincher",
+   "Test / must-do"
+  ],
+  "rows": [
+   [
+    "Aspirin (salicylate)",
+    "Fast deep breathing; older children: respiratory alkalosis first, then metabolic acidosis; young children often already acidotic; fever, sweating, tinnitus, vomiting, agitation",
+    "Salicylate level, gas, glucose, potassium; activated charcoal within 1 hour if over 125 mg/kg; IV sodium bicarbonate (makes the urine alkaline to clear it); haemodialysis if severe"
+   ],
+   [
+    "Tricyclic antidepressant (e.g. amitriptyline)",
+    "Anticholinergic: dry hot flushed skin, dilated pupils, urinary retention, fast pulse; drowsy then seizures; low BP; QRS widening, ventricular arrhythmias; acidosis makes it worse",
+    "ECG (QRS width); IV sodium bicarbonate for wide QRS, arrhythmia or acidosis; benzodiazepine for seizures"
+   ],
+   [
+    "Paracetamol",
+    "Often no symptoms early, maybe nausea; liver tests (ALT) rise from 24 hours, liver damage peaks at 3 to 4 days (jaundice, high INR)",
+    "Level at 4 hours or later, never earlier; treat if on or above the 100 mg/L line. Staggered, unknown time or over 8 hours: start IV acetylcysteine at once, do not wait for the level; check ALT, INR, creatinine"
+   ],
+   [
+    "Iron",
+    "Vomiting (may be bloody), diarrhoea, abdominal pain; then a quiet phase; then shock, metabolic acidosis, liver failure",
+    "Serum iron at 4 hours; abdominal X-ray may show tablets; IV desferrioxamine if severe; activated charcoal does not bind iron"
+   ],
+   [
+    "Opioid (e.g. codeine, methadone)",
+    "Drowsy, slow shallow breathing, pinpoint pupils",
+    "Support breathing; IV naloxone (methadone may need repeat doses or an infusion)"
+   ]
+  ],
+  "trap": "Aspirin is the one that makes a child BREATHE FAST with a low CO2 (older children are alkalotic first; young children are often acidotic). Tricyclic is the one that WIDENS THE QRS and causes seizures. A grandparent's 'antidepressant' and 'painkillers' are both in the stem on purpose, so read the breathing, the gas and the ECG.",
+  "src": "RCPCH AKP curriculum (pharmacology, emergency); TOXBASE (NPIS); NICE CKS; SEPT'23 recall mistake"
  }
 ]
