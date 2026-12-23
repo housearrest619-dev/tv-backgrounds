@@ -1033,47 +1033,47 @@
   "id": "la23",
   "title": "Salt-wasting baby: congenital adrenal HYPERplasia or HYPOplasia?",
   "topic": "Endocrinology & diabetes",
-  "rule": "Low Na + high K in a baby: ask two questions. 1) Is cortisol LOW? Then it is an adrenal problem, so look at 17-hydroxyprogesterone: VERY HIGH = congenital adrenal HYPERplasia (21-hydroxylase deficiency); LOW or NORMAL = think congenital adrenal HYPOplasia. 2) Is cortisol NORMAL? Then look at aldosterone: LOW = aldosterone synthase deficiency; VERY HIGH = pseudohypoaldosteronism type 1.",
+  "rule": "Baby losing salt (K high, Na low)? Look for what is HIGH. 1) 17-hydroxyprogesterone VERY HIGH = CAH (congenital adrenal HYPERplasia, 21-hydroxylase deficiency). Stop. 2) Aldosterone VERY HIGH = pseudohypoaldosteronism type 1. Stop. 3) NEITHER high? Now check cortisol: LOW = congenital adrenal HYPOplasia (no adrenal, no cortisol); NORMAL = aldosterone synthase deficiency.",
   "cols": [
    "Diagnosis",
-   "What is wrong",
    "17-hydroxyprogesterone",
-   "Cortisol",
    "Aldosterone (renin is high in all four)",
+   "Cortisol",
+   "What is wrong",
    "Key clue"
   ],
   "rows": [
    [
     "Congenital adrenal HYPERplasia (CAH): 21-hydroxylase deficiency",
-    "Enzyme block; adrenals are big",
     "VERY HIGH",
     "LOW",
     "LOW",
+    "Enzyme block; adrenals are big",
     "Girl: virilised genitalia at birth. Boy: usually looks normal, crisis in week 1-3"
    ],
    [
+    "Pseudohypoaldosteronism type 1",
+    "NORMAL",
+    "VERY HIGH",
+    "NORMAL",
+    "Kidney ignores aldosterone",
+    "Same picture can be temporary with a urine infection or blocked urinary tract"
+   ],
+   [
     "Congenital adrenal HYPOplasia (X-linked, NR0B1 / DAX1 gene)",
-    "Adrenals did not develop; they are small",
     "LOW or NORMAL",
     "LOW",
     "LOW",
+    "Adrenals did not develop; they are small",
     "Almost always a boy; not virilised; later puberty does not come"
    ],
    [
     "Aldosterone synthase deficiency",
-    "Cannot make aldosterone only",
-    "NORMAL",
     "NORMAL",
     "LOW",
+    "NORMAL",
+    "Cannot make aldosterone only",
     "Normal genitalia, normal cortisol"
-   ],
-   [
-    "Pseudohypoaldosteronism type 1",
-    "Kidney ignores aldosterone",
-    "NORMAL",
-    "NORMAL",
-    "VERY HIGH",
-    "Same picture can be temporary with a urine infection or blocked urinary tract"
    ]
   ],
   "trap": "HYPER = too much tissue, enzyme block, 17-hydroxyprogesterone HIGH. HYPO = too little tissue, 17-hydroxyprogesterone NOT high. \"CAH\" always means HYPERplasia. In real life 17-hydroxyprogesterone can be mildly raised early in hypoplasia, so it is confirmed with the NR0B1 gene test.",

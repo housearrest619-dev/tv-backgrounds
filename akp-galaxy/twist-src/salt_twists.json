@@ -1,7 +1,7 @@
 [
  {
   "miss": "Salt and BP mix (your JAN'24 misses)",
-  "rule": "K first. K LOW + BP high: high androgens = 11-beta-hydroxylase deficiency; no puberty = 17-alpha-hydroxylase deficiency. K HIGH + Na low: cortisol low, then 17-hydroxyprogesterone very high = 21-hydroxylase deficiency (CAH), not high = HYPOplasia; cortisol normal, then aldosterone low = aldosterone synthase deficiency, very high = pseudohypoaldosteronism.",
+  "rule": "Losing salt (K high, Na low)? Look for what is HIGH. 17-hydroxyprogesterone very high = CAH (21-hydroxylase deficiency). Aldosterone very high = pseudohypoaldosteronism. Neither high: cortisol low = HYPOplasia, cortisol normal = aldosterone synthase deficiency. || High BP + K low? Virilised = 11-beta-hydroxylase deficiency; no puberty = 17-alpha-hydroxylase deficiency. || Virilised, small testes, normal BP = 21-hydroxylase deficiency.",
   "items": [
    {
     "id": "tw:salt-1",
@@ -16,7 +16,7 @@
      "E": "11-beta-hydroxylase deficiency"
     },
     "k": "C",
-    "a": "Losing salt + LOW cortisol = the adrenal is the problem. 17-hydroxyprogesterone is NOT high, so there is no pile-up and no enzyme block at 21-hydroxylase: the adrenals did not develop (HYPOplasia, usually X-linked, NR0B1/DAX1 gene).",
+    "a": "Losing salt: what is high? Not 17-hydroxyprogesterone (so not CAH) and not aldosterone (so not pseudohypoaldosteronism). Neither is high, so check cortisol: LOW = the adrenals did not develop (HYPOplasia, usually X-linked, NR0B1/DAX1 gene). No adrenal, no cortisol.",
     "w": {
      "A": "Not this: 21-hydroxylase deficiency gives a very high 17-hydroxyprogesterone (pile-up).",
      "B": "Not this: cortisol is normal and aldosterone is very high in pseudohypoaldosteronism.",
