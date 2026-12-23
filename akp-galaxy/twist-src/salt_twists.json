@@ -1,0 +1,169 @@
+[
+ {
+  "miss": "Salt and BP mix (your JAN'24 misses)",
+  "rule": "K first. K LOW + BP high: high androgens = 11-beta-hydroxylase deficiency; no puberty = 17-alpha-hydroxylase deficiency. K HIGH + Na low: cortisol low, then 17-hydroxyprogesterone very high = 21-hydroxylase deficiency (CAH), not high = HYPOplasia; cortisol normal, then aldosterone low = aldosterone synthase deficiency, very high = pseudohypoaldosteronism.",
+  "items": [
+   {
+    "id": "tw:salt-1",
+    "kind": "twist",
+    "lab": "Claude twist (board-checked) — not a real exam question",
+    "q": "A 9-day-old boy is vomiting and has lost 13% of his birth weight. Sodium 126 mmol/L, potassium 6.8 mmol/L, glucose 2.1 mmol/L. Cortisol is low, ACTH is very high and 17-hydroxyprogesterone is low. Renin is high and aldosterone is low. His genitalia look normal. What is the most likely diagnosis?",
+    "o": {
+     "A": "21-hydroxylase deficiency",
+     "B": "Pseudohypoaldosteronism type 1",
+     "C": "Congenital adrenal hypoplasia",
+     "D": "Aldosterone synthase deficiency",
+     "E": "11-beta-hydroxylase deficiency"
+    },
+    "k": "C",
+    "a": "Losing salt + LOW cortisol = the adrenal is the problem. 17-hydroxyprogesterone is NOT high, so there is no pile-up and no enzyme block at 21-hydroxylase: the adrenals did not develop (HYPOplasia, usually X-linked, NR0B1/DAX1 gene).",
+    "w": {
+     "A": "Not this: 21-hydroxylase deficiency gives a very high 17-hydroxyprogesterone (pile-up).",
+     "B": "Not this: cortisol is normal and aldosterone is very high in pseudohypoaldosteronism.",
+     "C": "Correct: losing salt, low cortisol and no pile-up of 17-hydroxyprogesterone.",
+     "D": "Not this: cortisol is normal in aldosterone synthase deficiency.",
+     "E": "Not this: 11-beta-hydroxylase deficiency usually holds salt, with high BP and low potassium."
+    },
+    "src": "PMC12651573; PMC5412170"
+   },
+   {
+    "id": "q:75688f87a1",
+    "kind": "real",
+    "lab": "Real exam recall · JAN'25 part 2",
+    "q": "An 8-year-old boy has developed pubic hair, adult body odour and a growth spurt over the past year. BP is 135/90 mmHg (above the 99th centile). Testes are 2 mL bilaterally and bone age is advanced. What is the most likely diagnosis?",
+    "o": {
+     "A": "Premature adrenarche",
+     "B": "11-beta-hydroxylase deficiency",
+     "C": "Central precocious puberty",
+     "D": "17-alpha-hydroxylase deficiency",
+     "E": "Non-classical (late-onset) 21-hydroxylase deficiency"
+    },
+    "k": "B",
+    "a": "B) 11-beta-hydroxylase deficiency. Androgen excess with prepubertal testes indicates an adrenal source, and hypertension from accumulated 11-deoxycorticosterone points to 11-beta-hydroxylase deficiency. 21-hydroxylase deficiency does not cause hypertension. 17-alpha-hydroxylase deficiency causes hypertension but androgen deficiency. Premature adrenarche gives only mild changes without rapid growth, advanced bone age or hypertension. Central puberty would enlarge the testes. Source: BSPED; Endocrine Society CAH guideline 2018",
+    "w": {
+     "A": "Not this: Premature adrenarche has pubic hair and odour but normal blood pressure and only mildly advanced bone age.",
+     "B": "Correct: Prepubertal testes with androgen excess shows an adrenal source; hypertension from 11-deoxycorticosterone excess points to 11-beta-hydroxylase deficiency.",
+     "C": "Not this: central precocious puberty has testicular enlargement (4 mL or more, Tanner G2); his testes are 2 mL.",
+     "D": "Not this: 17-alpha-hydroxylase deficiency causes low androgens and hypertension, not virilisation.",
+     "E": "Not this: 21-hydroxylase deficiency causes virilisation but not hypertension."
+    },
+    "src": "Past-paper recall: AKP JAN'25 part 2"
+   },
+   {
+    "id": "q:c95721b15b",
+    "kind": "real",
+    "lab": "Real exam recall · JAN'24 part 1",
+    "q": "A 10-day-old baby has lost 12% of birth weight. Sodium 125 mmol/L, potassium 7.1 mmol/L, 17-hydroxyprogesterone normal, plasma renin activity markedly raised, plasma aldosterone markedly raised. What is the most likely diagnosis?",
+    "o": {
+     "A": "21-hydroxylase deficiency",
+     "B": "Isolated aldosterone deficiency",
+     "C": "Congenital adrenal hypoplasia",
+     "D": "Bartter syndrome",
+     "E": "Pseudohypoaldosteronism type 1"
+    },
+    "k": "E",
+    "a": "E) Pseudohypoaldosteronism type 1. Hyponatraemia and hyperkalaemia despite very high aldosterone indicate end-organ resistance to aldosterone (pseudohypoaldosteronism type 1). Bartter syndrome causes hypokalaemic metabolic alkalosis, not hyperkalaemia. Source: BSPED; ESPE adrenal guidance",
+    "w": {
+     "A": "Not this: 21-hydroxylase deficiency has a raised 17-hydroxyprogesterone and low aldosterone.",
+     "B": "Not this: isolated aldosterone deficiency has low aldosterone, but here it is markedly raised.",
+     "C": "Not this: adrenal hypoplasia has low cortisol and aldosterone.",
+     "D": "Not this: Bartter syndrome causes hypokalaemic alkalosis, not hyperkalaemia.",
+     "E": "Correct: low sodium and high potassium despite very high renin and aldosterone shows end-organ resistance, pseudohypoaldosteronism type 1."
+    },
+    "src": "Past-paper recall: AKP JAN'24 part 1"
+   },
+   {
+    "id": "tw:salt-2",
+    "kind": "twist",
+    "lab": "Claude twist (board-checked) — not a real exam question",
+    "q": "A 15-year-old girl has not started puberty: no breast development and no pubic hair. BP is 152/96 mmHg. Potassium is 2.8 mmol/L. Renin is low. What is the most likely diagnosis?",
+    "o": {
+     "A": "Turner syndrome",
+     "B": "21-hydroxylase deficiency",
+     "C": "11-beta-hydroxylase deficiency",
+     "D": "Pseudohypoaldosteronism type 1",
+     "E": "17-alpha-hydroxylase deficiency"
+    },
+    "k": "E",
+    "a": "High BP + low potassium leaves 11 or 17. No puberty and no pubic hair = low sex hormones = 17-alpha-hydroxylase deficiency. Deoxycorticosterone builds up, holds salt and raises BP.",
+    "w": {
+     "A": "Not this: Turner syndrome can cause absent puberty and high BP, but not this low potassium with low renin.",
+     "B": "Not this: untreated 21-hydroxylase deficiency does not raise BP, and androgens are high.",
+     "C": "Not this: 11-beta-hydroxylase deficiency also raises BP, but androgens are high, so pubic hair comes early.",
+     "D": "Not this: pseudohypoaldosteronism loses salt, with HIGH potassium.",
+     "E": "Correct: high BP, low potassium and low sex hormones."
+    },
+    "src": "Endocrine Society CAH guideline 2018; RCPCH AKP curriculum (endocrinology)"
+   },
+   {
+    "id": "q:a2103abb55",
+    "kind": "real",
+    "lab": "Real exam recall · JAN'24 part 1",
+    "q": "A 10-day-old baby has lost 12% of birth weight. Sodium 124 mmol/L, potassium 7.0 mmol/L, 17-hydroxyprogesterone markedly raised, plasma renin activity raised, plasma aldosterone low. What is the most likely diagnosis?",
+    "o": {
+     "A": "Isolated aldosterone deficiency",
+     "B": "Pseudohypoaldosteronism type 1",
+     "C": "21-hydroxylase deficiency",
+     "D": "11-beta-hydroxylase deficiency",
+     "E": "Congenital adrenal hypoplasia"
+    },
+    "k": "C",
+    "a": "C) 21-hydroxylase deficiency. Salt-wasting crisis in the second week with a high 17-hydroxyprogesterone and low aldosterone is classic salt-wasting congenital adrenal hyperplasia from 21-hydroxylase deficiency. 11-beta-hydroxylase deficiency causes hypertension and hypokalaemia from excess deoxycorticosterone, not salt-wasting. Source: BSPED CAH guidance; Endocrine Society CAH guideline 2018",
+    "w": {
+     "A": "Not this: isolated aldosterone deficiency has a normal 17-hydroxyprogesterone. Here it is markedly raised.",
+     "B": "Not this: PHA type 1 has high aldosterone and a normal 17-hydroxyprogesterone.",
+     "C": "Correct: salt wasting at 1 to 2 weeks with raised 17-hydroxyprogesterone, high renin and low aldosterone is 21-hydroxylase deficiency.",
+     "D": "Not this: 11-beta-hydroxylase deficiency causes hypertension and salt retention, not salt wasting.",
+     "E": "Not this: adrenal hypoplasia has low 17-hydroxyprogesterone and low cortisol, not a markedly raised level."
+    },
+    "src": "Past-paper recall: AKP JAN'24 part 1"
+   },
+   {
+    "id": "tw:salt-3",
+    "kind": "twist",
+    "lab": "Claude twist (board-checked) — not a real exam question",
+    "q": "A 6-year-old boy has pubic hair, body odour and fast growth. Testes are 2 mL on both sides and bone age is 10 years. BP is 98/60 mmHg (normal for age). Sodium and potassium are normal. What is the most likely diagnosis?",
+    "o": {
+     "A": "11-beta-hydroxylase deficiency",
+     "B": "21-hydroxylase deficiency (simple virilising or non-classical)",
+     "C": "Central precocious puberty",
+     "D": "17-alpha-hydroxylase deficiency",
+     "E": "Premature adrenarche"
+    },
+    "k": "B",
+    "a": "Virilised with small testes = adrenal source. Then look at BP: it is NORMAL, so think 21-hydroxylase deficiency. If BP were high, it would be 11-beta-hydroxylase deficiency. Confirm with an early-morning 17-hydroxyprogesterone (Synacthen test if unclear).",
+    "w": {
+     "A": "Not this: 11-beta-hydroxylase deficiency is less common and usually gives high BP, sometimes with low potassium.",
+     "B": "Correct: high androgens, small testes and normal BP.",
+     "C": "Not this: central puberty enlarges the testes (4 mL or more).",
+     "D": "Not this: 17-alpha-hydroxylase deficiency gives LOW androgens and high BP.",
+     "E": "Not this: premature adrenarche does not advance bone age by 4 years or speed growth this much."
+    },
+    "src": "Endocrine Society CAH guideline 2018; RCPCH AKP curriculum (endocrinology)"
+   },
+   {
+    "id": "q:5f2939eacf",
+    "kind": "real",
+    "lab": "Real exam recall · JAN'24 part 1",
+    "q": "A 10-day-old baby has lost 12% of birth weight. Sodium 126 mmol/L, potassium 6.8 mmol/L, 17-hydroxyprogesterone 2.1 nmol/L (normal less than 8), plasma cortisol normal, plasma renin activity markedly raised, plasma aldosterone very low. What is the most likely diagnosis?",
+    "o": {
+     "A": "21-hydroxylase deficiency",
+     "B": "Isolated aldosterone deficiency (aldosterone synthase deficiency)",
+     "C": "Pseudohypoaldosteronism type 1",
+     "D": "Congenital adrenal hypoplasia",
+     "E": "Adrenal haemorrhage"
+    },
+    "k": "B",
+    "a": "B) Isolated aldosterone deficiency (aldosterone synthase deficiency). Salt-wasting with high renin, low aldosterone and normal 17-hydroxyprogesterone and cortisol indicates a defect in aldosterone synthesis alone, such as aldosterone synthase deficiency. In 21-hydroxylase deficiency 17-hydroxyprogesterone is high; in pseudohypoaldosteronism aldosterone is high; congenital adrenal hypoplasia and adrenal haemorrhage cause combined glucocorticoid and mineralocorticoid deficiency, so cortisol would be low. Source: BSPED; ESPE adrenal guidance",
+    "w": {
+     "A": "Not this: 21-hydroxylase deficiency has a markedly raised 17-hydroxyprogesterone. It is normal at 2.1.",
+     "B": "Correct: salt wasting with high renin, very low aldosterone and normal 17-hydroxyprogesterone and cortisol means isolated aldosterone synthase deficiency.",
+     "C": "Not this: PHA type 1 has very high aldosterone, since the end organ is resistant.",
+     "D": "Not this: adrenal hypoplasia would have low cortisol too.",
+     "E": "Not this: adrenal haemorrhage would usually lower cortisol as well as aldosterone. Here cortisol is normal."
+    },
+    "src": "Past-paper recall: AKP JAN'24 part 1"
+   }
+  ]
+ }
+]
