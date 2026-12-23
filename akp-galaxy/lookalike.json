@@ -994,5 +994,89 @@
   ],
   "trap": "A HIGH TROUGH does not mean 'lower the dose'. It means the gap between doses is too short, so make the gap longer (often every 36 hours) and recheck. Only a high PEAK means 'lower the dose'. After a medication error, the first answer is about the patient: check the level and kidneys before giving more.",
   "src": "RCPCH AKP curriculum (pharmacology, neonatology); NICE NG195 neonatal infection; BNFc; recalls MAY'22, MAY'25, JAN'23, JAN'24, SEPT'22, SEPT'24, JAN'26"
+ },
+ {
+  "id": "la22",
+  "title": "CAH: 11-beta-hydroxylase deficiency vs 17-alpha-hydroxylase deficiency vs 21-hydroxylase deficiency. Which one raises BP?",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Ask two questions: is there androgen excess (virilisation), and is BP up? BP up = 11-beta-hydroxylase deficiency or 17-alpha-hydroxylase deficiency (both make DOC, a mineralocorticoid). 11-beta-hydroxylase deficiency: androgens UP, BP UP, potassium low. 17-alpha-hydroxylase deficiency: androgens DOWN (boys undervirilised, girls no puberty), BP UP, potassium low. 21-hydroxylase deficiency (the most common): androgens UP, salt LOST, BP LOW or normal. Virilised child with high BP = 11-beta-hydroxylase deficiency. Mnemonic: 11-beta-hydroxylase deficiency = androgens UP and BP UP; 17-alpha-hydroxylase deficiency = sex steroids DOWN and BP UP; 21-hydroxylase deficiency = androgens UP and salt LOST, BP normal.",
+  "cols": [
+   "Enzyme defect",
+   "Androgens and sex steroids",
+   "Blood pressure and potassium",
+   "Key hormone"
+  ],
+  "rows": [
+   [
+    "21-hydroxylase deficiency (most common)",
+    "UP: virilised",
+    "LOW or normal BP; salt-losing: Na low, K high",
+    "17-hydroxyprogesterone very high"
+   ],
+   [
+    "11-beta-hydroxylase deficiency",
+    "UP: virilised",
+    "UP BP; K low",
+    "11-deoxycortisol and DOC high"
+   ],
+   [
+    "17-alpha-hydroxylase deficiency",
+    "DOWN: boys undervirilised, girls no puberty",
+    "UP BP; K low",
+    "DOC high, sex steroids low"
+   ]
+  ],
+  "trap": "All three are types of congenital adrenal HYPERplasia (enzyme block). None of them is congenital adrenal HYPOplasia (small adrenals).",
+  "src": "Endocrine Society CAH guideline 2018; RCPCH AKP curriculum (endocrinology)"
+ },
+ {
+  "id": "la23",
+  "title": "Salt-wasting baby: congenital adrenal HYPERplasia or HYPOplasia?",
+  "topic": "Endocrinology & diabetes",
+  "rule": "Low Na + high K in a baby: ask two questions. 1) Is cortisol LOW? Then it is an adrenal problem, so look at 17-hydroxyprogesterone: VERY HIGH = congenital adrenal HYPERplasia (21-hydroxylase deficiency); LOW or NORMAL = think congenital adrenal HYPOplasia. 2) Is cortisol NORMAL? Then look at aldosterone: LOW = aldosterone synthase deficiency; VERY HIGH = pseudohypoaldosteronism type 1.",
+  "cols": [
+   "Diagnosis",
+   "What is wrong",
+   "17-hydroxyprogesterone",
+   "Cortisol",
+   "Aldosterone (renin is high in all four)",
+   "Key clue"
+  ],
+  "rows": [
+   [
+    "Congenital adrenal HYPERplasia (CAH): 21-hydroxylase deficiency",
+    "Enzyme block; adrenals are big",
+    "VERY HIGH",
+    "LOW",
+    "LOW",
+    "Girl: virilised genitalia at birth. Boy: usually looks normal, crisis in week 1-3"
+   ],
+   [
+    "Congenital adrenal HYPOplasia (X-linked, NR0B1 / DAX1 gene)",
+    "Adrenals did not develop; they are small",
+    "LOW or NORMAL",
+    "LOW",
+    "LOW",
+    "Almost always a boy; not virilised; later puberty does not come"
+   ],
+   [
+    "Aldosterone synthase deficiency",
+    "Cannot make aldosterone only",
+    "NORMAL",
+    "NORMAL",
+    "LOW",
+    "Normal genitalia, normal cortisol"
+   ],
+   [
+    "Pseudohypoaldosteronism type 1",
+    "Kidney ignores aldosterone",
+    "NORMAL",
+    "NORMAL",
+    "VERY HIGH",
+    "Same picture can be temporary with a urine infection or blocked urinary tract"
+   ]
+  ],
+  "trap": "HYPER = too much tissue, enzyme block, 17-hydroxyprogesterone HIGH. HYPO = too little tissue, 17-hydroxyprogesterone NOT high. \"CAH\" always means HYPERplasia. In real life 17-hydroxyprogesterone can be mildly raised early in hypoplasia, so it is confirmed with the NR0B1 gene test.",
+  "src": "PMC5412170, PMC11749889 (CAH); PMC12651573, PMC4594446 (hypoplasia); PMC5672603 (aldosterone synthase); JAN'24 recall"
  }
 ]
