@@ -2864,8 +2864,8 @@
 },
 "q:0433fee7ac": {
 "A": "Not this: Observation alone risks severe neonatal varicella.",
-"B": "Not this: VZIG alone misses the aciclovir prophylaxis used when the mother's rash is this close to delivery.",
-"C": "Correct: IV varicella immunoglobulin (Varitect CP or IVIG) plus aciclovir, as maternal rash falls from 7 days before to 7 days after delivery (UKHSA PEP guidance).",
+"B": "Not this: immunoglobulin alone misses the IV aciclovir the baby also needs when the mother's rash is this close to delivery.",
+"C": "Correct: IV varicella immunoglobulin (Varitect CP or IVIG) plus IV aciclovir, as maternal rash falls from 7 days before to 7 days after delivery (UKHSA PEP guidance).",
 "D": "Not this: Aciclovir only if a rash appears gives treatment too late to prevent severe disease.",
 "E": "Not this: Varicella vaccine is a live vaccine and not given to newborns."
 },
@@ -10802,9 +10802,9 @@
 },
 "q:90e021c0ef": {
 "A": "Correct: Non-maternal exposure in the first 7 days with a mother who has had chickenpox needs no prophylaxis, only safety-net advice, as maternal antibodies protect him.",
-"B": "Not this: VZIG is for exposed neonates whose mother has no history of chickenpox or is seronegative; his mother had chickenpox, so he has maternal antibody.",
-"C": "Not this: Oral aciclovir is treatment for confirmed infection, not prophylaxis for a well, protected baby.",
-"D": "Not this: IV aciclovir is for severe established disease, which he does not have.",
+"B": "Not this: immunoglobulin is now only for babies whose own mother gets chickenpox from 7 days before to 7 days after birth. His mother is already immune.",
+"C": "Not this: oral aciclovir from day 7 after exposure is for exposed babies who are not immune. His mother is immune, so he is protected.",
+"D": "Not this: IV aciclovir is for severe disease, or with immunoglobulin when the mother herself gets chickenpox around birth.",
 "E": "Not this: Testing antibody status delays advice; his mother's history of chickenpox already shows maternal protection."
 },
 "q:dd68df6b2f": {
