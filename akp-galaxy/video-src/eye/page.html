@@ -1,0 +1,99 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;background:#070c1b;font-family:Inter,sans-serif;color:#eef2ff;position:relative;overflow:hidden}
+#h{position:absolute;left:28px;top:26px;font-size:27px;font-weight:700}
+#p{position:absolute;left:28px;top:78px;width:760px;height:610px;background:#fbfbfe;border-radius:14px;overflow:hidden}
+#p svg{width:760px;height:610px;display:block}
+#t{position:absolute;left:808px;top:78px;width:444px;height:590px;display:flex;align-items:center}
+#t>div{background:#1a2444;border-radius:12px;padding:24px 26px;font-size:27px;line-height:1.42;width:100%}
+#t b{color:#ffd479}#f{position:absolute;right:24px;bottom:14px;font-size:14px;color:#8d99bd}
+text{font-family:Inter,sans-serif;font-weight:700}
+</style><div id=h>Eye muscles: out or in? up or down?</div><div id=p></div><div id=t></div><div id=f>Claude explanation, board-checked</div>
+<script>
+let N,D;const G='#17914f',R='#cf3333',B='#2f5bd8',P='#8440cc',O='#c96a00',K='#1c2233';
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+const tx=(x,y,s,c=K,z=24,a='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" text-anchor="${a}">${s}</text>`;
+const ar=(x1,y1,x2,y2,c,w=8)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.6,q=(d,r)=>`${x2-r*Math.cos(a+d)},${y2-r*Math.sin(a+d)}`;return `<line x1="${x1}" y1="${y1}" x2="${x2-h*.8*Math.cos(a)}" y2="${y2-h*.8*Math.sin(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${q(.45,h*1.15)} ${q(-.45,h*1.15)}" fill="${c}"/>`};
+const pill=(x,y,s,c,z=22)=>{const w=s.length*z*.62+26;return `<rect x="${x-w/2}" y="${y-z*.95}" width="${w}" height="${z*1.75}" rx="9" fill="${c}"/>`+tx(x,y+z*.27,s,'#fff',z)};
+let uid=0;
+// front view eye: dx,dy in -1..1 (screen direction); lid = droop 0..1; pup = pupil radius
+function eye(cx,cy,s,dx,dy,lid=0,pup=11){const id='e'+(uid++),ix=cx+dx*34*s,iy=cy+dy*24*s;
+ return `<clipPath id="${id}"><path d="M${cx-92*s} ${cy} Q${cx} ${cy-86*s} ${cx+92*s} ${cy} Q${cx} ${cy+76*s} ${cx-92*s} ${cy}Z"/></clipPath><g clip-path="url(#${id})"><rect x="${cx-95*s}" y="${cy-95*s}" width="${190*s}" height="${190*s}" fill="#fff"/><circle cx="${ix}" cy="${iy}" r="${29*s}" fill="#5b8fb9"/><circle cx="${ix}" cy="${iy}" r="${29*s}" fill="none" stroke="#2c5674" stroke-width="${3*s}"/><circle cx="${ix}" cy="${iy}" r="${pup*s}" fill="#10151f"/><circle cx="${ix-9*s}" cy="${iy-10*s}" r="${5*s}" fill="#fff"/><rect x="${cx-95*s}" y="${cy-95*s}" width="${190*s}" height="${(50+48*lid)*s}" fill="${lid?'#e2b493':'none'}"/></g><path d="M${cx-92*s} ${cy} Q${cx} ${cy-86*s} ${cx+92*s} ${cy} Q${cx} ${cy+76*s} ${cx-92*s} ${cy}Z" fill="none" stroke="#7a4b32" stroke-width="${4*s}"/>`}
+const face=(l,r,o={})=>`<rect x="20" y="110" width="720" height="320" rx="150" fill="#f3d3bb"/><path d="M380 250 Q352 350 362 372 Q380 390 398 372 Q408 350 380 250" fill="#e8bfa2"/>`+eye(195,240,1.15,...l,o.lid||0,o.pup||11)+eye(565,240,1.15,...r)+tx(195,158,'her RIGHT eye',K,22)+tx(565,158,'her LEFT eye',K,22)+tx(48,275,'ear','#8b5e45',19)+tx(712,275,'ear','#8b5e45',19)+tx(380,335,'nose','#8b5e45',19);
+const img=(x,y,w,h,vx,vy,vw,vh)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vx} ${vy} ${vw} ${vh}"><image href="fig.jpg" width="2252" height="866"/></svg>`;
+const ell=(x,y,rx,ry,c,on)=>on>0?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="7" opacity="${on}"/>`:'';
+// side view (front of the eye points right)
+function side(cx,cy,r,a,col,which){let g=`<g transform="rotate(${-a} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#556" stroke-width="4"/><path d="M${cx+r*.83} ${cy-r*.56} Q${cx+r*1.38} ${cy} ${cx+r*.83} ${cy+r*.56}" fill="#a9cfe8" stroke="#2c5674" stroke-width="4"/><line x1="${cx+r*1.2}" y1="${cy}" x2="${cx+r*1.75}" y2="${cy}" stroke="#2c5674" stroke-width="4" stroke-dasharray="7 6"/></g>`;
+ const rot=(x,y)=>{const t=-a*Math.PI/180;return [cx+x*Math.cos(t)-y*Math.sin(t),cy+x*Math.sin(t)+y*Math.cos(t)]};
+ if(which=='SR'){const [x,y]=rot(r*.5,-r*.87);g+=`<path d="M${cx-r*2.2} ${cy-r*.75} Q${cx-r*.4} ${cy-r*1.5} ${x} ${y}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round"/>`+ar(cx-r*1.1,cy-r*1.45,cx-r*1.9,cy-r*1.2,col,6)}
+ if(which=='SO'){const [x,y]=rot(-r*.5,-r*.87);const px=cx+r*.75,py=cy-r*1.6;g+=`<path d="M${px} ${py} L${x} ${y}" stroke="${col}" stroke-width="10" stroke-linecap="round"/><path d="M${cx-r*2.2} ${cy-r*1.35} L${px} ${py}" stroke="${col}" stroke-width="13" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="11" fill="#fff" stroke="${K}" stroke-width="5"/>`}
+ if(which=='IO'){const [x,y]=rot(-r*.5,r*.87);const px=cx+r*.8,py=cy+r*1.45;g+=`<path d="M${px} ${py} Q${cx+r*.1} ${cy+r*1.4} ${x} ${y}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="8" fill="${K}"/>`}
+ return g}
+// view from above, right eye, front of face at the bottom, nose to the right. a = degrees turned out (+) or in (-)
+function top_(a,sr,so){const cx=350,cy=350,r=105,t=a*Math.PI/180,rot=(x,y)=>[cx+x*Math.cos(t)-y*Math.sin(t),cy+x*Math.sin(t)+y*Math.cos(t)];
+ const ap=[cx+Math.sin(.401)*285,cy-Math.cos(.401)*285],tr=[cx+144,cy+139];
+ let g=`<path d="M${ap[0]+16} 62 L560 520" stroke="#cdbfae" stroke-width="9"/><path d="M${ap[0]-26} 62 L95 470" stroke="#cdbfae" stroke-width="9"/>`+`<g transform="rotate(${a} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#556" stroke-width="4"/><path d="M${cx-58} ${cy+88} Q${cx} ${cy+148} ${cx+58} ${cy+88}" fill="#a9cfe8" stroke="#2c5674" stroke-width="4"/><line x1="${cx}" y1="${cy-150}" x2="${cx}" y2="${cy+190}" stroke="#2c5674" stroke-width="4" stroke-dasharray="9 7"/></g>`;
+ if(so){const [x,y]=rot(-12,-55);g+=`<path d="M${ap[0]+8} ${ap[1]} L${tr[0]} ${tr[1]}" stroke="${P}" stroke-width="15" stroke-linecap="round" opacity=".85"/><path d="M${tr[0]} ${tr[1]} L${x} ${y}" stroke="${P}" stroke-width="12" stroke-linecap="round" opacity=".85"/><circle cx="${tr[0]}" cy="${tr[1]}" r="13" fill="#fff" stroke="${K}" stroke-width="5"/>`+tx(tr[0]+22,tr[1]+38,'pulley (trochlea)',K,20,'start')}
+ if(sr){const [x,y]=rot(0,62);g+=`<path d="M${ap[0]} ${ap[1]} L${x} ${y}" stroke="${G}" stroke-width="26" stroke-linecap="round" opacity=".7"/>`}
+ return g+tx(620,300,'NOSE side','#8b5e45',22)+tx(75,250,'EAR side','#8b5e45',22)+tx(470,40,'back of the orbit','#8b5e45',20)+tx(200,588,'front of the face','#8b5e45',20)}
+const TX={
+s01:'<b>Ask two things:</b><br><br><b>1.</b> Eye turned <b>OUT</b> or <b>IN</b>?<br><b>2.</b> Going <b>UP</b> or <b>DOWN</b>?',
+s02:'You face the child.<br>Her <b>right eye is on your left</b>.<br><br>She looks to <b>her right</b>:<br>right eye turns <b>OUT</b><br>left eye turns <b>IN</b>',
+s03:'<b>4 rectus muscles</b><br>attach to the <b>FRONT</b> part of the eye.',
+s04:'<b>2 oblique muscles</b><br>attach to the <b>BACK</b> part of the eye, outer side.',
+s05:'<b>The eye is a see-saw.</b><br><br>Rectus pulls the <b>front</b>.<br>Oblique pulls the <b>back</b>.<br><br>So for up and down, obliques do the <b>opposite of their name</b>.',
+s06:'<b>Eye OUT = rectus</b><br><br>The eye lines up with the <b>superior rectus</b>, so it lifts best here.',
+s07:'<b>Eye IN = oblique</b><br><br>The eye lines up with the <b>superior oblique</b>, so it lowers best here.<br><br><b>Inferior oblique</b> lifts.',
+s08:'<b>Her right eye</b><br><br>OUT + up: <b>superior rectus</b><br>OUT + down: <b>inferior rectus</b><br>IN + up: <b>inferior oblique</b><br>IN + down: <b>superior oblique</b><br><br><span style="font-size:20px">This is where you <b>test</b> each muscle, not everything it does.</span>',
+s09:"<b>SEPT'22 recall</b><br><br>Looks <b>up and to her right</b>.<br>Right eye turns out fully but <b>will not rise</b>.<br>Rises normally when turned in. No ptosis.<br><br><b>Which muscle?</b>",
+s10:'Eye is <b>OUT</b> → rectus<br>Cannot go <b>UP</b> → superior<br><br>✅ <b>Right superior rectus</b><br><br>Not superior oblique: that <b>lowers</b> the eye when it is turned in.',
+s11:'<b>Claude twist</b><br><span style="font-size:20px">(not a real exam question)</span><br><br>Looks <b>down and to the left</b>.<br>Right eye turns in but <b>does not go down</b>.<br><br><b>Which muscle?</b>',
+s12:'Eye is <b>IN</b> → oblique<br>Cannot go <b>DOWN</b> → opposite of its name<br><br>✅ <b>Right superior oblique</b><br>(fourth nerve)',
+s13:'<b>LR6 · SO4 · the rest 3</b><br><br><b>6th:</b> cannot turn out fully. Can be a false localising sign of raised pressure<br><b>4th:</b> vertical double vision, worse looking down and in, head tilts away<br><b>3rd:</b> ptosis, down and out. <b>Big pupil or bad headache = urgent imaging</b>',
+s14:'<b>1. OUT or IN?</b><br><b>2. UP or DOWN?</b><br><br><b>OUT = rectus</b><br>does what its name says<br><br><b>IN = oblique</b><br>does the opposite'};
+const at=(k,ph)=>{const i=N[k].indexOf(ph);if(i<0)throw k+ph;return i/N[k].length*D[k]};
+const on=(k,ph,t)=>ez((t-at(k,ph)+.2)/.4);
+function path(pts,t){ // pts [[time,x,y],...]
+ let a=pts[0];for(const b of pts){if(t<b[0]){const f=ez((t-a[0])/Math.min(.7,b[0]-a[0]||1));return a==pts[0]&&t<a[0]?[a[1],a[2]]:prev(pts,a,t)}a=b}return prev(pts,a,t)}
+function prev(p,a,t){const i=p.indexOf(a),q=p[Math.max(0,i-1)],f=ez((t-a[0])/.7);return [q[1]+(a[1]-q[1])*f,q[2]+(a[2]-q[2])*f]}
+const MAP=(hl=[],c)=>{const m=[[-1,-1,'superior rectus',G],[-1,1,'inferior rectus',G],[1,-1,'inferior oblique',P],[1,1,'superior oblique',P],[-1,0,'lateral rectus',B],[1,0,'medial rectus',B]];
+ return m.map(([x,y,n,cc])=>{const h=hl[n]===undefined?0:hl[n],X=380+x*225,Y=300+y*(y?165:0);return (h>0?`<g opacity="${h}">`+ar(380+x*100,300+y*62,380+x*(y?165:145),300+y*(y?125:0),c?c[n]:cc,9)+(y?pill(X,Y+(y<0?-22:26),n,c?c[n]:cc,22):tx(380+x*285,290,n.split(' ')[0],c?c[n]:cc,22)+tx(380+x*285,316,n.split(' ')[1],c?c[n]:cc,22))+'</g>':'')}).join('')};
+const S={
+s01(t){const p=path([[0,0,0],[at('s01','out, towards'),-1,0],[at('s01','in, towards'),1,0],[at('s01','go up'),0,-1],[at('s01','or down'),0,1]],t);const A=(x,y)=>[x,y];
+ return face(p,p)+`<g opacity="${on('s01','out, towards',t)}">`+pill(195,480,'OUT or IN?',G,28)+'</g>'+`<g opacity="${on('s01','go up',t)}">`+pill(565,480,'UP or DOWN?',P,28)+'</g>'},
+s02(t){const f=ez((t-at('s02','When she looks'))/1.2);return face([-f,0],[-f,0])+`<g opacity="${on('s02','Her right eye turns',t)}">`+ar(260,470,130,470,G,10)+tx(195,520,'turns OUT',G,30)+'</g>'+`<g opacity="${on('s02','Her left eye',t)}">`+ar(630,470,500,470,P,10)+tx(565,520,'turns IN',P,30)+'</g>'},
+s03(t){const k='s03',m=(x)=>x-1290;const F=760/962,X=x=>(x-1290)*F,Y=y=>y*F-0+0;const o=['Superior rectus','Inferior rectus','Lateral rectus','Medial rectus'].map(p=>on(k,p,t));
+ return img(0,0,760,684,1290,0,962,866)+`<rect x="0" y="60" width="92" height="235" fill="#fff"/>`+ell(X(1768),Y(145)+0,72,58,G,o[0])+ell(X(1768),Y(608),72,58,G,o[1])+ell(X(1533),Y(377),62,70,B,o[2])+ell(X(1995),Y(377),62,70,B,o[3])},
+s04(t){const k='s04',F=760/1385,X=x=>x*F,Y=y=>y*F+50;const a=on(k,'trochlea',t),d=on(k,'attaches behind',t),c=on(k,'The inferior oblique',t),so=on(k,'The superior oblique',t);
+ return img(0,50,760,866*F,0,0,1385,866)+`<rect x="${X(1190)}" y="${Y(440)}" width="200" height="300" fill="#fff"/>`+ell(X(520),Y(170),135,38,P,so)+ell(X(826),Y(140),24,24,R,a)+ell(X(655),Y(490),84,50,O,c)
+ +`<g opacity="${a}">`+pill(610,34,'pulley, near the nose',R,20)+'</g>'+`<g opacity="${d}">`+pill(192,572,'Superior oblique: top, BACK',P,18)+'</g>'+`<g opacity="${c}">`+pill(562,572,'Inferior oblique: below, BACK',O,18)+'</g>'},
+s05(t){const k='s05',t1=at(k,'The superior rectus'),t2=at(k,'The superior oblique'),t3=at(k,'The inferior oblique'),t4=at(k,'That is why');
+ const w=(s,e)=>t<s||t>=e?0:ez((t-s-1.2)/1.6)*22;let q='',c=[320,325,125];
+ if(t<t1)q=side(...c,14*Math.sin(t*1.8),K,'')+tx(380,560,'one end goes up, the other goes down',K,26);
+ else if(t<t2){q=side(...c,w(t1,t2),G,'SR')+pill(380,70,'SUPERIOR RECTUS pulls the FRONT',G,24)+tx(645,240,'front UP',G,28)}
+ else if(t<t3){q=side(...c,-w(t2,t3),P,'SO')+pill(380,70,'SUPERIOR OBLIQUE lifts the BACK',P,24)+tx(640,460,'front DOWN',P,28)}
+ else {q=side(...c,w(t3,99),O,'IO')+pill(380,70,'INFERIOR OBLIQUE lowers the BACK',O,24)+tx(645,240,'front UP',O,28)}
+ return q+tx(110,590,'simple side view: back',"#8b5e45",18)+tx(640,590,'front',"#8b5e45",18)},
+s06(t){const k='s06',a=23*ez((t-at(k,'Turn the eye out'))/2);return top_(a,1,0)+pill(570,130,'superior rectus',G,22)+`<g opacity="${on(k,'Now the superior',t)}">`+pill(560,570,'OUT 23°: lined up',G,24)+'</g>'},
+s07(t){const k='s07',a=-46*ez((t-at(k,'turn the eye in'))/2.4);return top_(a,0,1)+pill(610,130,'superior oblique',P,22)+`<g opacity="${on(k,'It becomes',t)}">`+pill(400,570,'IN: lined up',P,24)+'</g>'},
+s08(t){const k='s08',L=[['Out and up','superior rectus',-1,-1],['Out and down','inferior rectus',-1,1],['In and up','inferior oblique',1,-1],['In and down','superior oblique',1,1],['Straight out','lateral rectus',-1,0],['Straight in','medial rectus',1,0]];const h={};L.forEach(l=>h[l[1]]=on(k,l[0],t));const p=path([[0,0,0],...L.map(l=>[at(k,l[0]),l[2],l[3]])],t);
+ return tx(60,50,'EAR side','#8b5e45',22,'start')+tx(700,50,'NOSE side','#8b5e45',22,'end')+eye(380,300,1.05,...p)+MAP(h)},
+s09(t){const k='s09',f=ez((t-at(k,'She looks up'))/1.2),b=ez((t-at(k,'When that eye'))/.9)-ez((t-at(k,'Which muscle'))/.9);
+ return face([-f*(1-b)+b,-b],[-f*(1-b)+b,-f*(1-b)-b])+(b>.5?tx(380,490,'turned IN: rises normally',G,28):f>.5?tx(195,490,'OUT, but not UP',R,30)+tx(565,490,'moves normally',G,24):'')+cnt(k,t)},
+s10(t){return face([-1,0],[-1,-1])+ring(195,240)+ans('s10',t,'superior rectus',G,'OUT = rectus','UP = superior')},
+s11(t){const k='s11',f=ez((t-at(k,'The child looks'))/1.2);return face([f,0],[f,f])+(f>.5?tx(195,490,'IN, but not DOWN',R,30)+tx(565,490,'moves normally',G,24):'')+cnt(k,t)},
+s12(t){return face([1,0],[1,1])+ring(195,240)+ans('s12',t,'superior oblique',P,'IN = oblique','DOWN = opposite name: superior')},
+s13(t){const k='s13',a=at(k,'Sixth nerve'),b=at(k,'Fourth nerve'),c=at(k,'Third nerve'),d=at(k,'If the pupil');
+ if(t<a){const h={};['superior rectus','inferior rectus','inferior oblique','medial rectus'].forEach(n=>h[n]=on(k,'All the other',t));h['lateral rectus']=on(k,'Lateral rectus',t);h['superior oblique']=on(k,'Superior oblique',t);
+  const col={'lateral rectus':R,'superior oblique':B};['superior rectus','inferior rectus','inferior oblique','medial rectus'].forEach(n=>col[n]=G);
+  return eye(380,300,1.05,0,0)+MAP(h,col)+(h['lateral rectus']>0?pill(95,370,'6',R,26):'')+(h['superior oblique']>0?pill(605,545,'4',B,26):'')+(h['medial rectus']>0?pill(665,370,'3',G,26)+pill(155,60,'3',G,26)+pill(155,545,'3',G,26)+pill(605,60,'3',G,26):'')}
+ if(t<b){const f=ez((t-a-1)/1);return face([.55*(1-f)+0.05*f,0],[-f,0])+pill(380,60,'SIXTH NERVE PALSY',R,26)+tx(195,490,'cannot turn OUT fully',R,27)+tx(565,490,'turns in normally',G,24)}
+ if(t<c){const f=ez((t-b-1)/1);return `<g transform="rotate(${12*f} 380 300)">`+face([.35,-.35],[0,0])+'</g>'+pill(380,50,'FOURTH NERVE PALSY',B,26)+tx(380,575,'right eye sits higher · head tilts AWAY from it',B,25)}
+ const e=ez((t-c-.8)/1);return face([-.75*e,.7*e],[0,0],{lid:e*.35,pup:t>d?21:11})+pill(380,60,'THIRD NERVE PALSY',G,26)+tx(195,490,'ptosis, DOWN and OUT',G,26)+(t>d?pill(380,555,'big pupil OR bad headache = urgent imaging',R,24):'')},
+s14(t){const k='s14',a=on(k,'Eye out',t),b=on(k,'Eye in',t);const h={'superior rectus':a,'inferior rectus':a,'inferior oblique':b,'superior oblique':b};const p=path([[0,0,0],[1.4,-1,0],[2.4,1,0],[3.4,0,-1],[4.4,0,1],[at(k,'Eye out'),-1,-.8],[at(k,'Eye out')+1.6,-1,.8],[at(k,'Eye in'),1,-.8],[at(k,'Eye in')+1.6,1,.8]],t);
+ return tx(60,50,'OUT (ear)',G,26,'start')+tx(700,50,'IN (nose)',P,26,'end')+eye(380,300,1.05,...p)+MAP(h)}};
+const ring=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="122" ry="68" fill="none" stroke="${R}" stroke-width="7"/>`;
+const cnt=(k,t)=>{const s=D[k]+.3,l=Math.ceil(s+5-t);return t>s&&l>0?pill(380,560,'Pause and answer: '+l,O,26):''};
+const ans=(k,t,n,c,a,b)=>tx(380,488,a,c,30)+(t>D[k]*.25?tx(380,532,b,c,28):'')+(t>D[k]*.72?pill(380,580,'RIGHT '+n.toUpperCase(),c,26):'');
+window.init=(n,d)=>{N=n;D=d};
+window.draw=(k,t)=>{uid=0;document.getElementById('p').innerHTML='<svg viewBox="0 0 760 610">'+S[k](t)+'</svg>';const h='<div>'+TX[k]+'</div>';const e=document.getElementById('t');if(e.dataset.k!=k){document.getElementById('f').textContent=(k=='s03'||k=='s04'?'Picture: OpenStax, CC BY, cropped, rings added · ':k=='s11'||k=='s12'?'Claude twist, not a real exam question · ':'')+'Claude explanation, board-checked';e.innerHTML=h;e.dataset.k=k}};
+</script>

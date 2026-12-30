@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync:x,spawn}=require('child_process');
+const FPS=15,N=JSON.parse(fs.readFileSync('narr.json')),K=Object.keys(N),D={};for(const k of K)D[k]=+x('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',k+'.mp3']);
+const len=k=>D[k]+(k=='s09'||k=='s11'?5.5:.9);
+(async()=>{const b=await chromium.launch(),mk=async()=>{const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/page.html');await p.evaluate(([n,d])=>init(n,d),[N,D]);return p};
+ if(process.argv[2]=='still'){const p=await mk();for(const s of process.argv.slice(3)){const [k,f]=s.split(':');await p.evaluate(([k,t])=>draw(k,t),[k,len(k)*f]);await p.waitForTimeout(80);await p.screenshot({path:`st_${k}_${f}.png`})}await b.close();return}
+ const q=[...K].sort((a,b)=>D[b]-D[a]);
+ await Promise.all([0,1,2,3].map(async()=>{const p=await mk();for(let k;k=q.shift();){const n=Math.round(len(k)*FPS);const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-i',k+'.mp3','-af','apad','-t',n/FPS,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r',FPS,'-c:a','aac','-ar','44100','-b:a','128k',k+'.mp4'],{stdio:['pipe','inherit','inherit']});const done=new Promise(r=>ff.on('close',r));
+   for(let i=0;i<n;i++){await p.evaluate(([k,t])=>draw(k,t),[k,i/FPS]);const s=await p.screenshot({type:'jpeg',quality:92});if(!ff.stdin.write(s))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await done}}));
+ await b.close();fs.writeFileSync('l.txt',K.map(k=>`file '${k}.mp4'`).join('\n'));x('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i','l.txt','-c','copy','-movflags','+faststart','eye-muscles-out-or-in.mp4']);console.log('ok')})()
