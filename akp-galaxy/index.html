@@ -109,7 +109,8 @@ footer{padding:20px 0 40px}
 #ecgv .box img{display:block;max-width:none}
 .skip{position:absolute;left:-9999px;top:auto}.skip:focus{position:static;display:block;margin:0 0 8px}
 .opt[aria-disabled=true]{cursor:default}
-.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.ycard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:12px 14px;text-align:left}.ycard b{font:600 26px/1.1 Sora,sans-serif}.ycard span{font-size:14px;color:var(--mut)}.ycard.on span{color:#1a1405}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.ycard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:12px 14px;text-align:left}.ycard b{font:600 26px/1.1 Sora,sans-serif}.ycard span{font-size:14px;color:var(--mut)}.ycard.on span{color:#1a1405}.ycard .att{color:#e9ecff}.ycard .att b{font:600 14px/1.3 Sora,sans-serif;display:inline-block;min-width:28px;color:inherit;opacity:.75}.ycard .att.no{color:var(--mut)}.ycard.on .att,.ycard.on .att.no{color:#1a1405}
+.atp{grid-column:1/-1;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;margin:4px 0 10px}.atp h3{margin:0 0 10px}.atr{display:grid;grid-template-columns:34px 1fr minmax(118px,auto);gap:10px;align-items:center;margin:8px 0}.atr i{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.atr u{display:block;height:100%;border-radius:6px}.atr.no{opacity:.6}.atg{margin:12px 0 0}.atg>summary,.atq>summary{cursor:pointer;padding:6px 0}.atq{border-top:1px solid rgba(255,255,255,.1);padding:2px 0}.atq p{white-space:pre-line}
 .row.mark.nostick{position:static;background:none;box-shadow:none}
 @media(max-width:600px){nav{position:static;flex-wrap:wrap;overflow:visible;box-shadow:none}nav button{flex:1 1 calc(25% - 6px);padding:0 6px;font-size:14px}#qbrun,#detail,.fc{scroll-margin-top:12px}}
 .swbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.swbar b{font-size:15px;opacity:.85}.swdots{display:flex;gap:6px}.swdots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}.swdots i.on{opacity:1}.slin-l{animation:slL .25s ease-out}.slin-r{animation:slR .25s ease-out}@keyframes slL{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes slR{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.slin-l,.slin-r{animation:none}}
@@ -236,13 +237,13 @@ const clean=o=>{const b=blank();if(o&&typeof o==='object'){if(o.mk&&typeof o.mk=
 const SMAP={};
 // ---- real ECG tracings: shown with the question; what to look for only after answering ----
 function ecgOf(it,f='ecg'){if(!it)return null;const z=it.sid&&SMAP[it.sid],Q=ECGQ[fullQ(it.q||'')];const k=it[f]||(z&&z[f])||(Q&&Q[f]);const E=SEED&&SEED.ecgs;if(!k||!E)return null;return(Array.isArray(k)?k:[k]).map(x=>E[x]&&Object.assign({key:x},E[x])).filter(Boolean)}
-function ecgFig(it,f='ecg'){const L=ecgOf(it,f);if(!L||!L.length)return'';return L.map(e=>`<figure class="ecg"><button type="button" data-ecg="${esc(e.key)}" aria-label="Open the ${esc(e.kind||'ECG')} full screen to zoom"><img src="${esc(e.file)}" alt="${esc(e.kind||'ECG')} image" loading="lazy"></button><figcaption>${(it.ecgEx||(ECGQ[fullQ(it.q||'')]||{}).ecgEx)&&f==='ecg'?'<b>Example tracing (not the exam image)</b>':(e.kind?'Recall '+esc(e.kind.toLowerCase()):'Real ECG')}${e.note?' · '+esc(e.note):''} · tap to enlarge · ${esc(e.credit||'')}</figcaption></figure>`).join('')}
+function ecgFig(it,f='ecg'){const L=ecgOf(it,f);if(!L||!L.length)return'';return L.map(e=>`<figure class="ecg"><button type="button" data-ecg="${esc(e.key)}" aria-label="Open the ${esc(e.kind||'ECG')} full screen to zoom"${e.hide?' style="background:#000"':''}><img src="${esc(e.file)}" alt="${esc(e.kind||'ECG')} image" loading="lazy"${e.hide?` style="width:auto;max-width:100%;clip-path:inset(0 0 0 ${+e.hide}%)"`:''}></button><figcaption>${(it.ecgEx||(ECGQ[fullQ(it.q||'')]||{}).ecgEx)&&f==='ecg'?'<b>Example tracing (not the exam image)</b>':(e.kind?'Recall '+esc(e.kind.toLowerCase()):'Real ECG')}${e.note?' · '+esc(e.note):''} · tap to enlarge · ${esc(e.credit||'')}</figcaption></figure>`).join('')}
 function whyOpts(it){if(!it)return'';let w=it.w,src=it;if(!w&&it.sid&&typeof SEED!=='undefined'&&SEED&&Array.isArray(SEED.misses)){const sm=SEED.misses.find(m=>m.id===it.sid);if(sm&&sm.w){w=sm.w;src=sm}}if(!w&&Array.isArray(BANK)&&BANK.length){missMCQ({q:'',a:''});let b=(it.sid&&BANK.find(q=>q.id===it.sid))||(it.qid&&BANK.find(q=>q.id===it.qid))||(it.q&&BSTEM?BSTEM[normQ(it.q)]:null);if(b){w=b.w;src=b}}if(!w&&typeof SEED!=='undefined'&&SEED&&SEED.wq&&it.q){const x=SEED.wq[normQ(it.q)];if(x){w=x;src={a:it.a,w:x,wc:1}}}if(!w)return'';const k=String(src.a||'').trim().charAt(0);if(k&&w[k]&&!/^Correct/.test(w[k]))return'';if(it!==src&&it.q){const P=parseMCQ(src),Q=parseMCQ(it);if(P&&Q&&Q.opts&&Q.opts.length&&normQ(P.opts.map(o=>o[1]).join(' '))!==normQ(Q.opts.map(o=>o[1]).join(' '))){const oq=normQ(Q.opts.map(o=>o[1]).join(' ')),nq=normQ(Q.stem),alt=Array.isArray(BANK)&&BANK.find(x=>{if(!x.w)return false;const R=parseMCQ(x);return R&&normQ(R.stem)===nq&&normQ(R.opts.map(o=>o[1]).join(' '))===oq});if(!alt)return'';w=alt.w;src=alt}}return`<details open class="whyo" style="text-align:left;margin:10px 0 4px"><summary style="cursor:pointer;font-weight:700">Why each option${src.wc?' <span class="note" style="font-weight:400">(Claude explanation, board-checked)</span>':''}</summary><ul style="margin:6px 0 0;padding-left:20px">${Object.keys(w).sort().map(L=>`<li style="margin:5px 0;${/^Correct/.test(w[L])?'color:#9ff0b8':''}"><b>${L}</b> ${esc(w[L])}</li>`).join('')}</ul></details>`}
 function ecgSee(it){return whyOpts(it)+ecgSee0(it)}
 function ecgSee0(it){const L=ecgOf(it)||[];return L.map(e=>e.shows?`<div class="meta ecgsee"><b>What this ${e.kind?esc(e.kind.toLowerCase()):'tracing'} shows:</b> ${esc(e.shows)}</div>`:'').join('')+(ecgOf(it,'ecgA')||[]).map(e=>ecgFig({ecg:e.key})+(e.shows?`<div class="meta ecgsee"><b>What this ${e.kind?esc(e.kind.toLowerCase()):'tracing'} shows:</b> ${esc(e.shows)}</div>`:'')).join('')}
 let ecgZ=1;function ecgOpen(k){const e=SEED&&SEED.ecgs&&SEED.ecgs[k];if(!e)return;let v=$('#ecgv');if(!v){document.body.insertAdjacentHTML('beforeend','<div id="ecgv" role="dialog" aria-modal="true" aria-label="ECG full screen"><div class="bar"><span id="ecgvt"></span><button class="sm" id="ecgout" aria-label="Zoom out">−</button><button class="sm" id="ecgin" aria-label="Zoom in">+</button><button class="sm pri" id="ecgx">Close</button></div><div class="box"><img id="ecgvi" alt="ECG tracing, full size"></div></div>');v=$('#ecgv');
  const z=d=>{ecgZ=Math.min(4,Math.max(1,ecgZ+d));$('#ecgvi').style.width=(ecgZ*100)+'%'};$('#ecgin').onclick=()=>z(.5);$('#ecgout').onclick=()=>z(-.5);$('#ecgx').onclick=()=>{v.classList.remove('on');document.body.style.overflow=''};document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&v.classList.contains('on'))$('#ecgx').click()})}
- ecgZ=innerWidth<900?2:1;$('#ecgvi').src=e.file;$('#ecgvi').style.width=(ecgZ*100)+'%';$('#ecgvt').textContent='Real ECG · '+(e.credit||'');v.classList.add('on');document.body.style.overflow='hidden';$('#ecgx').focus()}
+ ecgZ=innerWidth<900?2:1;$('#ecgvi').src=e.file;$('#ecgvi').style.width=(ecgZ*100)+'%';$('#ecgvi').style.clipPath=e.hide?`inset(0 0 0 ${+e.hide}%)`:'';$('#ecgvi').parentElement.style.background=e.hide?'#000':'';$('#ecgvt').textContent='Real ECG · '+(e.credit||'');v.classList.add('on');document.body.style.overflow='hidden';if(e.hide){const w=$('#ecgvi').parentElement;w.scrollLeft=w.scrollWidth*e.hide/100}$('#ecgx').focus()}
 const optRx=q=>/(?:^|\s)A\)\s/.test(q)?/(?:^|\s)([A-H])\)\s+/g:/(?:^|\s)([A-H])\.\s+(?=[A-Z0-9])/g;
 const fmtQ=s=>{const t=String(s);const rx=optRx(t);const L=[...t.matchAll(rx)];if(L.length<2||L[0][1]!=='A')return esc(t).replace(/\n/g,'<br>');let o='',k=0;L.forEach((m,i)=>{if(m[1]!=='ABCDEFGH'[i])return;o+=esc(t.slice(k,m.index))+'<br>'+m[1]+') ';k=m.index+m[0].length});return(o+esc(t.slice(k))).replace(/\n/g,'<br>').replace(/^<br>/,'')};
 function hydrate(o){for(const k of ['misses','hooks'])for(const x of o[k]){const z=x.sid&&SMAP[x.sid];if(z&&!x.q){x.q=z.q;x.a=z.a;x.source=z.source||''}}return o}
@@ -799,9 +800,40 @@ function reward(ok,rec){const before=rank();if(!ok){const lost=!rec&&(S.dim||0)>
  if(!rec&&run%5===0){S.qz=(S.qz||0)+1;S.dim=(S.dim||0)+1;if(S.dim>(S.dimBest||0))S.dimBest=S.dim;const n=run;setTimeout(()=>portal(S.dim,n),RM?0:500)}else if(!rec&&run%5===4){const im=new Image();im.src=dimInfo((S.dim||0)+1).src}
  if(rank()!==before){setTimeout(quasar,RM?0:1800);banner('Rank up: '+rank())}}
 
-var ySel='';
-function repLine(k,saved){const R=(S.reports||[]).filter(r=>(r.papers||[]).includes(k));if(!R.length)return'';const r=R[R.length-1];
- return`<span class="rp" style="color:#7be0a8">Report: ${r.ok} of ${r.n} (${Math.round(100*r.ok/r.n)}%)</span>`+((r.papers||[]).length===1&&saved<r.n?`<span class="rp" style="color:#ff9a85">⚠ ${r.n-saved} answers not saved here</span>`:'')}
+var ySel='',opK='';
+// Every sitting of a recall paper, oldest first: score, date and the questions missed. A paper finished over two reports counts as one attempt.
+const ORD=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+const dShort=s=>{const[y,m,d]=String(s).split('-').map(Number);return d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]};
+function attempts(k){const B=BANK.filter(q=>paperKey(q)===k),N=B.length,ID=new Set(B.map(q=>q.id)),BQ={},out=[];B.forEach(q=>BQ[q.q]=q.id);
+ (S.reports||[]).filter(r=>(r.papers||[]).includes(k)).forEach(r=>{let a,ok,w;
+  if(r.papers.length>1){const I=[...ID].filter(x=>x in RIMP);if(!I.length)return;a=I.length;ok=I.filter(x=>RIMP[x]).length;w=I.filter(x=>!RIMP[x])}
+  else{a=r.n-(r.skip||0);ok=r.ok;w=Array.isArray(r.wrong)?r.wrong:null;
+   // reports before 15 December did not store which questions were wrong: take the quiz misses made that day, if nearly all are there
+   if(!w){const W=a-ok,g=new Set();S.misses.forEach(m=>{const x=ID.has(m.qid)?m.qid:BQ[m.q];if(x&&dayOf(m.created)===r.d)g.add(x)});if(g.size<=W&&g.size>=.85*W)w=[...g]}}
+  const L=out[out.length-1],o={d:r.d,a,ok,w,N};
+  if(L&&L.a<.9*N&&L.a+a<=N+2){L.a+=a;L.ok+=ok;L.w=L.w&&w?[...new Set(L.w.concat(w))]:null}
+  else if(L&&L.a<.9*N&&a>L.a&&r.d<=addDays(L.d,1))out[out.length-1]=o;
+  else out.push(o)});return out}
+const dayOf=ts=>{const d=new Date(ts-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const attNow=k=>{const c=(S.cq||[])[0];return c&&c.paper===k&&c.res&&c.res.length&&c.i<c.ids.length?c:null};
+function repLine(k,saved,three){const A=attempts(k),now=attNow(k),n=three?Math.max(3,A.length+(now?1:0)):A.length;let o='';
+ for(let i=0;i<n;i++){const a=A[i];o+=a?`<span class="att"><b>${ORD(i+1)}</b> <strong>${pc(a.ok,a.a)}%</strong> ${dShort(a.d)}</span>`:`<span class="att no"><b>${ORD(i+1)}</b> ${i===A.length&&now?`${now.res.length} of ${now.ids.length} so far`:'–'}</span>`}
+ const r=(S.reports||[]).filter(r=>(r.papers||[]).includes(k)).pop();
+ return o+(r&&r.papers.length===1&&saved<r.n-(r.skip||0)?`<span class="rp" style="color:#ff9a85">⚠ ${r.n-(r.skip||0)-saved} answers not saved here</span>`:'')}
+let attG={};
+function attPanel(k){const A=attempts(k),by=Object.fromEntries(BANK.map(q=>[q.id,q])),now=attNow(k);attG={};
+ const rows=Array.from({length:Math.max(3,A.length+(now?1:0))},(_,i)=>{const a=A[i];if(!a)return`<div class="atr no"><b>${ORD(i+1)}</b><i></i><span>${i===A.length&&now?`In progress: ${now.res.length} of ${now.ids.length}`:'Not done yet'}</span></div>`;
+  const p=pc(a.ok,a.a),up=i?p-pc(A[i-1].ok,A[i-1].a):0;return`<div class="atr"><b>${ORD(i+1)}</b><i><u style="width:${p}%;background:${rag(p)[1]}"></u></i><span><strong>${p}%</strong>${i?` ${up>0?'▲ '+up:up<0?'▼ '+-up:'same'}`:''}<br><small>${a.ok} of ${a.a} · ${dShort(a.d)}</small></span></div>`}).join('');
+ let g='';const L=A[A.length-1];
+ const grp=(id,t,ids)=>{const Q=ids.map(x=>by[x]).filter(Boolean);if(!Q.length)return`<p class="note" style="margin:10px 0 0"><b>${t}</b>: none</p>`;attG[id]=Q;
+  return`<details class="atg" data-ag="${id}"><summary><b>${t}</b>: ${Q.length}</summary><button type="button" class="sm pri" data-att="${id}">Practise ${Q.length===1?'this one':'these '+Q.length}</button>${Q.map(q=>{const p=parseMCQ(q),s=(p?p.stem:q.q).replace(/\s+/g,' ');return`<details class="atq"><summary><small>${esc(q.topic)}</small><br>${esc(s.slice(0,130))}${s.length>130?' …':''}</summary><p>${s.length>130?esc(s)+'<br>':''}<b>Answer:</b> ${esc(q.a)}</p></details>`}).join('')}</details>`};
+ if(L){if(A.length===1)g=L.w?grp('w','Wrong in your 1st attempt',L.w):'';
+  else if(L.w&&A.slice(0,-1).some(a=>a.w)){const E=new Set(A.slice(0,-1).flatMap(a=>a.w||[])),W=new Set(L.w);g=grp('s','Wrong again (do these first)',L.w.filter(x=>E.has(x)))+grp('n','Wrong this time only',L.w.filter(x=>!E.has(x)))+grp('f','Fixed since last time',[...E].filter(x=>!W.has(x)))}
+  else if(L.w)g=grp('w','Wrong in your latest attempt',L.w);
+  A.forEach((a,i)=>{const W=a.a-a.ok,m=a.w?W-a.w.length:W;if(m>0)g+=`<p class="note" style="margin:10px 0 0">${a.w?`${m} of the ${W}`:`The ${W}`} questions you got wrong in your ${ORD(i+1)} attempt were not saved one by one, so they are not listed here.</p>`})}
+ return`<div class="atp" role="region" aria-label="${esc(sitName(k))} attempts"><h3>${esc(sitName(k))}: your attempts</h3>${rows}${g}</div>`}
+function attGo(b){const L=attG[b.dataset.att];if(!L||!L.length)return;const c=(S.cq||[])[0];if(c&&c.paper&&c.ids&&c.i<c.ids.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='You are part-way through '+c.paper+'. Tap again to leave it and practise';return}
+ qb={items:L.slice(),i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[],kind:'again'};qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
 function yearOf(q){const m=/'(\d\d)/.exec(paperKey(q));return m?'20'+m[1]:''}
 function sitName(k){const m=/^([A-Z]+)'(\d\d)/.exec(k);return m?({JAN:'January',MAY:'May',SEPT:'September',SEP:'September'}[m[1]]||m[1])+' 20'+m[2]:k}
 function renderYears(){const el=$('#yrlist');if(!el||!BANK.length)return;const seen=new Set(S.qSeen||[]),P={};
@@ -809,7 +841,9 @@ function renderYears(){const el=$('#yrlist');if(!el||!BANK.length)return;const s
  const M={JAN:1,MAY:2,SEPT:3,SEP:3},mo=k=>M[k.split("'")[0]]||0;
  const ks=Object.keys(P).sort((a,b)=>P[a].y-P[b].y||mo(a)-mo(b));if(!ks.length){el.innerHTML='<p class="note">No dated recall papers found.</p>';return}if(!P[ySel])ySel=ks[0];
  const ys=[...new Set(ks.map(k=>P[k].y))];
- el.innerHTML=mkCards()+ys.map(y=>`<h3 style="grid-column:1/-1;margin:8px 0 0">${y}</h3>`+ks.filter(k=>P[k].y===y).map(k=>{const o=P[k],on=k===ySel;return`<button type="button" class="ycard${on?' on':''}" data-yr="${esc(k)}" aria-pressed="${on}"><b style="font-size:20px">${esc(sitName(k))}</b><span>${o.n} questions</span><span>Done ${o.seen} of ${o.n}</span><span>${o.n-o.seen?(o.n-o.seen)+' left':'Finished'}</span>${repLine(k,o.seen)}</button>`}).join('')).join('');
+ const op=[...el.querySelectorAll('[data-ag][open]')].map(d=>d.dataset.ag);
+ el.innerHTML=mkCards()+ys.map(y=>`<h3 style="grid-column:1/-1;margin:8px 0 0">${y}</h3>`+ks.filter(k=>P[k].y===y).map(k=>{const o=P[k],on=k===ySel;return`<button type="button" class="ycard${on?' on':''}" data-yr="${esc(k)}" aria-pressed="${on}"><b style="font-size:20px">${esc(sitName(k))}</b><span>${o.n} questions</span><span>Done ${o.seen} of ${o.n}</span><span>${o.n-o.seen?(o.n-o.seen)+' left':'Finished'}</span>${repLine(k,o.seen,1)}</button>`}).join('')+(P[ySel].y===y?attPanel(ySel):'')).join('');
+ op.forEach(x=>{const d=el.querySelector(`[data-ag="${x}"]`);if(d&&ySel===opK)d.open=true});opK=ySel;
  $('#yrgo').textContent='Start '+sitName(ySel)}
 function yrStart(){const ord=$('#yr-ord').value,nv=$('#yr-n').value,seen=new Set(S.qSeen||[]);let L=BANK.filter(q=>paperKey(q)===ySel);if(!L.length)return;
  const M={JAN:1,MAY:2,SEPT:3,SEP:3},po=q=>{const m=/^([A-Z]+)/.exec(paperKey(q));return(m&&M[m[1]])||0};
@@ -817,7 +851,7 @@ function yrStart(){const ord=$('#yr-ord').value,nv=$('#yr-n').value,seen=new Set
  const mg=$('#yrmsg');mg.textContent='';if($('#yr-unseen').checked){L=L.filter(q=>!seen.has(q.id));if(!L.length){mg.textContent='You have done every question in '+sitName(ySel)+'. Untick the box above to do it again.';return}}
  if(nv!=='all')L=L.slice(0,+nv);
  qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};if(nv==='all')qb.paper=ySel;qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
-$('#yrlist').addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;ySel=b.dataset.yr;renderYears();const nb=$(`[data-yr="${ySel}"]`);if(nb)nb.focus()});
+$('#yrlist').addEventListener('click',e=>{const a=e.target.closest('[data-att]');if(a){attGo(a);return}const b=e.target.closest('[data-yr]');if(!b)return;ySel=b.dataset.yr;renderYears();const nb=$(`[data-yr="${ySel}"]`);if(nb)nb.focus()});
 $('#yrgo').onclick=yrStart;
 // ---- mock papers (e.g. Dr Fatima's): answers recorded only; no key or marking shown ----
 function mkList(){return(SEED&&Array.isArray(SEED.mocks))?SEED.mocks:[]}
