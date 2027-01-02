@@ -154,7 +154,7 @@ footer{padding:20px 0 40px}
  <div class="card"><h2>Recall papers by sitting</h2><p class="note">Each card is one exam sitting (May, September, January), with every recall collected for it across all systems. Pick one, then Start. Your answers, misses and an AKP curriculum report are saved at the end.</p>
   <div class="ygrid" id="yrlist" role="group" aria-label="Choose an exam sitting"><p class="note">Loading recall papers…</p></div>
   <div class="row" style="margin-top:14px"><div><label for="yr-ord">Order</label><select id="yr-ord"><option value="exam">Paper order: part by part</option><option value="mix">Mixed: shuffled</option></select></div><div style="flex:0 1 140px"><label for="yr-n">Questions</label><select id="yr-n"><option value="all" selected>Whole paper</option><option>20</option><option>40</option><option>60</option></select></div><button class="pri" id="yrgo" style="flex:0 0 auto">Start</button></div>
-  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="yr-unseen" checked style="width:20px;height:20px"> Skip questions I have already done (carry on where I stopped)</label><p class="note" id="yrmsg" role="status"></p></div>
+  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="yr-unseen" checked style="width:20px;height:20px"> Carry on where I stopped (skip questions already done in this attempt)</label><p class="note" id="yrmsg" role="status"></p></div>
 <div class="card" id="yrreps" style="margin-top:14px"></div></section>
 
 <section id="v-log" class="hide">
@@ -649,11 +649,12 @@ function renderReports(){const el=$('#yrreps');if(!el)return;const R=(S.reports|
 // A whole-paper report covers every question of the sitting: answers from an earlier session of the same paper (last 36 h, from the answer journal) are added, and questions never reached count as not answered.
 function paperRes(){const P=BANK.filter(q=>paperKey(q)===qb.paper);if(!P.length)return qb.res;const cur=new Map(qb.res.map(r=>[r.it.id,r])),cut=Date.now()-36*3600e3,last={};
  (S.al||[]).forEach(a=>{if(Array.isArray(a)&&a[3]>=cut)last[a[0]]=a});
+ const F=attLeft(qb.paper);if(F&&qb.items.every(q=>F.ids.includes(q.id))){qb.cont=1;const w=new Set(F.L.w||[]);F.done.forEach(x=>{if(!last[x])last[x]=[x,w.has(x)?0:1,'',0]})}
  return P.map(it=>cur.get(it.id)||(last[it.id]?{it,ok:!!last[it.id][1],pick:last[it.id][2],prev:true}:{it,ok:false,skip:true}))}
 function qbEnd(el){const ok=qb.res.filter(x=>x.ok).length,W=qb.res.filter(x=>!x.ok);const R=qb.paper?paperRes():qb.res;const rp=(qb.paper?R.length>=20&&qb.res.length>0:isFullPaper())?akpReport(R):null;if(rp&&qb.of)rp.of=qb.of;
- const nPrev=R.filter(x=>x.prev).length,nSkip=R.filter(x=>x.skip).length;if(rp&&nSkip)rp.skip=nSkip;
+ const nPrev=R.filter(x=>x.prev).length,nSkip=R.filter(x=>x.skip).length;if(rp&&nSkip){rp.skip=nSkip;rp.done=R.filter(x=>!x.skip).map(x=>x.it.id)}if(rp&&qb.cont)rp.cont=1;
  if(rp){rp.wrong=R.filter(x=>!x.ok&&!x.skip).map(x=>x.it.id);S.reports=(S.reports||[]).concat([rp]).slice(-60);save()}
- el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Every answer was saved as you went. Wrong answers are in your quiz misses for review.</p>${rp&&(nPrev||nSkip)?`<p><b>Report covers the whole ${esc(qb.paper)} paper: ${rp.ok} of ${rp.n} right.</b>${nPrev?` It includes ${nPrev} answers from your earlier session today.`:''}${nSkip?` ${nSkip} question${nSkip===1?' was':'s were'} not answered and count as not right.`:''}</p>`:''}${galUpd(qb.g0,qb.res.map(r=>topicId(r.it.topic)))}${rp?repHTML(rp):''}${W.length?`<div style="text-align:left"><h3 style="margin:12px 0 6px">Review these</h3><ul class="list">${W.map(({it})=>{const p=parseMCQ(it);return`<li><div><div class="meta">${esc(it.topic)}</div><div>${esc((p?p.stem:it.q).slice(0,160))}${(p?p.stem:it.q).length>160?' …':''}</div><div class="meta">Answer: ${esc(String(it.a).slice(0,200))}</div></div></li>`}).join('')}</ul></div>`:''}<div class="row" style="justify-content:center">${(S.flags||[]).length?'<button data-qbunsure="1">Re-test unsure questions</button>':''}<button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;
+ el.innerHTML=`<div class="card fc"><div class="q">You got ${ok} of ${qb.res.length} right.</div><p>Every answer was saved as you went. Wrong answers are in your quiz misses for review.</p>${rp&&(nPrev||nSkip)?`<p><b>Report covers the whole ${esc(qb.paper)} paper: ${rp.ok} of ${rp.n} right.</b>${nPrev?` It includes ${nPrev} answers from your earlier session.`:''}${nSkip?` ${nSkip} question${nSkip===1?' was':'s were'} not answered and count as not right.`:''}</p>`:''}${galUpd(qb.g0,qb.res.map(r=>topicId(r.it.topic)))}${rp?repHTML(rp):''}${W.length?`<div style="text-align:left"><h3 style="margin:12px 0 6px">Review these</h3><ul class="list">${W.map(({it})=>{const p=parseMCQ(it);return`<li><div><div class="meta">${esc(it.topic)}</div><div>${esc((p?p.stem:it.q).slice(0,160))}${(p?p.stem:it.q).length>160?' …':''}</div><div class="meta">Answer: ${esc(String(it.a).slice(0,200))}</div></div></li>`}).join('')}</ul></div>`:''}<div class="row" style="justify-content:center">${(S.flags||[]).length?'<button data-qbunsure="1">Re-test unsure questions</button>':''}<button class="pri" id="qbagain">Another quiz</button><button data-t="misses">See misses</button></div></div>`;
  $('#qbagain').onclick=qbStart;qbClear()}
 function qbReview(el){const k=qb.rv,r=qb.res[k],it=r.it,p=parseMCQ(it),K=p?p.keys:[],pk=r.pick||'',lim=qb.res.length-(qb.ans?1:0);
  el.innerHTML=`<div class="card fc"><div class="meta">Reviewing question ${k+1} of ${qb.items.length} · ${esc(it.topic)} · ${r.ok?'you got this right':'you got this wrong'}</div><div class="q" style="text-align:left">${fmtQ(p?p.stem:it.q)}</div>${ecgFig(it)}${p?`<div class="opts">${p.opts.map(([L,tx])=>{let c='opt';if(K.includes(L))c+=' right';else if(pk.includes(L))c+=' wrong';return`<button class="${c}" aria-disabled="true" aria-label="${L}: ${esc(tx)}${K.includes(L)?' (correct answer)':''}${pk.includes(L)&&!K.includes(L)?' (your answer)':''}"><b>${L}</b><span>${esc(tx)}</span></button>`}).join('')}</div>`:''}<div class="a ${r.ok?'okc':'nok'}" style="text-align:left"><b>Answer:</b> ${annot(it.a)}${ecgSee(it)}</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px">${k>0?'<button class="sm ghost" data-qbprev="1">← Previous question</button>':''}${k+1<lim?'<button class="sm ghost" data-qbfwd="1">Next answered →</button>':''}<button class="pri" data-qbcur="1">Back to question ${qb.i+1}</button></div></div>`;
@@ -810,11 +811,17 @@ function attempts(k){const B=BANK.filter(q=>paperKey(q)===k),N=B.length,ID=new S
   else{a=r.n-(r.skip||0);ok=r.ok;w=Array.isArray(r.wrong)?r.wrong:null;
    // reports before 15 December did not store which questions were wrong: take the quiz misses made that day, if nearly all are there
    if(!w){const W=a-ok,g=new Set();S.misses.forEach(m=>{const x=ID.has(m.qid)?m.qid:BQ[m.q];if(x&&dayOf(m.created)===r.d)g.add(x)});if(g.size<=W&&g.size>=.85*W)w=[...g]}}
-  const L=out[out.length-1],o={d:r.d,a,ok,w,N};
+  const L=out[out.length-1],o={d:r.d,a,ok,w,N,done:r.done||null};
+  if(r.cont&&L){out[out.length-1]=o;return}
   if(L&&L.a<.9*N&&L.a+a<=N+2){L.a+=a;L.ok+=ok;L.w=L.w&&w?[...new Set(L.w.concat(w))]:null}
   else if(L&&L.a<.9*N&&a>L.a&&r.d<=addDays(L.d,1))out[out.length-1]=o;
   else out.push(o)});return out}
 const dayOf=ts=>{const d=new Date(ts-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// The questions missed out of the latest attempt, when it was left unfinished in the last 3 days: {ids, L, done}.
+function attLeft(k){const A=attempts(k),L=A[A.length-1];if(!L||L.a>=L.N||L.d<addDays(today(),-3))return null;const B=BANK.filter(q=>paperKey(q)===k);
+ let D=L.done;if(!D){const from=addDays(L.d,-1),I=new Set(B.map(q=>q.id));D=[...new Set((S.al||[]).filter(a=>I.has(a[0])&&dayOf(a[3])>=from&&dayOf(a[3])<=L.d).map(a=>a[0]))]}
+ const s=new Set(D),ids=B.filter(q=>!s.has(q.id)).map(q=>q.id);return ids.length&&ids.length===L.N-L.a?{ids,L,done:D}:null}
+function attFinish(k){const F=attLeft(k);if(!F)return;const s=new Set(F.ids);qb={items:BANK.filter(q=>s.has(q.id)),i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[],paper:k};qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
 const attNow=k=>{const c=(S.cq||[])[0];return c&&c.paper===k&&c.res&&c.res.length&&c.i<c.ids.length?c:null};
 function repLine(k,saved,three){const A=attempts(k),now=attNow(k),n=three?Math.max(3,A.length+(now?1:0)):A.length;let o='';
  for(let i=0;i<n;i++){const a=A[i];o+=a?`<span class="att"><b>${ORD(i+1)}</b> <strong>${pc(a.ok,a.a)}%</strong> ${dShort(a.d)}</span>`:`<span class="att no"><b>${ORD(i+1)}</b> ${i===A.length&&now?`${now.res.length} of ${now.ids.length} so far`:'–'}</span>`}
@@ -831,7 +838,7 @@ function attPanel(k){const A=attempts(k),by=Object.fromEntries(BANK.map(q=>[q.id
   else if(L.w&&A.slice(0,-1).some(a=>a.w)){const E=new Set(A.slice(0,-1).flatMap(a=>a.w||[])),W=new Set(L.w);g=grp('s','Wrong again (do these first)',L.w.filter(x=>E.has(x)))+grp('n','Wrong this time only',L.w.filter(x=>!E.has(x)))+grp('f','Fixed since last time',[...E].filter(x=>!W.has(x)))}
   else if(L.w)g=grp('w','Wrong in your latest attempt',L.w);
   A.forEach((a,i)=>{const W=a.a-a.ok,m=a.w?W-a.w.length:W;if(m>0)g+=`<p class="note" style="margin:10px 0 0">${a.w?`${m} of the ${W}`:`The ${W}`} questions you got wrong in your ${ORD(i+1)} attempt were not saved one by one, so they are not listed here.</p>`})}
- return`<div class="atp" role="region" aria-label="${esc(sitName(k))} attempts"><h3>${esc(sitName(k))}: your attempts</h3>${rows}${g}</div>`}
+ return`<div class="atp" role="region" aria-label="${esc(sitName(k))} attempts"><h3>${esc(sitName(k))}: your attempts</h3>${rows}${!now&&attLeft(k)?`<button type="button" class="pri" data-fin="${esc(k)}" style="width:100%;margin:10px 0 4px">Finish this attempt: ${attLeft(k).ids.length} left</button>`:''}${g}</div>`}
 function attGo(b){const L=attG[b.dataset.att];if(!L||!L.length)return;const c=(S.cq||[])[0];if(c&&c.paper&&c.ids&&c.i<c.ids.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='You are part-way through '+c.paper+'. Tap again to leave it and practise';return}
  qb={items:L.slice(),i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[],kind:'again'};qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
 function yearOf(q){const m=/'(\d\d)/.exec(paperKey(q));return m?'20'+m[1]:''}
@@ -848,10 +855,10 @@ function renderYears(){const el=$('#yrlist');if(!el||!BANK.length)return;const s
 function yrStart(){const ord=$('#yr-ord').value,nv=$('#yr-n').value,seen=new Set(S.qSeen||[]);let L=BANK.filter(q=>paperKey(q)===ySel);if(!L.length)return;
  const M={JAN:1,MAY:2,SEPT:3,SEP:3},po=q=>{const m=/^([A-Z]+)/.exec(paperKey(q));return(m&&M[m[1]])||0};
  if(ord==='exam')L.sort((a,b)=>po(a)-po(b)||String(a.paper).localeCompare(String(b.paper))||(a.n||0)-(b.n||0));else for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
- const mg=$('#yrmsg');mg.textContent='';if($('#yr-unseen').checked){L=L.filter(q=>!seen.has(q.id));if(!L.length){mg.textContent='You have done every question in '+sitName(ySel)+'. Untick the box above to do it again.';return}}
+ const mg=$('#yrmsg');mg.textContent='';if($('#yr-unseen').checked){if(attempts(ySel).length){const cut=Date.now()-36*3600e3,rc=new Set((S.al||[]).filter(a=>a[3]>=cut).map(a=>a[0])),n=L.filter(q=>!rc.has(q.id));if(n.length)L=n}else L=L.filter(q=>!seen.has(q.id));if(!L.length){mg.textContent='You have done every question in '+sitName(ySel)+'. Untick the box above to do it again.';return}}
  if(nv!=='all')L=L.slice(0,+nv);
  qb={items:L,i:0,shown:false,ans:null,res:[],logs:{},day:today(),hist:[]};if(nv==='all')qb.paper=ySel;qbPersist();go('quiz');qbCard();$('#qbrun').scrollIntoView({block:'start'})}
-$('#yrlist').addEventListener('click',e=>{const a=e.target.closest('[data-att]');if(a){attGo(a);return}const b=e.target.closest('[data-yr]');if(!b)return;ySel=b.dataset.yr;renderYears();const nb=$(`[data-yr="${ySel}"]`);if(nb)nb.focus()});
+$('#yrlist').addEventListener('click',e=>{const a=e.target.closest('[data-att]');if(a){attGo(a);return}const f=e.target.closest('[data-fin]');if(f){attFinish(f.dataset.fin);return}const b=e.target.closest('[data-yr]');if(!b)return;ySel=b.dataset.yr;renderYears();const nb=$(`[data-yr="${ySel}"]`);if(nb)nb.focus()});
 $('#yrgo').onclick=yrStart;
 // ---- mock papers (e.g. Dr Fatima's): answers recorded only; no key or marking shown ----
 function mkList(){return(SEED&&Array.isArray(SEED.mocks))?SEED.mocks:[]}
